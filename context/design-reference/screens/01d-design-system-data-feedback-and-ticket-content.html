@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Deskvio design system — Data, feedback and ticket content</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Geist @font-face rules removed: the app loads Geist separately -->
+<style>
+body{margin:0;background:#ECEBE6}
+*,*::before,*::after{box-sizing:border-box}
+.dv{font-family:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2A2D34;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.dv h1,.dv h2,.dv h3,.dv p,.dv ul{margin:0}
+.dv ul{padding:0;list-style:none}
+.tnum{font-variant-numeric:tabular-nums}
+.muted{color:#5F636B}
+a{color:#2448D8;text-decoration:none}
+a:hover{color:#2449D8;text-decoration:underline}
+.card{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px}
+.eyebrow{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#5F636B}
+.sec-title{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-0.01em}
+.sec-desc{font-size:14px;line-height:20px;color:#5F636B;max-width:760px}
+.use{font-size:12px;line-height:16px;color:#5F636B}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid transparent;font-family:inherit;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none;color:#2A2D34;background:transparent}
+.btn:focus-visible{outline:2px solid #2F5CFF;outline-offset:2px}
+.btn-primary{background:#2F5CFF;color:#FFFFFF}
+.btn-primary:hover{background:#2449D8;color:#FFFFFF}
+.btn-secondary{background:#FAFAF8;border-color:#D6D4CD}
+.btn-secondary:hover{background:#E3E2DC}
+.btn-ghost:hover{background:#E3E2DC}
+.btn-sm{height:30px;padding:0 10px;font-size:13px}
+.btn-icon{width:36px;padding:0}
+.btn[disabled]{background:#E3E2DC;border-color:#D6D4CD;color:#6B6F77;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.s-new{background:#ECE8FF;color:#4F2FD6}
+.s-open{background:#E1E9FB;color:#1F4FB8}
+.s-pending{background:#FCEFD2;color:#8A5A00}
+.s-hold{background:#E3E2DC;color:#4A4E56}
+.s-solved{background:#DCF0E5;color:#17663F}
+.sla-ok{color:#4A4E56;box-shadow:inset 0 0 0 1px #D6D4CD}
+.sla-risk{background:#FCEFD2;color:#8A5A00}
+.sla-breach{background:#FBE3E1;color:#B42318}
+.prio{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:500}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:600;flex:none;position:relative}
+.av24{width:24px;height:24px;font-size:12px}
+.av32{width:32px;height:32px;font-size:12px}
+.c-blue{background:#DCE4FF;color:#1F3FA8}
+.c-teal{background:#D3EFEA;color:#0E6B5F}
+.c-amber{background:#F6E4C6;color:#7A4E00}
+.c-coral{background:#F8DCD7;color:#9A2E1F}
+.c-violet{background:#ECE8FF;color:#4F2FD6}
+.c-gray{background:#E3E2DC;color:#2A2D34}
+.tbl{display:grid;grid-template-columns:40px 92px minmax(0,1fr) 108px 96px 156px 168px 64px;align-items:center}
+.th{height:36px;display:flex;align-items:center;padding:0 8px;font-size:12px;line-height:16px;font-weight:500;color:#5F636B;background:#E3E2DC;border-bottom:1px solid #D6D4CD;white-space:nowrap}
+.tr{display:contents}
+.td{height:52px;display:flex;align-items:center;gap:8px;padding:0 8px;border-bottom:1px solid #D6D4CD;min-width:0}
+.tr.is-hover .td{background:#E3E2DC}
+.tr.is-sel .td{background:#E8EDFC}
+.tr.is-focus .td{box-shadow:inset 0 2px 0 #2F5CFF,inset 0 -2px 0 #2F5CFF}
+.tr.is-focus .td:first-child{box-shadow:inset 2px 2px 0 #2F5CFF,inset 0 -2px 0 #2F5CFF}
+.tr.is-focus .td:last-child{box-shadow:inset -2px 2px 0 #2F5CFF,inset 0 -2px 0 #2F5CFF}
+.tr.is-done .td{color:#5F636B}
+.subj{display:flex;flex-direction:column;min-width:0}
+.subj b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subj span{font-size:12px;line-height:16px;color:#5F636B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unread .subj b{font-weight:600}
+.cb{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;border:1.5px solid #8B8F96;border-radius:4px;background:#FAFAF8;cursor:pointer}
+.cb:checked{background:#2F5CFF;border-color:#2F5CFF}
+.box{position:relative;display:inline-flex;width:16px;height:16px;flex:none}
+.box svg{position:absolute;inset:0;pointer-events:none;color:#FFFFFF;display:none}
+.cb:checked + svg{display:block}
+.pg{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 8px;border-radius:6px;border:1px solid transparent;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:#2A2D34;font-variant-numeric:tabular-nums;cursor:pointer}
+.pg:hover{background:#E3E2DC}
+.pg[aria-current="page"]{background:#FAFAF8;border-color:#D6D4CD}
+.sk{background:#E3E2DC;border-radius:4px;animation:dvpulse 1.6s ease-in-out infinite}
+@keyframes dvpulse{0%,100%{opacity:1}50%{opacity:.55}}
+.msg{display:flex;gap:12px;align-items:flex-start}
+.msg-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.msg-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.msg-head b{font-weight:600}
+.assist{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px;display:flex;flex-direction:column}
+.assist-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #D6D4CD;font-size:12px;line-height:16px}
+.assist-h .lbl{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#2448D8}
+.note{background:#FBF3DF;border:1px solid #EBD9A8;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.note-h{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:600;color:#7A5200}
+.mention{color:#1F4FB8;background:#E1E9FB;border-radius:4px;padding:0 3px;font-weight:500}
+.caret{display:inline-block;width:2px;height:16px;background:#2F5CFF;vertical-align:-3px;margin-left:1px;animation:dvcaret 1s steps(2,start) infinite}
+@keyframes dvcaret{to{visibility:hidden}}
+.seg{display:inline-flex;padding:2px;background:#E3E2DC;border-radius:6px;gap:2px}
+.seg button{height:28px;padding:0 10px;border:1px solid transparent;border-radius:4px;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:#4A4E56;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.mcard{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.mrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+</style>
+</helmet>
+<div class="dv" style="width: 1440px; min-height: 2520px; background: #ECEBE6; padding: 64px; display: flex; flex-direction: column; gap: 56px">
+
+  <header style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 32px; border-bottom: 1px solid #D6D4CD">
+    <div class="eyebrow">Deskvio design system · 01d</div>
+    <h1 style="font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em">Data, feedback &amp; ticket content</h1>
+    <p class="muted" style="font-size: 16px; line-height: 24px; max-width: 760px">Tables for scanning, cards for phones. Conversation blocks keep public replies, internal notes and Assist output visibly apart, so nobody sends the wrong thing to a customer.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 class="sec-title">Ticket table · row states</h2>
+      <p class="sec-desc">52px rows on desktop. Under 720px each row becomes a card with the same fields in a fixed order: ID and SLA, subject, requester, then status, priority and assignee.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: start">
+
+      <div style="display: flex; flex-direction: column; padding-top: 36px">
+        <span class="use" style="height: 53px; display: flex; align-items: center">Default</span>
+        <span class="use" style="height: 53px; display: flex; align-items: center">Hover</span>
+        <span class="use" style="height: 53px; display: flex; align-items: center">Selected</span>
+        <span class="use" style="height: 53px; display: flex; align-items: center">Unread</span>
+        <span class="use" style="height: 53px; display: flex; align-items: center">Keyboard focus</span>
+        <span class="use" style="height: 53px; display: flex; align-items: center">SLA breached</span>
+        <span class="use" style="height: 53px; display: flex; align-items: center">Solved · muted</span>
+      </div>
+
+      <div class="card" style="overflow: hidden">
+        <div class="tbl" role="table" aria-label="Tickets">
+          <div class="tr" role="row">
+            <div class="th" role="columnheader"><span class="box"><input class="cb" type="checkbox" aria-label="Select all"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span></div>
+            <div class="th" role="columnheader">ID</div><div class="th" role="columnheader">Subject · requester</div><div class="th" role="columnheader">Status</div><div class="th" role="columnheader">Priority</div><div class="th" role="columnheader">SLA</div><div class="th" role="columnheader">Assignee</div><div class="th" role="columnheader" style="justify-content: flex-end">Updated</div>
+          </div>
+          <div class="tr" role="row">
+            <div class="td"><span class="box"><input class="cb" type="checkbox" aria-label="Select TM-1041"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span></div>
+            <div class="td tnum muted">TM-1041</div>
+            <div class="td"><div class="subj"><b>Slack integration stopped posting updates</b><span>Owen Clarke · Harbor &amp; Pine</span></div></div>
+            <div class="td"><span class="badge s-pending"><span class="dot" style="background: #D99A0B"></span>Pending</span></div>
+            <div class="td"><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#2F5CFF"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#2F5CFF"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D6D4CD"></rect></svg>Medium</span></div>
+            <div class="td"><span class="badge sla-ok" style="color: #5F636B"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 4.5v7M10 4.5v7"></path></svg>Paused</span></div>
+            <div class="td"><span class="av av24 c-blue">A</span><span style="white-space: nowrap">Ana Kovač</span></div>
+            <div class="td tnum muted" style="justify-content: flex-end">18m</div>
+          </div>
+          <div class="tr is-hover" role="row">
+            <div class="td"><span class="box"><input class="cb" type="checkbox" aria-label="Select TM-1039"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span></div>
+            <div class="td tnum muted">TM-1039</div>
+            <div class="td"><div class="subj"><b>Charged twice for March invoice</b><span>Priya Nair · Fieldnote</span></div></div>
+            <div class="td"><span class="badge s-new"><span class="dot" style="background: #6D4AFF"></span>New</span></div>
+            <div class="td"><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#D93636"></rect><path d="M8 4.5v4.25" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"></path><circle cx="8" cy="11.25" r="1" fill="#FFFFFF"></circle></svg>Urgent</span></div>
+            <div class="td"><span class="badge sla-risk tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg>18m left</span></div>
+            <div class="td muted">Unassigned</div>
+            <div class="td tnum muted" style="justify-content: flex-end">4m</div>
+          </div>
+          <div class="tr is-sel" role="row" aria-selected="true">
+            <div class="td"><span class="box"><input class="cb" type="checkbox" checked="" aria-label="Select TM-1042"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span></div>
+            <div class="td tnum muted">TM-1042</div>
+            <div class="td"><div class="subj"><b>Can't log in after enabling SSO</b><span>Laura Bennett · Brightline Studio</span></div></div>
+            <div class="td"><span class="badge s-open"><span class="dot" style="background: #2F5CFF"></span>Open</span></div>
+            <div class="td"><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>High</span></div>
+            <div class="td"><span class="badge sla-risk tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg>42m left</span></div>
+            <div class="td"><span class="av av24 c-blue">A</span><span style="white-space: nowrap">Ana Kovač</span></div>
+            <div class="td tnum muted" style="justify-content: flex-end">2m</div>
+          </div>
+          <div class="tr unread" role="row">
+            <div class="td"><span class="box"><input class="cb" type="checkbox" aria-label="Select TM-1044"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span></div>
+            <div class="td tnum" style="font-weight: 600"><span class="dot" style="background: #2F5CFF; width: 6px; height: 6px" aria-label="Unread"></span>TM-1044</div>
+            <div class="td"><div class="subj"><b>Webhook retries are flooding our endpoint</b><span>Daniel Okafor · Copperleaf</span></div></div>
+            <div class="td"><span class="badge s-new"><span class="dot" style="background: #6D4AFF"></span>New</span></div>
+            <div class="td"><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>High</span></div>
+            <div class="td"><span class="badge sla-ok tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg>3h 50m</span></div>
+            <div class="td"><span class="av av24 c-amber">S</span><span style="white-space: nowrap">Stefan Jovanović</span></div>
+            <div class="td tnum" style="justify-content: flex-end; font-weight: 600">now</div>
+          </div>
+          <div class="tr is-focus" role="row">
+            <div class="td"><span class="box"><input class="cb" type="checkbox" aria-label="Select TM-1036"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span></div>
+            <div class="td tnum muted">TM-1036</div>
+            <div class="td"><div class="subj"><b>CSV export is missing custom fields</b><span>Sofia Marić · Atelier Nova</span></div></div>
+            <div class="td"><span class="badge s-hold"><span class="dot" style="background: #8B8F96"></span>On hold</span></div>
+            <div class="td"><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#8B8F96"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D6D4CD"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D6D4CD"></rect></svg>Low</span></div>
+            <div class="td"><span class="badge sla-ok" style="color: #5F636B"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 4.5v7M10 4.5v7"></path></svg>Paused</span></div>
+            <div class="td"><span class="av av24 c-gray">M</span><span style="white-space: nowrap">Mia Horvat</span></div>
+            <div class="td tnum muted" style="justify-content: flex-end">1h</div>
+          </div>
+          <div class="tr" role="row">
+            <div class="td"><span class="box"><input class="cb" type="checkbox" aria-label="Select TM-1028"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span></div>
+            <div class="td tnum muted">TM-1028</div>
+            <div class="td"><div class="subj"><b>Two-factor codes not arriving by SMS</b><span>Tomás Ruiz · Kitebase</span></div></div>
+            <div class="td"><span class="badge s-open"><span class="dot" style="background: #2F5CFF"></span>Open</span></div>
+            <div class="td"><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>High</span></div>
+            <div class="td"><span class="badge sla-breach tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.5M8 10.75v.25"></path></svg>Breached 1h 05m</span></div>
+            <div class="td"><span class="av av24 c-teal">M</span><span style="white-space: nowrap">Marko Petrović</span></div>
+            <div class="td tnum muted" style="justify-content: flex-end">3h</div>
+          </div>
+          <div class="tr is-done" role="row">
+            <div class="td"><span class="box"><input class="cb" type="checkbox" aria-label="Select TM-1019"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span></div>
+            <div class="td tnum">TM-1019</div>
+            <div class="td"><div class="subj"><b style="font-weight: 400">How do I transfer workspace ownership?</b><span>Grace Liu · Pebble Bank</span></div></div>
+            <div class="td"><span class="badge s-solved"><span class="dot" style="background: #1E7F4F"></span>Solved</span></div>
+            <div class="td"><span class="prio" style="color: #5F636B"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#2F5CFF"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#2F5CFF"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D6D4CD"></rect></svg>Medium</span></div>
+            <div class="td">—</div>
+            <div class="td"><span class="av av24 c-blue">A</span><span style="white-space: nowrap">Ana Kovač</span></div>
+            <div class="td tnum" style="justify-content: flex-end">Dec 2</div>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 12px">
+          <span class="muted tnum" style="font-size: 13px">Showing 1–25 of 312</span>
+          <nav aria-label="Pagination" style="display: flex; align-items: center; gap: 4px">
+            <button class="pg" type="button" aria-label="Previous page" disabled="" style="color: #6B6F77"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 4.5 6.25 8l3.5 3.5"></path></svg></button>
+            <button class="pg" type="button" aria-current="page">1</button>
+            <button class="pg" type="button">2</button>
+            <button class="pg" type="button">3</button>
+            <span class="muted" style="padding: 0 4px">…</span>
+            <button class="pg" type="button">13</button>
+            <button class="pg" type="button" aria-label="Next page"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.25 4.5 3.5 3.5-3.5 3.5"></path></svg></button>
+          </nav>
+        </div>
+      </div>
+
+    </div>
+    <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: start">
+      <span class="use" style="padding-top: 2px">Mobile · cards</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+        <div class="mcard" style="width: 358px">
+          <div class="mrow" style="justify-content: space-between"><span class="tnum muted" style="font-size: 13px">TM-1042</span><span class="badge sla-risk tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg>42m left</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px"><b style="font-weight: 600; font-size: 15px; line-height: 22px">Can't log in after enabling SSO</b><span class="use" style="font-size: 13px; line-height: 18px">Laura Bennett · Brightline Studio · 2m</span></div>
+          <div class="mrow"><span class="badge s-open"><span class="dot" style="background: #2F5CFF"></span>Open</span><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>High</span><span class="av av24 c-blue" style="margin-left: auto" aria-label="Assigned to Ana Kovač">A</span></div>
+        </div>
+        <div class="mcard" style="width: 358px">
+          <div class="mrow" style="justify-content: space-between"><span class="tnum" style="font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px"><span class="dot" style="background: #2F5CFF; width: 6px; height: 6px"></span>TM-1044</span><span class="badge sla-ok tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg>3h 50m</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px"><b style="font-weight: 600; font-size: 15px; line-height: 22px">Webhook retries are flooding our endpoint</b><span class="use" style="font-size: 13px; line-height: 18px">Daniel Okafor · Copperleaf · now</span></div>
+          <div class="mrow"><span class="badge s-new"><span class="dot" style="background: #6D4AFF"></span>New</span><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>High</span><span class="av av24 c-amber" style="margin-left: auto" aria-label="Assigned to Stefan Jovanović">S</span></div>
+        </div>
+        <div class="mcard" style="width: 358px">
+          <div class="mrow" style="justify-content: space-between"><span class="tnum muted" style="font-size: 13px">TM-1028</span><span class="badge sla-breach tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.5M8 10.75v.25"></path></svg>Breached 1h 05m</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px"><b style="font-weight: 600; font-size: 15px; line-height: 22px">Two-factor codes not arriving by SMS</b><span class="use" style="font-size: 13px; line-height: 18px">Tomás Ruiz · Kitebase · 3h</span></div>
+          <div class="mrow"><span class="badge s-open"><span class="dot" style="background: #2F5CFF"></span>Open</span><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>High</span><span class="av av24 c-teal" style="margin-left: auto" aria-label="Assigned to Marko Petrović">M</span></div>
+        </div>
+        <button class="btn btn-secondary" type="button" style="height: 44px; width: 358px">Load 25 more <span class="muted tnum">· 25 of 312</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 16px; align-items: stretch">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <h2 class="sec-title">Empty states</h2>
+      <div class="card" style="padding: 32px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; flex: 1; justify-content: center">
+        <span style="width: 40px; height: 40px; border-radius: 10px; background: #E3E2DC; display: flex; align-items: center; justify-content: center; color: #4A4E56"><svg width="20" height="20" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"></path></svg></span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="font-size: 15px; line-height: 22px; font-weight: 600">No tickets match these filters</h3><p class="muted">Status: Pending · Priority: Urgent · Assignee: me</p></div>
+        <button class="btn btn-secondary" type="button">Clear filters</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <span class="sec-title" style="visibility: hidden" aria-hidden="true">.</span>
+      <div class="card" style="padding: 32px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; flex: 1; justify-content: center">
+        <span style="width: 40px; height: 40px; border-radius: 10px; background: #DCF0E5; display: flex; align-items: center; justify-content: center; color: #17663F"><svg width="20" height="20" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg></span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="font-size: 15px; line-height: 22px; font-weight: 600">You're all caught up</h3><p class="muted">New tickets assigned to you will show up here in real time.</p></div>
+        <a class="btn btn-ghost" href="#unassigned" style="color: #2448D8">View unassigned · 5</a>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <h2 class="sec-title">Skeleton loading</h2>
+      <div class="card" style="padding: 0; overflow: hidden; flex: 1" aria-busy="true" aria-label="Loading tickets">
+        <div style="height: 36px; background: #E3E2DC; border-bottom: 1px solid #D6D4CD"></div>
+        <div style="display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 16px; border-bottom: 1px solid #D6D4CD"><div class="sk" style="width: 16px; height: 16px"></div><div class="sk" style="width: 56px; height: 10px"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><div class="sk" style="width: 70%; height: 10px"></div><div class="sk" style="width: 40%; height: 8px"></div></div><div class="sk" style="width: 64px; height: 20px"></div><div class="sk" style="width: 24px; height: 24px; border-radius: 50%"></div></div>
+        <div style="display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 16px; border-bottom: 1px solid #D6D4CD"><div class="sk" style="width: 16px; height: 16px"></div><div class="sk" style="width: 56px; height: 10px"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><div class="sk" style="width: 55%; height: 10px"></div><div class="sk" style="width: 32%; height: 8px"></div></div><div class="sk" style="width: 64px; height: 20px"></div><div class="sk" style="width: 24px; height: 24px; border-radius: 50%"></div></div>
+        <div style="display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 16px; border-bottom: 1px solid #D6D4CD"><div class="sk" style="width: 16px; height: 16px"></div><div class="sk" style="width: 56px; height: 10px"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><div class="sk" style="width: 78%; height: 10px"></div><div class="sk" style="width: 44%; height: 8px"></div></div><div class="sk" style="width: 64px; height: 20px"></div><div class="sk" style="width: 24px; height: 24px; border-radius: 50%"></div></div>
+        <div style="display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 16px"><div class="sk" style="width: 16px; height: 16px"></div><div class="sk" style="width: 56px; height: 10px"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><div class="sk" style="width: 48%; height: 10px"></div><div class="sk" style="width: 28%; height: 8px"></div></div><div class="sk" style="width: 64px; height: 20px"></div><div class="sk" style="width: 24px; height: 24px; border-radius: 50%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 class="sec-title">Ticket content · reply, internal note, Assist</h2>
+      <p class="sec-desc">Public replies sit on the surface. Internal notes are warm-tinted with a lock and a label that says who can see them. Assist output is framed, labelled and never sent on its own — the agent always inserts and edits first.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start">
+
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 20px">
+        <span class="use">Thread · TM-1042</span>
+        <div class="msg">
+          <span class="av av32 c-coral">LB</span>
+          <div class="msg-body">
+            <div class="msg-head"><b>Laura Bennett</b><span class="use">Brightline Studio · via portal · Today 10:42</span></div>
+            <p>Hi, since we switched on Google SSO this morning, three people on our design team get "Account not linked" when they sign in. Their emails are the same as before. We have a client review at 2 pm — can you help quickly?</p>
+          </div>
+        </div>
+        <div class="assist" role="region" aria-label="Assist summary">
+          <div class="assist-h">
+            <span class="lbl"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2.5"></rect><path d="M4.75 6h6.5M4.75 9h3.5M10.5 8v2.75"></path></svg>Assist</span>
+            <span style="font-weight: 500">Summary</span>
+            <span class="muted tnum">· from 4 messages · 10:59</span>
+            <button class="btn btn-ghost btn-sm" type="button" style="margin-left: auto; height: 26px; font-size: 12px">Refresh</button>
+          </div>
+          <p style="padding: 12px 14px">Three Brightline users can't sign in after SSO was enforced; their Taskmint accounts were created with passwords and aren't linked to Google yet. Customer has a deadline at 14:00.</p>
+        </div>
+        <div class="note">
+          <div class="note-h"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="7" width="9.5" height="6.75" rx="1.5"></rect><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"></path></svg>Internal note · only agents can see this</div>
+          <div class="msg" style="gap: 10px">
+            <span class="av av24 c-teal">M</span>
+            <div class="msg-body" style="gap: 2px">
+              <div class="msg-head"><b>Marko Petrović</b><span class="use" style="color: #7A5200">10:55</span></div>
+              <p><span class="mention">@Ana</span> known issue with accounts created before Oct 1. Re-linking from Admin › Users fixes it — no need to escalate.</p>
+            </div>
+          </div>
+        </div>
+        <div class="msg">
+          <span class="av av32 c-blue">AK</span>
+          <div class="msg-body">
+            <div class="msg-head"><b>Ana Kovač</b><span class="use">Public reply · 11:02</span></div>
+            <p>Hi Laura, thanks for the quick details. I've re-linked the three accounts to Google on our side. They can sign in with "Continue with Google" now — no password needed. If anyone still sees the error, reply here and I'll stay on it until your review.</p>
+            <span class="use" style="display: inline-flex; align-items: center; gap: 4px"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 8.5 3 3 6-7M8.5 11.5l1 1 4.5-5.5"></path></svg>Seen by Laura · 11:04</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <span class="use">Assist · suggested reply · streaming</span>
+          <div class="assist" aria-live="polite">
+            <div class="assist-h">
+              <span class="lbl"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2.5"></rect><path d="M4.75 6h6.5M4.75 9h3.5M10.5 8v2.75"></path></svg>Assist</span>
+              <span style="font-weight: 500">Drafting a reply…</span>
+              <button class="btn btn-secondary btn-sm" type="button" style="margin-left: auto; height: 26px; font-size: 12px">Stop</button>
+            </div>
+            <p style="padding: 12px 14px; color: #2A2D34">Hi Laura, thanks for flagging this before your review. The three accounts were created with a password before SSO was turned on, so Google can't match them yet. I've<span class="caret"></span></p>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <span class="use">Assist · suggested reply · ready</span>
+          <div class="assist">
+            <div class="assist-h">
+              <span class="lbl"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2.5"></rect><path d="M4.75 6h6.5M4.75 9h3.5M10.5 8v2.75"></path></svg>Assist</span>
+              <span style="font-weight: 500">Suggested reply</span>
+              <span class="muted">· based on KB "Link existing accounts to SSO"</span>
+            </div>
+            <p style="padding: 12px 14px 4px">Hi Laura, thanks for flagging this before your review. The three accounts were created with a password before SSO was turned on, so Google can't match them yet. I've re-linked them on our side — they can sign in with "Continue with Google" right away.</p>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px 12px">
+              <button class="btn btn-secondary btn-sm" type="button">Insert into reply</button>
+              <button class="btn btn-ghost btn-sm" type="button">Try again</button>
+              <button class="btn btn-ghost btn-sm" type="button">Discard</button>
+              <span class="use" style="margin-left: auto">You review and send. Assist never sends.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <span class="use">Assist · auto-triage suggestion · ticket properties</span>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px dashed #B9BCC4; border-radius: 6px">
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #2448D8"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2.5"></rect><path d="M4.75 6h6.5M4.75 9h3.5M10.5 8v2.75"></path></svg>Assist</span>
+            <span style="font-size: 13px">Category <b style="font-weight: 600">Login &amp; SSO</b> · Priority <b style="font-weight: 600">High</b></span>
+            <span style="margin-left: auto; display: flex; gap: 4px"><button class="btn btn-secondary btn-sm" type="button">Apply</button><button class="btn btn-ghost btn-sm" type="button">Dismiss</button></span>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <span class="use">Composer · internal note mode</span>
+          <div style="border: 1px solid #EBD9A8; border-radius: 10px; background: #FBF3DF; display: flex; flex-direction: column">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #EBD9A8">
+              <div class="seg" role="group" aria-label="Reply type" style="background: #F3E6C4"><button type="button" aria-pressed="false">Public reply</button><button type="button" aria-pressed="true"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="7" width="9.5" height="6.75" rx="1.5"></rect><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"></path></svg>Internal note</button></div>
+              <span style="font-size: 12px; color: #7A5200; font-weight: 500">Laura won't see this</span>
+            </div>
+            <label for="note-ta" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Internal note</label>
+            <textarea id="note-ta" style="height: 72px; border: 0; background: transparent; padding: 10px 12px; font-family: inherit; font-size: 14px; line-height: 20px; color: #2A2D34; resize: none">@Marko re-linked all three, closing once Laura confirms.</textarea>
+            <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 8px 10px">
+              <button class="btn btn-primary btn-sm" type="button" style="background: #2A2D34">Add note</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:2520}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+
+
+</body></html>

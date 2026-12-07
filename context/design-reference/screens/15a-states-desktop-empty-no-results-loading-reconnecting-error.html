@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>App states — Deskvio</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Geist @font-face rules removed: the app loads Geist separately -->
+<style>
+body{margin:0;background:#ECEBE6}
+*,*::before,*::after{box-sizing:border-box}
+.dv{font-family:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2A2D34;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.dv h1,.dv h2,.dv h3,.dv h4,.dv p,.dv ul,.dv ol{margin:0}
+.dv ul,.dv ol{padding:0;list-style:none}
+.tnum{font-variant-numeric:tabular-nums}
+.muted{color:#5F636B}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:#2448D8;text-decoration:none}
+a:hover{color:#2449D8;text-decoration:underline}
+.wm{font-weight:600;letter-spacing:-0.035em;line-height:1}
+.card{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px}
+.use{font-size:12px;line-height:16px;color:#5F636B}
+.sec-h{font-size:12px;line-height:16px;font-weight:600;color:#5F636B}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid transparent;font-family:inherit;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none;color:#2A2D34;background:transparent;position:relative}
+.btn:hover{text-decoration:none}
+.btn:focus-visible{outline:2px solid #2F5CFF;outline-offset:2px}
+.btn-primary{background:#2F5CFF;color:#FFFFFF}
+.btn-primary:hover{background:#2449D8;color:#FFFFFF}
+.btn-secondary{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.btn-secondary:hover{background:#E3E2DC;color:#2A2D34}
+.btn-ghost{color:#2A2D34}
+.btn-ghost:hover{background:#E3E2DC;color:#2A2D34}
+.btn-danger{background:#B42318;color:#FFFFFF}
+.btn[disabled],.btn[aria-disabled="true"]{background:#E3E2DC;border-color:#D6D4CD;color:#5F636B;cursor:not-allowed}
+.btn-ghost[disabled]{background:transparent;border-color:transparent}
+.btn-sm{height:30px;padding:0 10px;font-size:13px}
+.btn-lg{height:44px;padding:0 18px;font-size:15px}
+.btn-icon{width:36px;padding:0}
+.btn-sm.btn-icon{width:30px}
+.btn-block{width:100%}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid #D6D4CD;border-bottom-width:2px;border-radius:4px;background:#FAFAF8;font-size:12px;line-height:16px;color:#5F636B}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.label{font-size:13px;line-height:18px;font-weight:500;color:#2A2D34}
+.opt{font-weight:400;color:#5F636B}
+.hint{font-size:12px;line-height:16px;color:#5F636B}
+.input{height:36px;width:100%;padding:0 12px;border:1px solid #D6D4CD;border-radius:6px;background:#FAFAF8;font-family:inherit;font-size:14px;line-height:20px;color:#2A2D34;min-width:0}
+.input::placeholder{color:#6B6F77}
+.input:focus{outline:2px solid #2F5CFF;outline-offset:2px;border-color:#2F5CFF}
+textarea.input{height:auto;min-height:96px;padding:8px 12px;resize:vertical}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.s-new{background:#ECE8FF;color:#4F2FD6}
+.s-open{background:#E1E9FB;color:#1F4FB8}
+.s-pending{background:#FCEFD2;color:#8A5A00}
+.s-hold{background:#E3E2DC;color:#4A4E56}
+.s-solved{background:#DCF0E5;color:#17663F}
+.s-closed{background:#D6D4CD;color:#2A2D34}
+.sla-ok{background:transparent;color:#4A4E56;box-shadow:inset 0 0 0 1px #D6D4CD}
+.sla-risk{background:#FCEFD2;color:#8A5A00}
+.sla-breach{background:#FBE3E1;color:#B42318}
+.sla-met{background:#DCF0E5;color:#17663F}
+.sla-pause{background:transparent;color:#5F636B;box-shadow:inset 0 0 0 1px #D6D4CD}
+.prio{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500;background:#E3E2DC;color:#2A2D34;white-space:nowrap}
+.chip-out{background:transparent;box-shadow:inset 0 0 0 1px #D6D4CD}
+.chip-dark{background:#2A2D34;color:#FAFAF8}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:600;flex:none;position:relative;letter-spacing:0}
+.av20{width:20px;height:20px;font-size:12px}
+.av24{width:24px;height:24px;font-size:12px}
+.av28{width:28px;height:28px;font-size:12px}
+.av32{width:32px;height:32px;font-size:12px}
+.av40{width:40px;height:40px;font-size:14px}
+.c-blue{background:#DCE4FF;color:#1F3FA8}
+.c-teal{background:#D3EFEA;color:#0E6B5F}
+.c-amber{background:#F6E4C6;color:#7A4E00}
+.c-coral{background:#F8DCD7;color:#9A2E1F}
+.c-violet{background:#ECE8FF;color:#4F2FD6}
+.c-gray{background:#E3E2DC;color:#2A2D34}
+.pres{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;border:2px solid #FAFAF8}
+.on{background:#1E7F4F}
+.away{background:#D99A0B}
+.stack{display:flex;align-items:center}
+.stack .av{box-shadow:0 0 0 2px #FAFAF8}
+.stack .av + .av{margin-left:-6px}
+.seg{display:inline-flex;padding:2px;background:#E3E2DC;border-radius:6px;gap:2px}
+.seg button{height:28px;padding:0 9px;border:1px solid transparent;border-radius:4px;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:#4A4E56;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #D6D4CD;overflow-x:auto}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;font-family:inherit;font-size:14px;font-weight:500;color:#5F636B;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tab:hover{color:#2A2D34;text-decoration:none}
+.tab[aria-selected="true"]{color:#2A2D34;border-bottom-color:#2F5CFF}
+.count{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;background:#E3E2DC;color:#4A4E56;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.typing{display:inline-flex;gap:3px;align-items:center}
+.typing i{width:5px;height:5px;border-radius:50%;background:#5F636B;animation:dvblink 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dvblink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.box{position:relative;display:inline-flex;width:16px;height:16px;flex:none}
+.cb{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;border:1.5px solid #8B8F96;border-radius:4px;background:#FAFAF8;cursor:pointer}
+.cb:checked,.cb.is-mixed{background:#2F5CFF;border-color:#2F5CFF}
+.cb:focus-visible{outline:2px solid #2F5CFF;outline-offset:2px}
+.box svg{position:absolute;inset:0;pointer-events:none;color:#FFFFFF;display:none}
+.cb:checked + svg,.cb.is-mixed + svg{display:block}
+.rd{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;border:1.5px solid #8B8F96;border-radius:50%;background:#FAFAF8;flex:none;cursor:pointer}
+.rd:checked{border:5px solid #2F5CFF;background:#FFFFFF}
+.sk{background:#E3E2DC;border-radius:4px;animation:dvpulse 1.6s ease-in-out infinite}
+@keyframes dvpulse{0%,100%{opacity:1}50%{opacity:.55}}
+.spin{animation:dvspin .8s linear infinite}
+@keyframes dvspin{to{transform:rotate(360deg)}}
+.caret{display:inline-block;width:2px;height:16px;background:#2F5CFF;vertical-align:-3px;margin-left:1px;animation:dvcaret 1s steps(2,start) infinite}
+@keyframes dvcaret{to{visibility:hidden}}
+.livedot{width:8px;height:8px;border-radius:50%;background:#1E7F4F;box-shadow:0 0 0 0 rgba(30,127,79,.45);animation:dvlive 2s infinite}
+@keyframes dvlive{0%{box-shadow:0 0 0 0 rgba(30,127,79,.45)}70%{box-shadow:0 0 0 6px rgba(30,127,79,0)}100%{box-shadow:0 0 0 0 rgba(30,127,79,0)}}
+
+/* shell */
+.app{height:100vh;display:flex;background:#ECEBE6;overflow:hidden;position:relative}
+.side{width:232px;flex:none;background:#2A2D34;color:#B9BCC4;flex-direction:column;padding:0 12px 12px;gap:2px}
+.side-logo{height:56px;display:flex;align-items:center;gap:8px;padding:0 8px;color:#FAFAF8;text-decoration:none}
+.side-logo:hover{text-decoration:none;color:#FAFAF8}
+.orgsw{display:flex;align-items:center;gap:8px;height:36px;padding:0 8px;border:1px solid #3B3F48;border-radius:6px;margin-bottom:14px;color:#FAFAF8;background:transparent;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;width:100%;text-align:left}
+.orgsw:hover{background:#33363E}
+.tile{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;color:#FFFFFF;font-weight:600;flex:none}
+.nav{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:6px;color:#B9BCC4;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.nav:hover{background:#33363E;color:#FAFAF8;text-decoration:none}
+.nav[aria-current="page"]{background:#3B3F48;color:#FFFFFF}
+.nav .n{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;color:#9EA2AA}
+.nav[aria-current="page"] .n{color:#FFFFFF;background:#2F5CFF;border-radius:4px;padding:0 6px;line-height:18px}
+.nav-lbl{font-size:12px;line-height:16px;color:#9EA2AA;padding:16px 10px 6px}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid #3B3F48;border-radius:0;background:transparent;border-left:0;border-right:0;border-bottom:0;color:#B9BCC4;font-family:inherit;text-align:left;cursor:pointer;width:100%}
+.me:hover{background:#33363E}
+.me .pres{border-color:#2A2D34}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:56px;flex:none;align-items:center;gap:12px;padding:0 20px 0 24px;border-bottom:1px solid #D6D4CD;background:#FAFAF8}
+.gsearch{position:relative;display:flex;align-items:center;flex:1;max-width:520px}
+.gsearch svg.lead{position:absolute;left:12px;color:#5F636B;pointer-events:none}
+.gsearch .input{padding-left:36px;padding-right:40px;background:#ECEBE6}
+.gsearch .kbd{position:absolute;right:8px}
+.nbadge{position:absolute;top:2px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:4px;background:#2F5CFF;color:#FFFFFF;font-size:12px;line-height:16px;font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FAFAF8}
+.avbtn{width:36px;height:36px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.avbtn:focus-visible{outline:2px solid #2F5CFF;outline-offset:2px}
+.content{flex:1;min-height:0;overflow:auto}
+.pad{padding:20px 24px 32px}
+.mtop{height:56px;flex:none;align-items:center;gap:2px;padding:0 4px 0 12px;border-bottom:1px solid #D6D4CD;background:#FAFAF8}
+.mtop h1{font-size:17px;line-height:24px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;padding:0;border:0;border-radius:6px;background:transparent;color:#2A2D34;display:inline-flex;align-items:center;justify-content:center;position:relative;cursor:pointer;flex:none;text-decoration:none}
+.ib:hover{background:#E3E2DC;text-decoration:none;color:#2A2D34}
+.ib:focus-visible{outline:2px solid #2F5CFF;outline-offset:-2px}
+.ib .nbadge{top:6px;right:5px}
+.tabbar{flex:none;height:64px;border-top:1px solid #D6D4CD;background:#FAFAF8;align-items:stretch;padding:0 4px}
+.tab-i{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;line-height:16px;font-weight:500;color:#5F636B;text-decoration:none;min-height:44px;position:relative}
+.tab-i:hover{text-decoration:none;color:#2A2D34}
+.tab-i[aria-current="page"]{color:#2448D8}
+.tab-i .nbadge{top:6px;right:calc(50% - 22px);box-shadow:0 0 0 2px #FAFAF8}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ph h1{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-0.01em}
+
+/* overlays */
+.ovl{position:fixed;inset:0;z-index:40;background:rgba(42,45,52,0.45);display:flex;align-items:center;justify-content:center;padding:24px}
+.pop{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px;box-shadow:0 1px 2px rgba(42,45,52,0.06),0 6px 16px rgba(42,45,52,0.08)}
+.modal{background:#FAFAF8;border-radius:10px;box-shadow:0 2px 6px rgba(42,45,52,0.08),0 20px 48px rgba(42,45,52,0.16);display:flex;flex-direction:column;max-height:100%;width:100%}
+.mhead{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #D6D4CD}
+.mfoot{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:14px 20px;border-top:1px solid #D6D4CD}
+.sheetwrap{position:fixed;inset:0;z-index:40;background:rgba(42,45,52,0.45);flex-direction:column;justify-content:flex-end}
+.sheet{background:#FAFAF8;border-radius:10px 10px 0 0;max-height:88%;display:flex;flex-direction:column;box-shadow:0 -2px 6px rgba(42,45,52,0.08)}
+.handle{width:36px;height:4px;border-radius:2px;background:#D6D4CD;margin:8px auto 0}
+.sheet-h{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-bottom:1px solid #D6D4CD}
+.sheet-h h2{flex:1;font-size:17px;line-height:24px;font-weight:600}
+.sheet-b{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:20px}
+.sheet-f{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #D6D4CD}
+.optchip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #D6D4CD;border-radius:6px;background:#FAFAF8;font-family:inherit;font-size:14px;font-weight:500;color:#2A2D34;cursor:pointer}
+.optchip[aria-pressed="true"]{background:#E1E9FB;border-color:#C9D6F4;color:#1F4FB8}
+
+/* notifications */
+.npanel{position:absolute;top:52px;right:68px;z-index:30;width:420px;max-height:600px;display:flex;flex-direction:column;overflow:hidden}
+.nhead{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 16px;border-bottom:1px solid #D6D4CD}
+.nhead h2{flex:1;font-size:15px;line-height:22px;font-weight:600}
+.nlist{overflow:auto;flex:1}
+.ngroup{padding:10px 16px 6px;font-size:12px;line-height:16px;font-weight:600;color:#5F636B;background:#FAFAF8}
+.nitem{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid #E3E2DC;color:#2A2D34;text-decoration:none;position:relative}
+.nitem:hover{background:#ECEBE6;text-decoration:none;color:#2A2D34}
+.nitem.unread{background:#F1F4FD}
+.nitem.unread:hover{background:#E8EDFC}
+.nic{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none}
+.nbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nbody .t{font-size:14px;line-height:20px}
+.nbody .q{font-size:13px;line-height:18px;color:#5F636B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nbody .m{font-size:12px;line-height:16px;color:#5F636B}
+.udot{width:8px;height:8px;border-radius:50%;background:#2F5CFF;flex:none;margin-top:6px}
+.nfoot{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid #D6D4CD}
+
+/* table */
+.tbl{display:grid;align-items:center}
+.tr{display:contents}
+.th{height:36px;display:flex;align-items:center;gap:4px;padding:0 8px;font-size:12px;line-height:16px;font-weight:500;color:#5F636B;background:#E3E2DC;border-bottom:1px solid #D6D4CD;white-space:nowrap}
+.td{height:52px;display:flex;align-items:center;gap:8px;padding:0 8px;border-bottom:1px solid #D6D4CD;min-width:0;background:#FAFAF8}
+.tr:hover .td{background:#ECEBE6}
+.tr.sel .td{background:#E8EDFC}
+.tr.unread .subj b{font-weight:600}
+.subj{display:flex;flex-direction:column;min-width:0}
+.subj b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subj span{font-size:12px;line-height:16px;color:#5F636B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subj a{color:#2A2D34}
+.viewing{display:inline-flex;align-items:center;gap:4px;flex:none;color:#0E6B5F;font-size:12px;font-weight:500}
+
+/* ticket */
+.thread-msg{display:flex;gap:12px;align-items:flex-start}
+.msg-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.msg-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.msg-h b{font-weight:600}
+.sys{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:#5F636B;padding-left:44px}
+.sys svg{flex:none}
+.note{background:#FBF3DF;border:1px solid #EBD9A8;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.note-h{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:600;color:#7A5200}
+.mention{color:#1F4FB8;background:#E1E9FB;border-radius:4px;padding:0 3px;font-weight:500}
+.assist{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px;display:flex;flex-direction:column}
+.assist-h{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 8px 6px 14px;font-size:12px;line-height:16px}
+.assist-h .lbl{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#2448D8}
+.assist-b{padding:0 14px 12px;border-top:0}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumb{display:flex;flex-direction:column;gap:6px;width:176px;padding:6px;border:1px solid #D6D4CD;border-radius:8px;background:#FAFAF8;text-decoration:none;color:#2A2D34}
+.thumb:hover{border-color:#8B8F96;text-decoration:none;color:#2A2D34}
+.thumb-img{height:100px;border-radius:4px;background:#E3E2DC;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pick{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;padding:0 8px;margin:0 -8px;border:0;border-radius:6px;background:transparent;font-family:inherit;font-size:14px;color:#2A2D34;text-align:left;cursor:pointer}
+.pick:hover{background:#E3E2DC}
+.pick .chev{margin-left:auto;color:#5F636B}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;align-items:center}
+.kv > dt{font-size:12px;line-height:16px;color:#5F636B}
+.kv > dd{margin:0;min-width:0}
+.aisug{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px dashed #B9BCC4;border-radius:6px;font-size:13px;line-height:18px}
+.side-sec{padding:16px 20px;border-bottom:1px solid #D6D4CD;display:flex;flex-direction:column;gap:12px}
+.tl{display:flex;flex-direction:column;gap:10px}
+.tl li{display:grid;grid-template-columns:44px 1fr;gap:8px;font-size:13px;line-height:18px}
+.tl li span:first-child{color:#5F636B;font-variant-numeric:tabular-nums}
+.composer{border:1px solid #D6D4CD;border-radius:10px;background:#FAFAF8;display:flex;flex-direction:column}
+.composer.internal{background:#FBF3DF;border-color:#EBD9A8}
+.c-top{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid #E3E2DC}
+.composer.internal .c-top{border-bottom-color:#EBD9A8}
+.c-text{width:100%;min-height:88px;border:0;background:transparent;padding:10px 12px;font-family:inherit;font-size:14px;line-height:20px;color:#2A2D34;resize:none}
+.c-text:focus{outline:none}
+.c-bot{display:flex;align-items:center;gap:4px;padding:6px 8px 8px}
+
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.kpi{padding:16px;display:flex;flex-direction:column;gap:8px}
+.kpi .v{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:500}
+.up-good{color:#17663F}
+.down-good{color:#17663F}
+.bad{color:#B42318}
+.chart-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chart-h h2{font-size:15px;line-height:22px;font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;line-height:16px;color:#2A2D34}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lkey{width:14px;height:3px;border-radius:2px;display:inline-block}
+.hit .tip{opacity:0;transition:opacity .1s}
+.hit:hover .tip{opacity:1}
+.hit:hover .xh{opacity:1}
+.xh{opacity:0}
+.bar:hover{opacity:.85}
+.dgrid{display:grid;gap:12px}
+.m-flex,.m-block{display:none}
+
+@media (max-width:720px){
+  .d-only{display:none !important}
+  .m-flex{display:flex}
+  .m-block{display:block}
+  .btn{min-height:44px}
+  .btn-sm{min-height:40px}
+  .input{height:44px}
+  textarea.input{height:auto}
+  .pad{padding:12px 16px 24px}
+  .ovl{padding:0;background:#FAFAF8;align-items:stretch}
+  .modal{border-radius:0;box-shadow:none;max-width:none !important;height:100%}
+  .npanel{position:fixed;inset:0;top:0;right:0;width:auto;max-height:none;border-radius:0;border:0;box-shadow:none;z-index:45}
+}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;align-items:start}
+.state{display:flex;flex-direction:column;gap:10px;min-width:0}
+.route{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px;line-height:16px;color:#5F636B}
+.route b{color:#2A2D34;font-weight:600}
+.route code{font-family:inherit;font-variant-numeric:tabular-nums;background:#E3E2DC;color:#2A2D34;border-radius:4px;padding:1px 5px}
+.frame{background:#ECEBE6;border:1px solid #D6D4CD;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:340px}
+.ftop{height:44px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;background:#FAFAF8;border-bottom:1px solid #D6D4CD}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:32px 24px}
+.etile{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;font-size:13px;line-height:18px}
+@media (max-width:720px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .hide-m{display:none !important}
+}
+@media (max-width:720px){.st-pad{padding-left:16px !important;padding-right:16px !important}}</style>
+</helmet>
+<div class="dv" style="min-height: 100vh; background: #ECEBE6"><header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px 40px; border-bottom: 1px solid #D6D4CD" class="st-pad"><span style="display: inline-flex; align-items: center; gap: 8px"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-5 4v-4.4A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z" fill="#2F5CFF"></path><rect x="7" y="9.25" width="10" height="2.5" rx="1.25" fill="#FFFFFF"></rect></svg><span class="wm" style="font-size: 18px">deskvio</span></span><span class="muted hide-m" style="font-size: 13px">Each state is shown inside the area of the app it replaces.</span></header><main class="st-pad" style="padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 28px"><div style="display: flex; flex-direction: column; gap: 6px"><h1 style="font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">App states</h1><p class="muted">Empty, no results, loading, lost connection and errors. Same layout as the real screen, so nothing jumps when data arrives.</p></div><div class="grid2"><section class="state" aria-label="Empty inbox"><div class="route"><b>15.1 Empty inbox</b><code>/app/inbox?view=mine</code></div><div class="frame"><div class="ftop" role="tablist" aria-label="Saved views" style="padding: 0 6px; gap: 0"><span class="tab" role="tab" aria-selected="false" style="height: 44px">All open <span class="count">38</span></span><span class="tab" role="tab" aria-selected="false" style="height: 44px">Unassigned <span class="count">5</span></span><span class="tab" role="tab" aria-selected="true" style="height: 44px">Mine <span class="count">0</span></span></div><div class="empty"><span class="etile" style="background: #DCF0E5; color: #17663F"><svg width="22" height="22" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><h2 style="font-size: 17px; line-height: 24px; font-weight: 600">No tickets here — nice work</h2><p class="muted" style="max-width: 320px">New tickets assigned to you will show up here in real time.</p></div><a class="btn btn-secondary" href="Inbox.dc.html">View unassigned <span class="count">5</span></a></div></div></section><section class="state" aria-label="No search results"><div class="route"><b>15.2 No search results</b><code>/app/search?q=…</code></div><div class="frame"><div class="ftop" style="gap: 8px"><div style="position: relative; display: flex; align-items: center; flex: 1; max-width: 420px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 10px; color: #5F636B"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg><label for="nr-q" class="sr">Search</label><input class="input" id="nr-q" type="search" value="refund pixel gems" style="height: 32px; padding-left: 32px; background: #ECEBE6"></div></div><div class="ftop" role="tablist" aria-label="Result types" style="padding: 0 6px; gap: 0; background: #ECEBE6"><span class="tab" role="tab" aria-selected="true" style="height: 44px">Tickets <span class="count">0</span></span><span class="tab" role="tab" aria-selected="false" style="height: 44px">Customers <span class="count">0</span></span><span class="tab" role="tab" aria-selected="false" style="height: 44px">Articles <span class="count">0</span></span></div><div class="empty"><span class="etile" style="background: #E3E2DC; color: #2A2D34"><svg width="22" height="22" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><h2 style="font-size: 17px; line-height: 24px; font-weight: 600">No results for "refund pixel gems"</h2><p class="muted" style="max-width: 360px">Check the spelling or try fewer words. Closed tickets are hidden unless you include them.</p></div><div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center"><button class="btn btn-secondary" type="button">Include closed tickets</button><button class="btn btn-ghost" type="button">Clear search</button></div></div></div></section><section class="state" aria-label="Loading · ticket queue"><div class="route"><b>15.3 Loading · ticket queue</b><code>/app/inbox</code></div><div class="frame" aria-busy="true" aria-label="Loading tickets"><div class="ftop" style="gap: 16px"><span class="sk" style="display: block; width: 84px; height: 12px"></span><span class="sk" style="display: block; width: 92px; height: 12px"></span><span class="sk" style="display: block; width: 64px; height: 12px"></span></div><div style="display: flex; gap: 8px; padding: 12px 14px"><span class="sk" style="display: block; width: 96px; height: 28px; border-radius: 6px"></span><span class="sk" style="display: block; width: 80px; height: 28px; border-radius: 6px"></span><span class="sk" style="display: block; width: 88px; height: 28px; border-radius: 6px"></span></div><div style="margin: 0 14px 14px; border: 1px solid #D6D4CD; border-radius: 10px; overflow: hidden"><div style="height: 36px; background: #E3E2DC; border-bottom: 1px solid #D6D4CD"></div><div style="display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 14px; border-bottom: 1px solid #D6D4CD; background: #FAFAF8"><span class="sk" style="display: block; width: 16px; height: 16px"></span><span class="sk" style="display: block; width: 52px; height: 10px"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="sk" style="display: block; width: 72%; height: 10px"></span><span class="sk" style="display: block; width: 40%; height: 8px"></span></span><span class="hide-m" style="display: flex; gap: 14px; align-items: center"><span class="sk" style="display: block; width: 64px; height: 20px"></span><span class="sk" style="display: block; width: 56px; height: 10px"></span><span class="sk" style="display: block; width: 72px; height: 20px"></span></span><span class="sk" style="display: block; width: 24px; height: 24px; border-radius: 50%"></span></div><div style="display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 14px; border-bottom: 1px solid #D6D4CD; background: #FAFAF8"><span class="sk" style="display: block; width: 16px; height: 16px"></span><span class="sk" style="display: block; width: 52px; height: 10px"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="sk" style="display: block; width: 58%; height: 10px"></span><span class="sk" style="display: block; width: 32%; height: 8px"></span></span><span class="hide-m" style="display: flex; gap: 14px; align-items: center"><span class="sk" style="display: block; width: 64px; height: 20px"></span><span class="sk" style="display: block; width: 56px; height: 10px"></span><span class="sk" style="display: block; width: 72px; height: 20px"></span></span><span class="sk" style="display: block; width: 24px; height: 24px; border-radius: 50%"></span></div><div style="display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 14px; border-bottom: 1px solid #D6D4CD; background: #FAFAF8"><span class="sk" style="display: block; width: 16px; height: 16px"></span><span class="sk" style="display: block; width: 52px; height: 10px"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="sk" style="display: block; width: 80%; height: 10px"></span><span class="sk" style="display: block; width: 46%; height: 8px"></span></span><span class="hide-m" style="display: flex; gap: 14px; align-items: center"><span class="sk" style="display: block; width: 64px; height: 20px"></span><span class="sk" style="display: block; width: 56px; height: 10px"></span><span class="sk" style="display: block; width: 72px; height: 20px"></span></span><span class="sk" style="display: block; width: 24px; height: 24px; border-radius: 50%"></span></div><div style="display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 14px; border-bottom: 1px solid #D6D4CD; background: #FAFAF8"><span class="sk" style="display: block; width: 16px; height: 16px"></span><span class="sk" style="display: block; width: 52px; height: 10px"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="sk" style="display: block; width: 50%; height: 10px"></span><span class="sk" style="display: block; width: 28%; height: 8px"></span></span><span class="hide-m" style="display: flex; gap: 14px; align-items: center"><span class="sk" style="display: block; width: 64px; height: 20px"></span><span class="sk" style="display: block; width: 56px; height: 10px"></span><span class="sk" style="display: block; width: 72px; height: 20px"></span></span><span class="sk" style="display: block; width: 24px; height: 24px; border-radius: 50%"></span></div><div style="display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 14px; border-bottom: 1px solid #D6D4CD; background: #FAFAF8"><span class="sk" style="display: block; width: 16px; height: 16px"></span><span class="sk" style="display: block; width: 52px; height: 10px"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="sk" style="display: block; width: 66%; height: 10px"></span><span class="sk" style="display: block; width: 38%; height: 8px"></span></span><span class="hide-m" style="display: flex; gap: 14px; align-items: center"><span class="sk" style="display: block; width: 64px; height: 20px"></span><span class="sk" style="display: block; width: 56px; height: 10px"></span><span class="sk" style="display: block; width: 72px; height: 20px"></span></span><span class="sk" style="display: block; width: 24px; height: 24px; border-radius: 50%"></span></div></div><span class="sr">Loading tickets…</span></div></section><section class="state" aria-label="Loading · ticket detail"><div class="route"><b>15.4 Loading · ticket detail</b><code>/app/tickets/TM-1042</code></div><div class="frame" aria-busy="true" aria-label="Loading ticket"><div style="padding: 14px; background: #FAFAF8; border-bottom: 1px solid #D6D4CD; display: flex; flex-direction: column; gap: 10px"><span class="sk" style="display: block; width: 120px; height: 10px"></span><span class="sk" style="display: block; width: 62%; height: 16px"></span><span style="display: flex; gap: 8px"><span class="sk" style="display: block; width: 60px; height: 22px; border-radius: 4px"></span><span class="sk" style="display: block; width: 64px; height: 22px; border-radius: 4px"></span><span class="sk" style="display: block; width: 96px; height: 22px; border-radius: 4px"></span></span></div><div style="flex: 1; display: flex"><div style="flex: 1; padding: 16px 14px; display: flex; flex-direction: column; gap: 20px"><div style="display: flex; gap: 12px"><span class="sk" style="display: block; width: 32px; height: 32px; border-radius: 50%; flex: none"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span class="sk" style="display: block; width: 120px; height: 10px"></span><span class="sk" style="display: block; width: 92%; height: 10px"></span><span class="sk" style="display: block; width: 78%; height: 10px"></span><span class="sk" style="display: block; width: 40%; height: 10px"></span></span></div><div style="display: flex; gap: 12px"><span class="sk" style="display: block; width: 32px; height: 32px; border-radius: 50%; flex: none"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span class="sk" style="display: block; width: 120px; height: 10px"></span><span class="sk" style="display: block; width: 86%; height: 10px"></span><span class="sk" style="display: block; width: 60%; height: 10px"></span></span></div><div style="display: flex; gap: 12px"><span class="sk" style="display: block; width: 32px; height: 32px; border-radius: 50%; flex: none"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 8px"><span class="sk" style="display: block; width: 120px; height: 10px"></span><span class="sk" style="display: block; width: 70%; height: 10px"></span><span class="sk" style="display: block; width: 88%; height: 10px"></span><span class="sk" style="display: block; width: 52%; height: 10px"></span></span></div></div><div class="hide-m" style="width: 220px; border-left: 1px solid #D6D4CD; background: #FAFAF8; padding: 16px 14px; display: flex; flex-direction: column; gap: 14px"><span class="sk" style="display: block; width: 70px; height: 10px"></span><div style="display: flex; align-items: center; gap: 12px"><span class="sk" style="display: block; width: 56px; height: 10px"></span><span class="sk" style="display: block; width: 72px; height: 20px; border-radius: 4px"></span></div><div style="display: flex; align-items: center; gap: 12px"><span class="sk" style="display: block; width: 56px; height: 10px"></span><span class="sk" style="display: block; width: 64px; height: 20px; border-radius: 4px"></span></div><div style="display: flex; align-items: center; gap: 12px"><span class="sk" style="display: block; width: 56px; height: 10px"></span><span class="sk" style="display: block; width: 110px; height: 20px; border-radius: 4px"></span></div><div style="display: flex; align-items: center; gap: 12px"><span class="sk" style="display: block; width: 56px; height: 10px"></span><span class="sk" style="display: block; width: 96px; height: 20px; border-radius: 4px"></span></div><div style="display: flex; align-items: center; gap: 12px"><span class="sk" style="display: block; width: 56px; height: 10px"></span><span class="sk" style="display: block; width: 88px; height: 20px; border-radius: 4px"></span></div></div></div><span class="sr">Loading ticket…</span></div></section><section class="state" aria-label="Connection lost · reconnecting"><div class="route"><b>15.5 Connection lost · reconnecting</b><code>any live screen</code></div><div style="display: flex; flex-direction: column; gap: 12px"><div class="frame" style="min-height: 0"><div class="ftop" style="justify-content: space-between"><span style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600"><span class="tnum muted" style="font-weight: 400">TM-1042</span>Can't log in after enabling SSO</span><span class="hide-m" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #5F636B"><span class="stack" style="opacity: .45"><span class="av av20 c-teal">MP</span><span class="av av20 c-amber">SJ</span></span>Presence paused</span></div><div class="banner" role="status" style="background: #FCEFD2; color: #8A5A00"><svg class="spin" width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" aria-hidden="true" style="flex: none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-opacity=".3" stroke-width="2"></circle><path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span style="flex: 1; min-width: 200px"><b style="font-weight: 600">Reconnecting…</b> Live updates are paused. Drafts are saved on this device.</span><span class="use tnum" style="color: #8A5A00">attempt 2 · next in 4s</span></div><div style="padding: 14px; display: flex; flex-direction: column; gap: 8px"><span class="sk" style="display: block; width: 70%; height: 10px; animation: none"></span><span class="sk" style="display: block; width: 52%; height: 10px; animation: none"></span></div></div><div class="frame" style="min-height: 0"><div class="ftop" style="justify-content: space-between"><span style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600"><span class="tnum muted" style="font-weight: 400">TM-1042</span>Can't log in after enabling SSO</span><span class="hide-m" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #5F636B"><span class="stack" style="opacity: .45"><span class="av av20 c-teal">MP</span><span class="av av20 c-amber">SJ</span></span>Presence paused</span></div><div class="banner" role="alert" style="background: #FBE3E1; color: #B42318"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m2 2 12 12"></path><path d="M5.6 10.7a3.4 3.4 0 0 1 3.9-.4M3.3 8.3a6.6 6.6 0 0 1 2.6-1.6M10.6 6.9a6.6 6.6 0 0 1 2.1 1.4M1.5 5.7A9.5 9.5 0 0 1 3.9 4.2M7.2 3.6a9.5 9.5 0 0 1 7.3 2.1"></path><circle cx="8" cy="12.8" r=".8" fill="currentColor" stroke="none"></circle></svg><span style="flex: 1; min-width: 200px"><b style="font-weight: 600">You're offline.</b> New replies and SLA timers will catch up when you're back.</span><button class="btn btn-secondary btn-sm" type="button"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.75v3.5H9.5"></path><path d="M12.6 6.25A5 5 0 1 0 13 10"></path></svg>Retry now</button></div><div style="padding: 14px; display: flex; flex-direction: column; gap: 8px"><span class="sk" style="display: block; width: 70%; height: 10px; animation: none"></span><span class="sk" style="display: block; width: 52%; height: 10px; animation: none"></span></div></div><div class="pop" role="status" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; max-width: 380px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #1E7F4F; flex: none"><path d="m3.5 8.5 3 3 6-7"></path></svg><span style="flex: 1"><b style="font-weight: 500">Back online</b> <span class="muted">· 2 new replies loaded</span></span><button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Dismiss"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"></path></svg></button></div><p class="use">Amber banner for the first 30 seconds while retrying, red once it gives up, a short toast when the socket is back.</p></div></section><section class="state" aria-label="Error with retry"><div class="route"><b>15.6 Error with retry</b><code>/app/inbox</code></div><div class="frame"><div class="ftop" role="tablist" aria-label="Saved views" style="padding: 0 6px; gap: 0"><span class="tab" role="tab" aria-selected="true" style="height: 44px">All open <span class="count">–</span></span><span class="tab" role="tab" aria-selected="false" style="height: 44px">Unassigned <span class="count">–</span></span><span class="tab" role="tab" aria-selected="false" style="height: 44px">Mine <span class="count">–</span></span></div><div class="empty" role="alert"><span class="etile" style="background: #FBE3E1; color: #B42318"><svg width="22" height="22" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.5M8 10.75v.25"></path></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><h2 style="font-size: 17px; line-height: 24px; font-weight: 600">Couldn't load tickets</h2><p class="muted" style="max-width: 340px">Something went wrong on our side. Nothing you did was lost.</p></div><button class="btn btn-primary" type="button"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.75v3.5H9.5"></path><path d="M12.6 6.25A5 5 0 1 0 13 10"></path></svg>Try again</button><span class="use tnum" style="display: inline-flex; align-items: center; gap: 6px">Error 503 · request 7f3a9c21<button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Copy request ID" style="height: 24px; width: 24px"><svg width="12" height="12" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"></path></svg></button></span></div></div></section></div></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 1560}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+
+
+</body></html>

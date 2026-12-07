@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Create an account — Deskvio</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Geist @font-face rules removed: the app loads Geist separately -->
+<style>
+body{margin:0;background:#ECEBE6}
+*,*::before,*::after{box-sizing:border-box}
+.dv{font-family:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2A2D34;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.dv h1,.dv h2,.dv h3,.dv p,.dv ul{margin:0}
+.dv ul{padding:0;list-style:none}
+.tnum{font-variant-numeric:tabular-nums}
+.muted{color:#5F636B}
+a{color:#2448D8;text-decoration:none}
+a:hover{color:#2449D8;text-decoration:underline}
+.wm{font-weight:600;letter-spacing:-0.035em;line-height:1}
+.card{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid transparent;font-family:inherit;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none;color:#2A2D34;background:transparent}
+.btn:hover{text-decoration:none}
+.btn:focus-visible{outline:2px solid #2F5CFF;outline-offset:2px}
+.btn-primary{background:#2F5CFF;color:#FFFFFF}
+.btn-primary:hover{background:#2449D8;color:#FFFFFF}
+.btn-secondary{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.btn-secondary:hover{background:#E3E2DC;color:#2A2D34}
+.btn-lg{height:44px;padding:0 18px;font-size:15px}
+.btn-block{width:100%}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.label{font-size:13px;line-height:18px;font-weight:500;color:#2A2D34}
+.hint{font-size:12px;line-height:16px;color:#5F636B}
+.ok{font-size:12px;line-height:16px;color:#17663F;display:flex;align-items:center;gap:6px}
+.input{height:40px;width:100%;padding:0 12px;border:1px solid #D6D4CD;border-radius:6px;background:#FAFAF8;font-family:inherit;font-size:14px;line-height:20px;color:#2A2D34;min-width:0}
+.input::placeholder{color:#6B6F77}
+.input:focus{outline:2px solid #2F5CFF;outline-offset:2px;border-color:#2F5CFF}
+.prefix{display:flex;align-items:stretch;border:1px solid #D6D4CD;border-radius:6px;background:#FAFAF8;overflow:hidden}
+.prefix span{display:flex;align-items:center;padding:0 10px;background:#E3E2DC;color:#4A4E56;font-size:13px;border-right:1px solid #D6D4CD;white-space:nowrap}
+.prefix .input{border:0;border-radius:0}
+.box{position:relative;display:inline-flex;width:16px;height:16px;flex:none;margin-top:2px}
+.cb{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;border:1.5px solid #8B8F96;border-radius:4px;background:#FAFAF8;cursor:pointer}
+.cb:checked{background:#2F5CFF;border-color:#2F5CFF}
+.box svg{position:absolute;inset:0;pointer-events:none;color:#FFFFFF;display:none}
+.cb:checked + svg{display:block}
+.rd{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;border:1.5px solid #8B8F96;border-radius:50%;background:#FAFAF8;flex:none;cursor:pointer}
+.rd:checked{border:5px solid #2F5CFF;background:#FFFFFF}
+.plan{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #D6D4CD;border-radius:8px;background:#FAFAF8;cursor:pointer}
+.plan:has(.rd:checked){border-color:#2F5CFF;box-shadow:inset 0 0 0 1px #2F5CFF}
+.seg{display:inline-flex;padding:2px;background:#E3E2DC;border-radius:6px;gap:2px}
+.seg button{height:28px;padding:0 9px;border:1px solid transparent;border-radius:4px;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:#4A4E56;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.tabs{display:flex;padding:3px;background:#E3E2DC;border-radius:8px;gap:3px}
+.tabbtn{flex:1;min-height:44px;border:1px solid transparent;border-radius:6px;background:transparent;font-family:inherit;font-size:14px;font-weight:500;color:#4A4E56;cursor:pointer;padding:0 8px}
+.tabbtn[aria-selected="true"]{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.tabbtn:focus-visible{outline:2px solid #2F5CFF;outline-offset:2px}
+.res{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:6px}
+.res.sel{background:#E8EDFC}
+.org{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:12px;font-weight:600;flex:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:24px;align-items:start}
+.m-flex{display:none}
+@media (max-width:720px){
+  .pad{padding-left:16px !important;padding-right:16px !important}
+  .input{height:44px}
+  .btn{min-height:44px}
+  .m-flex{display:flex}
+  .d-only{display:none !important}
+  .hide-m{display:none !important}
+  .cardpad{padding:20px 16px !important}
+}
+</style>
+</helmet>
+<div class="dv" style="min-height: 100vh; background: #ECEBE6; display: flex; flex-direction: column">
+
+  <header class="pad" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px 40px">
+    <a href="Landing.dc.html" aria-label="Deskvio home" style="display: inline-flex; align-items: center; gap: 8px; color: #2A2D34; text-decoration: none">
+      <svg width="22" height="22" sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-5 4v-4.4A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z" fill="#2F5CFF"></path><rect x="7" y="9.25" width="10" height="2.5" rx="1.25" fill="#FFFFFF"></rect></svg>
+      <span class="wm" style="font-size: 18px">deskvio</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 16px">
+      <span class="d-only muted">Already have an account? <a href="Login.dc.html">Log in</a></span>
+      <a class="m-flex btn btn-secondary" href="Login.dc.html">Log in</a>
+      <div class="seg d-only" role="group" aria-label="Language"><button type="button" aria-pressed="true" lang="en">EN</button><button type="button" aria-pressed="false" lang="sr">SR</button></div>
+    </div>
+  </header>
+
+  <main class="pad" style="flex: 1; padding: 32px 40px 56px">
+    <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">Create your Deskvio account</h1>
+        <p class="muted">Two ways in. Pick the one that matches why you're here.</p>
+      </div>
+
+      <div class="tabs m-flex" role="tablist" aria-label="Account type">
+        <button class="tabbtn" role="tab" type="button" id="tab-org" aria-controls="path-org" aria-selected="{{ isOrg }}" sc-camel-on-click="{{ pickOrg }}">New organization</button>
+        <button class="tabbtn" role="tab" type="button" id="tab-cust" aria-controls="path-cust" aria-selected="{{ isCust }}" sc-camel-on-click="{{ pickCust }}">Customer account</button>
+      </div>
+
+      <div class="paths">
+        <section id="path-org" class="card cardpad {{ orgCls }}" aria-labelledby="org-title" style="padding: 28px; display: flex; flex-direction: column; gap: 20px">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span style="width: 32px; height: 32px; border-radius: 8px; background: #E3E2DC; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2.5" width="10" height="11" rx="1"></rect><path d="M6 5.5h1M9 5.5h1M6 8h1M9 8h1M7 13.5v-2.5h2v2.5"></path></svg></span>
+              <h2 id="org-title" style="font-size: 18px; line-height: 26px; font-weight: 600">Create an organization</h2>
+            </div>
+            <p class="muted">Set up a helpdesk for your team. You'll be its admin and can invite agents next.</p>
+          </div>
+          <button class="btn btn-secondary btn-lg btn-block" type="button"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #2A2D34; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; line-height: 1">G</span>Sign up with Google</button>
+          <div style="display: flex; align-items: center; gap: 12px" role="separator" aria-label="or"><span style="flex: 1; height: 1px; background: #D6D4CD"></span><span class="muted" style="font-size: 12px">or with email</span><span style="flex: 1; height: 1px; background: #D6D4CD"></span></div>
+          <form style="display: flex; flex-direction: column; gap: 16px" sc-camel-on-submit="{{ stopSubmit }}">
+            <div class="field">
+              <label class="label" for="org-name">Organization name</label>
+              <input class="input" id="org-name" type="text" value="Taskmint" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label class="label" for="org-url">Customer portal address</label>
+              <div class="prefix"><span>deskvio.app/portal/</span><input class="input" id="org-url" type="text" value="taskmint" aria-describedby="org-url-ok"></div>
+              <span class="ok" id="org-url-ok"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>Available. Customers will open tickets here.</span>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="org-person">Your name</label>
+                <input class="input" id="org-person" type="text" value="Jelena Ilić" autocomplete="name">
+              </div>
+              <div class="field">
+                <label class="label" for="org-email">Work email</label>
+                <input class="input" id="org-email" type="email" placeholder="name@company.com" autocomplete="email">
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="org-pw">Password</label>
+              <input class="input" id="org-pw" type="password" autocomplete="new-password" aria-describedby="org-pw-hint">
+              <span class="hint" id="org-pw-hint">At least 10 characters, with a number.</span>
+            </div>
+            <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+              <legend class="label" style="padding: 0; margin-bottom: 8px">Plan</legend>
+              <div class="two" style="gap: 10px">
+                <label class="plan"><input class="rd" type="radio" name="plan" checked="" style="margin-top: 2px"><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-weight: 600">Free · <span class="tnum">$0</span></b><span class="hint">Core helpdesk, one default SLA</span></span></label>
+                <label class="plan"><input class="rd" type="radio" name="plan" style="margin-top: 2px"><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-weight: 600">Pro · <span class="tnum">$15</span><span class="muted" style="font-weight: 400"> / agent / mo</span></b><span class="hint">Assist, analytics, custom SLAs</span></span></label>
+              </div>
+              <span class="hint">You can switch plans any time in Settings › Billing.</span>
+            </fieldset>
+            <label style="display: flex; gap: 10px; align-items: flex-start"><span class="box"><input class="cb" type="checkbox"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span><span>I agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a></span></label>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Create organization</button>
+          </form>
+        </section>
+
+        <section id="path-cust" class="card cardpad {{ custCls }}" aria-labelledby="cust-title" style="padding: 28px; display: flex; flex-direction: column; gap: 20px">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span style="width: 32px; height: 32px; border-radius: 8px; background: #E3E2DC; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7.5L4.5 14v-2.5H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path></svg></span>
+              <h2 id="cust-title" style="font-size: 18px; line-height: 26px; font-weight: 600">Join as a customer</h2>
+            </div>
+            <p class="muted">Need help from a company that uses Deskvio? Customer accounts belong to that company's support portal.</p>
+          </div>
+          <form style="display: flex; flex-direction: column; gap: 16px" sc-camel-on-submit="{{ stopSubmit }}">
+            <div class="field">
+              <label class="label" for="cust-org">Which company do you need help from?</label>
+              <div style="position: relative; display: flex; align-items: center">
+                <svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#5F636B" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 12px"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
+                <input class="input" id="cust-org" type="search" value="Task" role="combobox" aria-expanded="true" aria-controls="cust-org-list" style="padding-left: 36px">
+              </div>
+              <ul id="cust-org-list" role="listbox" aria-label="Companies" style="margin-top: 2px; padding: 4px; border: 1px solid #D6D4CD; border-radius: 8px; background: #FAFAF8; display: flex; flex-direction: column; gap: 2px">
+                <li class="res sel" role="option" aria-selected="true"><span class="org" style="background: #0E7C6F">T</span><span style="display: flex; flex-direction: column; line-height: 18px; flex: 1"><b style="font-weight: 500">Taskmint</b><span class="hint">deskvio.app/portal/taskmint</span></span><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#2448D8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg></li>
+                <li class="res" role="option" aria-selected="false"><span class="org" style="background: #8A5A00">N</span><span style="display: flex; flex-direction: column; line-height: 18px; flex: 1"><b style="font-weight: 500">Nordhaus Living</b><span class="hint">deskvio.app/portal/nordhaus</span></span></li>
+                <li class="res" role="option" aria-selected="false"><span class="org" style="background: #4F2FD6">P</span><span style="display: flex; flex-direction: column; line-height: 18px; flex: 1"><b style="font-weight: 500">Pixelforge Games</b><span class="hint">deskvio.app/portal/pixelforge</span></span></li>
+              </ul>
+              <span class="hint">Usually you'll arrive from a link on the company's website or in one of their emails.</span>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="cust-name">Your name</label>
+                <input class="input" id="cust-name" type="text" value="Laura Bennett" autocomplete="name">
+              </div>
+              <div class="field">
+                <label class="label" for="cust-email">Email</label>
+                <input class="input" id="cust-email" type="email" value="laura@brightline.studio" autocomplete="email">
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="cust-pw">Password</label>
+              <input class="input" id="cust-pw" type="password" autocomplete="new-password">
+              <span class="hint">At least 10 characters, with a number.</span>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Create customer account</button>
+            <p class="muted" style="font-size: 13px; line-height: 18px">You'll only see tickets you open with Taskmint. Their agents can see your name and email.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1160}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = (this.state && this.state.path) || 'org';
+    return {
+      isOrg: p === 'org',
+      isCust: p === 'customer',
+      orgCls: p === 'org' ? '' : 'hide-m',
+      custCls: p === 'customer' ? '' : 'hide-m',
+      pickOrg: () => this.setState({ path: 'org' }),
+      pickCust: () => this.setState({ path: 'customer' }),
+      stopSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+    };
+  }
+}
+</script>
+
+
+</body></html>

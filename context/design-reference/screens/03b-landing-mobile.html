@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Deskvio — landing page, mobile</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Geist @font-face rules removed: the app loads Geist separately -->
+<style>
+body{margin:0;background:#ECEBE6}
+*,*::before,*::after{box-sizing:border-box}
+.dv{font-family:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2A2D34;font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+.dv h1,.dv h2,.dv h3,.dv p,.dv ul{margin:0}
+.dv ul{padding:0;list-style:none}
+.tnum{font-variant-numeric:tabular-nums}
+.muted{color:#5F636B}
+a{color:#2448D8;text-decoration:none}
+a:hover{color:#2449D8;text-decoration:underline}
+.wrap{width:100%;max-width:1264px;margin:0 auto;padding:0 32px}
+.sec{padding:96px 0}
+.eyebrow{font-size:13px;line-height:18px;font-weight:500;color:#5F636B}
+.h1{font-size:56px;line-height:60px;font-weight:600;letter-spacing:-0.03em;text-wrap:balance}
+.h2{font-size:36px;line-height:44px;font-weight:600;letter-spacing:-0.02em;text-wrap:balance}
+.lead{font-size:18px;line-height:28px;color:#5F636B;text-wrap:pretty}
+.wm{font-weight:600;letter-spacing:-0.035em;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid transparent;font-family:inherit;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none;color:#2A2D34;background:transparent}
+.btn:hover{text-decoration:none}
+.btn:focus-visible{outline:2px solid #2F5CFF;outline-offset:2px}
+.btn-primary{background:#2F5CFF;color:#FFFFFF}
+.btn-primary:hover{background:#2449D8;color:#FFFFFF}
+.btn-secondary{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.btn-secondary:hover{background:#E3E2DC;color:#2A2D34}
+.btn-ghost{color:#2A2D34}
+.btn-ghost:hover{background:#E3E2DC;color:#2A2D34}
+.btn-lg{height:44px;padding:0 18px;font-size:15px}
+.card{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.chip{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500}
+.seg{display:inline-flex;padding:2px;background:#E3E2DC;border-radius:6px;gap:2px}
+.seg button{height:28px;padding:0 9px;border:1px solid transparent;border-radius:4px;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:#4A4E56;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.navlink{display:inline-flex;align-items:center;height:36px;padding:0 10px;border-radius:6px;color:#2A2D34;font-size:14px;font-weight:500}
+.navlink:hover{background:#E3E2DC;color:#2A2D34;text-decoration:none}
+.ico{width:36px;height:36px;border-radius:8px;background:#E3E2DC;display:flex;align-items:center;justify-content:center;color:#2A2D34;flex:none}
+.grid-auto3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.grid-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.grid-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px}
+.grid-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.feat li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:22px}
+.feat svg{flex:none;margin-top:3px}
+.m-only,.m-flex{display:none}
+.mk{display:grid;grid-template-columns:200px 280px minmax(0,1fr) 248px;height:640px;background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px;overflow:hidden;font-size:13px;line-height:18px;text-align:left;box-shadow:0 1px 2px rgba(42,45,52,0.06),0 24px 56px rgba(42,45,52,0.10)}
+.mk-side{background:#2A2D34;color:#B9BCC4;padding:12px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk-nav{display:flex;align-items:center;gap:9px;height:30px;padding:0 8px;border-radius:6px;font-weight:500;white-space:nowrap}
+.mk-nav.on{background:#3B3F48;color:#FFFFFF}
+.mk-nav .n{margin-left:auto;font-size:12px;color:#9EA2AA}
+.mk-nav.on .n{background:#2F5CFF;color:#FFFFFF;border-radius:4px;padding:0 6px;line-height:18px}
+.mk-lbl{font-size:12px;color:#9EA2AA;padding:14px 8px 6px}
+.mk-list{border-right:1px solid #D6D4CD;display:flex;flex-direction:column;min-width:0}
+.mk-item{display:flex;flex-direction:column;gap:5px;padding:11px 14px;border-bottom:1px solid #E3E2DC}
+.mk-item.sel{background:#E8EDFC}
+.mk-item .t{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-item .m{display:flex;align-items:center;gap:8px;color:#5F636B;font-size:12px;line-height:16px}
+.mk-detail{display:flex;flex-direction:column;min-width:0}
+.mk-props{border-left:1px solid #D6D4CD;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mk-f{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center;min-height:24px}
+.mk-f > span:first-child{color:#5F636B;font-size:12px}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:600;flex:none}
+.av20{width:20px;height:20px;font-size:12px}
+.av28{width:28px;height:28px;font-size:12px}
+.c-blue{background:#DCE4FF;color:#1F3FA8}
+.c-teal{background:#D3EFEA;color:#0E6B5F}
+.c-amber{background:#F6E4C6;color:#7A4E00}
+.c-coral{background:#F8DCD7;color:#9A2E1F}
+.c-violet{background:#ECE8FF;color:#4F2FD6}
+.c-gray{background:#E3E2DC;color:#2A2D34}
+.typing{display:inline-flex;gap:3px;align-items:center}
+.typing i{width:5px;height:5px;border-radius:50%;background:#5F636B;animation:dvblink 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dvblink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.mk-m{flex-direction:column;background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px;overflow:hidden;font-size:14px;line-height:20px;text-align:left;box-shadow:0 1px 2px rgba(42,45,52,0.06),0 16px 40px rgba(42,45,52,0.10)}
+.mnav{display:flex;align-items:center;min-height:48px;padding:0 4px;border-bottom:1px solid #D6D4CD;font-size:16px;font-weight:500;color:#2A2D34}
+.mnav:hover{text-decoration:none;color:#2A2D34}
+@media (max-width:1180px){.mk{grid-template-columns:200px 280px minmax(0,1fr)}.mk-props{display:none}}
+@media (max-width:960px){.mk{grid-template-columns:200px minmax(0,1fr)}.mk-list{display:none}}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .sec{padding:64px 0}
+  .h1{font-size:36px;line-height:40px}
+  .h2{font-size:28px;line-height:34px}
+  .lead{font-size:16px;line-height:24px}
+  .d-only{display:none !important}
+  .m-only{display:block}
+  .m-flex{display:flex}
+  .btn{min-height:44px}
+  .stack-m{flex-direction:column;align-items:stretch !important}
+  .stack-m > .btn{width:100%}
+}
+</style>
+</helmet>
+<div class="dv" style="background: #ECEBE6">
+
+  <header style="border-bottom: 1px solid #D6D4CD; background: #ECEBE6">
+    <div class="wrap" style="height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 28px">
+        <a href="#top" aria-label="Deskvio home" style="display: inline-flex; align-items: center; gap: 8px; color: #2A2D34; text-decoration: none">
+          <svg width="24" height="24" sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-5 4v-4.4A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z" fill="#2F5CFF"></path><rect x="7" y="9.25" width="10" height="2.5" rx="1.25" fill="#FFFFFF"></rect></svg>
+          <span class="wm" style="font-size: 20px">deskvio</span>
+        </a>
+        <nav class="d-only" aria-label="Main" style="display: flex; gap: 4px">
+          <a class="navlink" href="#features">Features</a>
+          <a class="navlink" href="#pricing">Pricing</a>
+          <a class="navlink" href="#demo">Demo roles</a>
+        </nav>
+      </div>
+      <div class="d-only" style="display: flex; align-items: center; gap: 8px">
+        <div class="seg" role="group" aria-label="Language"><button type="button" aria-pressed="true" lang="en">EN</button><button type="button" aria-pressed="false" lang="sr">SR</button></div>
+        <a class="btn btn-ghost" href="Login.dc.html">Log in</a>
+        <a class="btn btn-primary" href="Login.dc.html">Try the live demo</a>
+      </div>
+      <button class="btn btn-ghost m-flex" type="button" sc-camel-on-click="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="m-menu" aria-label="{{ menuLabel }}" style="width: 44px; height: 44px; padding: 0; margin-right: -8px">
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+          <svg width="20" height="20" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"></path></svg>
+        </sc-if>
+        <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">
+          <svg width="20" height="20" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"></path></svg>
+        </sc-if>
+      </button>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div id="m-menu" class="m-only" style="border-top: 1px solid #D6D4CD; background: #FAFAF8">
+        <div class="wrap" style="padding-top: 8px; padding-bottom: 20px">
+          <nav aria-label="Main" style="display: flex; flex-direction: column">
+            <a class="mnav" href="#features" sc-camel-on-click="{{ closeMenu }}">Features</a>
+            <a class="mnav" href="#pricing" sc-camel-on-click="{{ closeMenu }}">Pricing</a>
+            <a class="mnav" href="#demo" sc-camel-on-click="{{ closeMenu }}">Demo roles</a>
+            <a class="mnav" href="Login.dc.html">Log in</a>
+          </nav>
+          <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px">
+            <a class="btn btn-primary btn-lg" href="Login.dc.html" style="width: 100%">Try the live demo</a>
+            <div style="display: flex; align-items: center; justify-content: space-between">
+              <span class="muted" style="font-size: 14px">Language</span>
+              <div class="seg" role="group" aria-label="Language"><button type="button" aria-pressed="true" lang="en" style="height: 40px; padding: 0 14px">EN</button><button type="button" aria-pressed="false" lang="sr" style="height: 40px; padding: 0 14px">SR</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </header>
+
+  <main id="top">
+    <section style="padding: 72px 0 96px">
+      <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+        <div style="display: flex; flex-direction: column; gap: 20px; max-width: 760px">
+          <span class="eyebrow" style="display: inline-flex; align-items: center; gap: 8px"><span class="dot" style="background: #1E7F4F"></span>Live demo · five roles · sample data</span>
+          <h1 class="h1">Every customer question, answered on time.</h1>
+          <p class="lead" style="max-width: 680px">Deskvio is a helpdesk for growing teams. Customers open tickets in your portal, agents answer them together in one live inbox, and SLA timers show what needs attention next.</p>
+          <div class="stack-m" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px">
+            <a class="btn btn-primary btn-lg" href="Login.dc.html">Try the live demo</a>
+            <a class="btn btn-secondary btn-lg" href="Register.dc.html">Create an organization</a>
+          </div>
+          <p class="muted" style="font-size: 14px; line-height: 20px">No sign-up for the demo. Log in as a customer, agent, supervisor, admin or super admin.</p>
+        </div>
+
+        <div class="mk d-only" role="img" aria-label="Deskvio agent workspace: the Taskmint inbox with ticket TM-1042 open, an Assist summary, an internal note, a drafted reply and the ticket's SLA details">
+          <div class="mk-side">
+            <div style="display: flex; align-items: center; gap: 7px; padding: 4px 8px 14px">
+              <svg width="18" height="18" sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-5 4v-4.4A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z" fill="#2F5CFF"></path><rect x="7" y="9.25" width="10" height="2.5" rx="1.25" fill="#FFFFFF"></rect></svg>
+              <span class="wm" style="font-size: 15px; color: #FAFAF8">deskvio</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 8px; border: 1px solid #3B3F48; border-radius: 6px; margin-bottom: 10px; color: #FAFAF8">
+              <span style="width: 18px; height: 18px; border-radius: 4px; background: #0E7C6F; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">T</span>
+              <span style="font-weight: 500">Taskmint</span>
+              <span class="chip" style="background: #3B3F48; color: #FAFAF8; height: 18px">Pro</span>
+              <svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="#9EA2AA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"></path></svg>
+            </div>
+            <div class="mk-nav on"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5h3.2l1 1.8h3.6l1-1.8H14"></path><path d="M3.6 3.5h8.8L14 9.5v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3z"></path></svg>Inbox<span class="n tnum">12</span></div>
+            <div class="mk-nav"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"></circle><path d="M3 13.5c.7-2.3 2.6-3.5 5-3.5s4.3 1.2 5 3.5"></path></svg>My tickets<span class="n tnum">8</span></div>
+            <div class="mk-nav"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11v2.1a1.4 1.4 0 0 0 0 2.8v2.1h-11V9.4a1.4 1.4 0 0 0 0-2.8z"></path></svg>Unassigned<span class="n tnum">5</span></div>
+            <div class="mk-lbl">Views</div>
+            <div class="mk-nav"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg>SLA at risk<span class="n tnum">3</span></div>
+            <div class="mk-nav"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="currentColor"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="currentColor"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="currentColor"></rect></svg>Urgent &amp; high<span class="n tnum">6</span></div>
+            <div class="mk-nav"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"></rect><path d="M2 6.5h12"></path></svg>Billing<span class="n tnum">4</span></div>
+            <div class="mk-lbl">Workspace</div>
+            <div class="mk-nav"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.8V3.5A1.5 1.5 0 0 1 4.5 2H13v9.5H4.5A1.5 1.5 0 0 0 3 13a1.5 1.5 0 0 0 1.5 1.5H13"></path></svg>Knowledge base</div>
+            <div class="mk-nav"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V8.5M8 11V4.5M11.5 11V7"></path></svg>Analytics</div>
+            <div style="margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 10px 8px 2px; border-top: 1px solid #3B3F48">
+              <span style="position: relative; display: inline-flex"><span class="av av28 c-blue">AK</span><span style="position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: #1E7F4F; border: 2px solid #2A2D34"></span></span>
+              <span style="display: flex; flex-direction: column; line-height: 16px"><span style="color: #FAFAF8; font-weight: 500">Ana Kovač</span><span style="font-size: 12px; color: #9EA2AA">Agent · online</span></span>
+            </div>
+          </div>
+
+          <div class="mk-list">
+            <div style="display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 14px; border-bottom: 1px solid #D6D4CD">
+              <span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 600">Inbox</span><span class="chip tnum" style="background: #E3E2DC; color: #4A4E56">12</span></span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; color: #5F636B; font-size: 12px"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"></path></svg>SLA due first</span>
+            </div>
+            <div class="mk-item">
+              <div style="display: flex; justify-content: space-between; align-items: center"><span class="tnum" style="color: #5F636B; font-size: 12px; display: inline-flex; align-items: center; gap: 6px"><span class="dot" style="width: 6px; height: 6px; background: #2F5CFF"></span>TM-1039</span><span class="badge tnum" style="background: #FCEFD2; color: #8A5A00; height: 20px; padding: 0 6px">18m left</span></div>
+              <span class="t" style="font-weight: 600">Charged twice for March invoice</span>
+              <div class="m"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#D93636"></rect><path d="M8 4.5v4.25" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"></path><circle cx="8" cy="11.25" r="1" fill="#FFFFFF"></circle></svg>Priya Nair · Fieldnote<span style="margin-left: auto" class="tnum">4m</span></div>
+            </div>
+            <div class="mk-item sel">
+              <div style="display: flex; justify-content: space-between; align-items: center"><span class="tnum" style="color: #5F636B; font-size: 12px">TM-1042</span><span class="badge tnum" style="background: #FCEFD2; color: #8A5A00; height: 20px; padding: 0 6px">42m left</span></div>
+              <span class="t">Can't log in after enabling SSO</span>
+              <div class="m"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>Laura Bennett · Brightline<span style="margin-left: auto" class="tnum">2m</span></div>
+            </div>
+            <div class="mk-item">
+              <div style="display: flex; justify-content: space-between; align-items: center"><span class="tnum" style="color: #5F636B; font-size: 12px">TM-1044</span><span class="badge tnum" style="color: #4A4E56; box-shadow: inset 0 0 0 1px #D6D4CD; height: 20px; padding: 0 6px">3h 50m</span></div>
+              <span class="t">Webhook retries are flooding our endpoint</span>
+              <div class="m"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>Daniel Okafor · Copperleaf<span style="margin-left: auto" class="tnum">9m</span></div>
+            </div>
+            <div class="mk-item">
+              <div style="display: flex; justify-content: space-between; align-items: center"><span class="tnum" style="color: #5F636B; font-size: 12px">TM-1033</span><span class="badge tnum" style="color: #4A4E56; box-shadow: inset 0 0 0 1px #D6D4CD; height: 20px; padding: 0 6px">6h 10m</span></div>
+              <span class="t">Invite link expired for a new teammate</span>
+              <div class="m"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#2F5CFF"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#2F5CFF"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D6D4CD"></rect></svg>Ravi Shah · Loop &amp; Co.<span style="margin-left: auto" class="tnum">31m</span></div>
+            </div>
+            <div class="mk-item">
+              <div style="display: flex; justify-content: space-between; align-items: center"><span class="tnum" style="color: #5F636B; font-size: 12px">TM-1041</span><span class="badge s-pending" style="background: #FCEFD2; color: #8A5A00; height: 20px; padding: 0 6px"><span class="dot" style="background: #D99A0B; width: 6px; height: 6px"></span>Pending</span></div>
+              <span class="t">Slack integration stopped posting updates</span>
+              <div class="m"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#2F5CFF"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#2F5CFF"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D6D4CD"></rect></svg>Owen Clarke · Harbor &amp; Pine<span style="margin-left: auto" class="tnum">18m</span></div>
+            </div>
+            <div class="mk-item">
+              <div style="display: flex; justify-content: space-between; align-items: center"><span class="tnum" style="color: #5F636B; font-size: 12px">TM-1036</span><span class="badge" style="background: #E3E2DC; color: #4A4E56; height: 20px; padding: 0 6px"><span class="dot" style="background: #8B8F96; width: 6px; height: 6px"></span>On hold</span></div>
+              <span class="t">CSV export is missing custom fields</span>
+              <div class="m"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#8B8F96"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D6D4CD"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D6D4CD"></rect></svg>Sofia Marić · Atelier Nova<span style="margin-left: auto" class="tnum">1h</span></div>
+            </div>
+            <div class="mk-item" style="border-bottom: 0">
+              <div style="display: flex; justify-content: space-between; align-items: center"><span class="tnum" style="color: #5F636B; font-size: 12px">TM-1028</span><span class="badge tnum" style="background: #FBE3E1; color: #B42318; height: 20px; padding: 0 6px">Breached 1h 05m</span></div>
+              <span class="t">Two-factor codes not arriving by SMS</span>
+            </div>
+          </div>
+
+          <div class="mk-detail">
+            <div style="padding: 12px 20px; border-bottom: 1px solid #D6D4CD; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; align-items: center; gap: 8px">
+                <span class="tnum" style="color: #5F636B">TM-1042</span>
+                <span class="badge" style="background: #E1E9FB; color: #1F4FB8"><span class="dot" style="background: #2F5CFF"></span>Open</span>
+                <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #5F636B; font-size: 12px">
+                  <svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"></path><circle cx="8" cy="8" r="2"></circle></svg>
+                  <span class="av av20 c-teal" style="box-shadow: 0 0 0 2px #FAFAF8">M</span>Marko is viewing
+                </span>
+              </div>
+              <span style="font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em">Can't log in after enabling SSO</span>
+            </div>
+            <div style="flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+              <div style="display: flex; gap: 10px">
+                <span class="av av28 c-coral">LB</span>
+                <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+                  <span><b style="font-weight: 600">Laura Bennett</b> <span style="color: #5F636B; font-size: 12px">· via portal · 10:42</span></span>
+                  <span>Since we switched on Google SSO this morning, three people on our design team get "Account not linked". We have a client review at 2 pm — can you help quickly?</span>
+                </div>
+              </div>
+              <div style="border: 1px solid #D6D4CD; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px"><span style="display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #2448D8"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2.5"></rect><path d="M4.75 6h6.5M4.75 9h3.5M10.5 8v2.75"></path></svg>Assist</span><span style="font-weight: 500">Summary</span></span>
+                <span style="color: #2A2D34">Three users can't sign in after SSO was enforced; their accounts were created with passwords and aren't linked to Google yet. Deadline 14:00.</span>
+              </div>
+              <div style="background: #FBF3DF; border: 1px solid #EBD9A8; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #7A5200"><svg width="12" height="12" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="7" width="9.5" height="6.75" rx="1.5"></rect><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"></path></svg>Internal note · Marko Petrović · 10:55</span>
+                <span><span style="color: #1F4FB8; background: #E1E9FB; border-radius: 4px; padding: 0 3px; font-weight: 500">@Ana</span> known issue for accounts created before Oct 1. Re-link them in Admin › Users.</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; padding: 0 20px 8px; color: #5F636B; font-size: 12px"><span class="typing"><i></i><i></i><i></i></span>Laura is typing…</div>
+            <div style="margin: 0 12px 12px; border: 1px solid #D6D4CD; border-radius: 8px; display: flex; flex-direction: column">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid #E3E2DC">
+                <span style="display: inline-flex; padding: 2px; background: #E3E2DC; border-radius: 6px; gap: 2px"><span style="height: 24px; padding: 0 8px; display: inline-flex; align-items: center; background: #FAFAF8; border: 1px solid #D6D4CD; border-radius: 4px; font-weight: 500; font-size: 12px">Public reply</span><span style="height: 24px; padding: 0 8px; display: inline-flex; align-items: center; color: #4A4E56; font-weight: 500; font-size: 12px">Internal note</span></span>
+                <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #2448D8; font-weight: 500"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2.5"></rect><path d="M4.75 6h6.5M4.75 9h3.5M10.5 8v2.75"></path></svg>Assist draft · review before sending</span>
+              </div>
+              <span style="padding: 10px 12px; color: #2A2D34">Hi Laura, thanks for flagging this before your review. I've re-linked the three accounts on our side — they can sign in with "Continue with Google" right away.</span>
+              <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 8px 8px">
+                <span style="height: 30px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 6px; background: #2F5CFF; color: #FFFFFF; font-weight: 500">Send reply</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mk-props">
+            <span style="font-size: 13px; font-weight: 600">Details</span>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div class="mk-f"><span>Status</span><span><span class="badge" style="background: #E1E9FB; color: #1F4FB8"><span class="dot" style="background: #2F5CFF"></span>Open</span></span></div>
+              <div class="mk-f"><span>Priority</span><span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>High</span></div>
+              <div class="mk-f"><span>Assignee</span><span style="display: inline-flex; align-items: center; gap: 6px"><span class="av av20 c-blue">A</span>Ana Kovač</span></div>
+              <div class="mk-f"><span>Team</span><span>Accounts &amp; access</span></div>
+              <div class="mk-f"><span>Category</span><span style="display: flex; flex-direction: column; line-height: 16px"><span>Login &amp; SSO</span><span style="font-size: 12px; color: #2448D8">set by Assist</span></span></div>
+            </div>
+            <div style="height: 1px; background: #D6D4CD"></div>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <span style="font-size: 12px; font-weight: 600; color: #5F636B">SLA · Pro High</span>
+              <div class="mk-f"><span>First reply</span><span><span class="badge tnum" style="background: #FCEFD2; color: #8A5A00">42m left</span></span></div>
+              <div class="mk-f"><span>Resolution</span><span class="tnum" style="color: #4A4E56">7h 18m</span></div>
+            </div>
+            <div style="height: 1px; background: #D6D4CD"></div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 12px; font-weight: 600; color: #5F636B">Requester</span>
+              <span style="display: flex; align-items: center; gap: 8px"><span class="av av28 c-coral">LB</span><span style="display: flex; flex-direction: column; line-height: 16px; min-width: 0"><span style="font-weight: 500">Laura Bennett</span><span style="font-size: 12px; color: #5F636B">Brightline Studio</span></span></span>
+              <span class="tnum" style="font-size: 12px; color: #5F636B">14 tickets · last 3 solved</span>
+              <span style="display: flex; gap: 6px"><span class="chip" style="background: #E3E2DC">sso</span><span class="chip" style="background: #E3E2DC">login</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mk-m m-flex" role="img" aria-label="Deskvio on a phone: ticket TM-1042 with an Assist summary, a typing indicator and the reply box">
+          <div style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 8px; border-bottom: 1px solid #D6D4CD">
+            <span style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"></path></svg></span>
+            <span class="tnum" style="font-weight: 600">TM-1042</span>
+            <span class="badge" style="background: #E1E9FB; color: #1F4FB8"><span class="dot" style="background: #2F5CFF"></span>Open</span>
+            <span style="margin-left: auto; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" sc-camel-view-box="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.25" fill="currentColor"></circle><circle cx="8" cy="8" r="1.25" fill="currentColor"></circle><circle cx="12.5" cy="8" r="1.25" fill="currentColor"></circle></svg></span>
+          </div>
+          <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #D6D4CD">
+            <span style="font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em">Can't log in after enabling SSO</span>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+              <span class="badge tnum" style="background: #FCEFD2; color: #8A5A00">42m left</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>High</span>
+              <span style="margin-left: auto; font-size: 12px; color: #5F636B; display: inline-flex; align-items: center; gap: 6px"><span class="av av20 c-teal">M</span>viewing</span>
+            </div>
+          </div>
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; gap: 10px">
+              <span class="av av28 c-coral">LB</span>
+              <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+                <span style="font-size: 13px"><b style="font-weight: 600">Laura Bennett</b> <span style="color: #5F636B">· 10:42</span></span>
+                <span>Three people on our design team get "Account not linked" since we switched on Google SSO. Client review at 2 pm.</span>
+              </div>
+            </div>
+            <div style="border: 1px solid #D6D4CD; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 18px">
+              <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; line-height: 16px; font-weight: 600; color: #2448D8"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2.5"></rect><path d="M4.75 6h6.5M4.75 9h3.5M10.5 8v2.75"></path></svg>Assist · Summary</span>
+              <span>Accounts created with passwords aren't linked to Google yet. Deadline 14:00.</span>
+            </div>
+            <span style="display: flex; align-items: center; gap: 8px; color: #5F636B; font-size: 12px"><span class="typing"><i></i><i></i><i></i></span>Laura is typing…</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid #D6D4CD">
+            <span style="flex: 1; height: 44px; display: flex; align-items: center; padding: 0 12px; border: 1px solid #D6D4CD; border-radius: 6px; color: #6B6F77">Reply to Laura…</span>
+            <span style="width: 44px; height: 44px; border-radius: 6px; background: #2F5CFF; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="18" height="18" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2 7 9M14 2l-4.5 12L7 9 2 6.5z"></path></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" style="border-top: 1px solid #D6D4CD">
+      <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+          <span class="eyebrow">How it works</span>
+          <h2 class="h2">From sign-up to solved in three steps</h2>
+        </div>
+        <ol class="grid-steps" style="margin: 0; padding: 0; list-style: none">
+          <li class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+            <span class="tnum muted" style="font-size: 13px; font-weight: 500">01</span>
+            <h3 style="font-size: 18px; line-height: 26px; font-weight: 600">Create your workspace</h3>
+            <p class="muted">Sign up your company, invite your agents and choose Free or Pro. Your customer portal is live right away.</p>
+            <div style="margin-top: 8px; height: 40px; display: flex; align-items: center; padding: 0 12px; border: 1px solid #D6D4CD; border-radius: 6px; background: #ECEBE6; font-size: 14px"><span class="muted">deskvio.app/portal/</span><b style="font-weight: 600">taskmint</b></div>
+          </li>
+          <li class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+            <span class="tnum muted" style="font-size: 13px; font-weight: 500">02</span>
+            <h3 style="font-size: 18px; line-height: 26px; font-weight: 600">Customers open tickets</h3>
+            <p class="muted">Through your portal. Every ticket gets an ID, a category, a priority and an SLA clock.</p>
+            <div style="margin-top: 8px; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid #D6D4CD; border-radius: 6px; background: #ECEBE6; font-size: 14px; min-width: 0"><span class="tnum muted">TM-1042</span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1">Can't log in after enabling SSO</span><span class="badge" style="background: #ECE8FF; color: #4F2FD6"><span class="dot" style="background: #6D4AFF"></span>New</span></div>
+          </li>
+          <li class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px">
+            <span class="tnum muted" style="font-size: 13px; font-weight: 500">03</span>
+            <h3 style="font-size: 18px; line-height: 26px; font-weight: 600">Your team solves them</h3>
+            <p class="muted">Agents reply live, leave internal notes and see who else is on a ticket. Supervisors watch SLAs as they happen.</p>
+            <div style="margin-top: 8px; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid #D6D4CD; border-radius: 6px; background: #ECEBE6; font-size: 14px"><span style="display: flex"><span class="av av20 c-blue" style="box-shadow: 0 0 0 2px #ECEBE6">A</span><span class="av av20 c-teal" style="box-shadow: 0 0 0 2px #ECEBE6; margin-left: -5px">M</span></span><span class="muted tnum" style="flex: 1">First reply in 18m</span><span class="badge" style="background: #DCF0E5; color: #17663F"><span class="dot" style="background: #1E7F4F"></span>Solved</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="features" class="sec" style="border-top: 1px solid #D6D4CD">
+      <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+          <span class="eyebrow">Features</span>
+          <h2 class="h2">Built for people who live in it all day</h2>
+          <p class="lead">Dense where it helps, quiet everywhere else, with a keyboard shortcut for every common action.</p>
+        </div>
+        <ul class="grid-auto3">
+          <li class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+            <span class="ico"><svg width="18" height="18" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg></span>
+            <h3 style="font-size: 17px; line-height: 24px; font-weight: 600">Tickets &amp; SLA</h3>
+            <p class="muted" style="font-size: 15px; line-height: 22px">Statuses, priorities, and first-reply and resolution timers. At-risk tickets surface before they breach.</p>
+          </li>
+          <li class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+            <span class="ico"><svg width="18" height="18" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7.5L4.5 14v-2.5H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path></svg></span>
+            <h3 style="font-size: 17px; line-height: 24px; font-weight: 600">Live collaboration</h3>
+            <p class="muted" style="font-size: 15px; line-height: 22px">Live chat with typing indicators, instant notifications and presence, so two agents never answer the same ticket.</p>
+          </li>
+          <li class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+            <span class="ico"><svg width="18" height="18" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.8V3.5A1.5 1.5 0 0 1 4.5 2H13v9.5H4.5A1.5 1.5 0 0 0 3 13a1.5 1.5 0 0 0 1.5 1.5H13"></path></svg></span>
+            <h3 style="font-size: 17px; line-height: 24px; font-weight: 600">Knowledge base</h3>
+            <p class="muted" style="font-size: 15px; line-height: 22px">Publish help articles in your portal and link them in replies. Customers often find the answer before they ask.</p>
+          </li>
+          <li class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start"><span class="ico"><svg width="18" height="18" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V8.5M8 11V4.5M11.5 11V7"></path></svg></span><span class="chip" style="background: #2A2D34; color: #FAFAF8">Pro</span></div>
+            <h3 style="font-size: 17px; line-height: 24px; font-weight: 600">Analytics</h3>
+            <p class="muted" style="font-size: 15px; line-height: 22px">Volume, first-reply and resolution time, and SLA compliance by team and agent, with live counters.</p>
+          </li>
+          <li class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start"><span class="ico"><svg width="18" height="18" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2.5"></rect><path d="M4.75 6h6.5M4.75 9h3.5M10.5 8v2.75"></path></svg></span><span class="chip" style="background: #2A2D34; color: #FAFAF8">Pro</span></div>
+            <h3 style="font-size: 17px; line-height: 24px; font-weight: 600">Assist</h3>
+            <p class="muted" style="font-size: 15px; line-height: 22px">A short summary of long threads, a suggested reply you edit before sending, and category and priority suggestions.</p>
+          </li>
+          <li class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 14px">
+            <span class="ico"><svg width="18" height="18" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8 3 3.8v4c0 3 2.1 5.1 5 6.4 2.9-1.3 5-3.4 5-6.4v-4z"></path></svg></span>
+            <h3 style="font-size: 17px; line-height: 24px; font-weight: 600">Roles &amp; permissions</h3>
+            <p class="muted" style="font-size: 15px; line-height: 22px">Customer, Agent, Supervisor, Admin and Super Admin. Everyone sees what their job needs, and nothing more.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="pricing" class="sec" style="border-top: 1px solid #D6D4CD">
+      <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+          <span class="eyebrow">Pricing</span>
+          <h2 class="h2">Free to start. Pro when you grow.</h2>
+          <p class="lead">Pro adds Assist, analytics and custom SLA policies. Same product, same portal.</p>
+        </div>
+        <div class="grid-plans" style="max-width: 980px">
+          <div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 24px">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <h3 style="font-size: 18px; line-height: 26px; font-weight: 600">Free</h3>
+              <div style="display: flex; align-items: baseline; gap: 8px"><span class="tnum" style="font-size: 44px; line-height: 48px; font-weight: 600; letter-spacing: -0.03em">$0</span><span class="muted" style="font-size: 15px">forever</span></div>
+              <p class="muted" style="font-size: 15px; line-height: 22px">For small teams setting up their first support inbox.</p>
+            </div>
+            <a class="btn btn-secondary btn-lg" href="Register.dc.html" style="width: 100%">Start free</a>
+            <ul class="feat" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid #D6D4CD">
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#1E7F4F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>Tickets, statuses &amp; priorities</li>
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#1E7F4F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>Customer portal &amp; knowledge base</li>
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#1E7F4F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>Live chat, presence &amp; notifications</li>
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#1E7F4F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>Roles &amp; permissions</li>
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#1E7F4F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>One default SLA policy</li>
+              <li class="muted"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#8B8F96" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"></path></svg><span>Analytics <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">— not included</span></span></li>
+              <li class="muted"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#8B8F96" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"></path></svg><span>Assist <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">— not included</span></span></li>
+            </ul>
+          </div>
+          <div style="padding: 32px; display: flex; flex-direction: column; gap: 24px; background: #2A2D34; color: #FAFAF8; border-radius: 10px">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <h3 style="font-size: 18px; line-height: 26px; font-weight: 600">Pro</h3>
+              <div style="display: flex; align-items: baseline; gap: 8px"><span class="tnum" style="font-size: 44px; line-height: 48px; font-weight: 600; letter-spacing: -0.03em">$15</span><span style="font-size: 15px; color: #B9BCC4">per agent / month</span></div>
+              <p style="font-size: 15px; line-height: 22px; color: #B9BCC4">For teams that run on SLAs and want to see how they're doing.</p>
+            </div>
+            <a class="btn btn-primary btn-lg" href="Register.dc.html" style="width: 100%">Choose Pro</a>
+            <ul class="feat" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid #3B3F48">
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#7FD1A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>Tickets, statuses &amp; priorities</li>
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#7FD1A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>Customer portal &amp; knowledge base</li>
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#7FD1A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>Live chat, presence &amp; notifications</li>
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#7FD1A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>Roles &amp; permissions</li>
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#7FD1A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg><span><b style="font-weight: 600">Custom SLA policies</b> per priority and team</span></li>
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#7FD1A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg><span><b style="font-weight: 600">Analytics</b> dashboards</span></li>
+              <li><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#7FD1A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg><span><b style="font-weight: 600">Assist</b>: summaries, suggested replies, auto-triage</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted" style="font-size: 14px; line-height: 20px">Prices in USD, before tax. Deskvio is a portfolio project, so no payment is ever taken.</p>
+      </div>
+    </section>
+
+    <section id="demo" class="sec" style="background: #2A2D34; color: #FAFAF8">
+      <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+          <span class="eyebrow" style="color: #B9BCC4">Live demo</span>
+          <h2 class="h2">Try the demo — log in as any role</h2>
+          <p class="lead" style="color: #B9BCC4">Each role opens the Taskmint workspace with sample tickets, customers and running SLA timers. No sign-up, and nothing is ever emailed.</p>
+        </div>
+        <ul class="grid-roles">
+          <li style="border: 1px solid #3B3F48; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; line-height: 24px; font-weight: 600">Customer</span><span style="font-size: 13px; color: #B9BCC4">Laura Bennett · Brightline Studio</span></div>
+            <p style="font-size: 14px; line-height: 20px; color: #B9BCC4; flex: 1">Opens and follows her own tickets in the Taskmint portal. Sees only her company's conversations.</p>
+            <a class="btn btn-secondary" href="Login.dc.html" style="width: 100%; border-color: #FAFAF8">Log in as Customer</a>
+          </li>
+          <li style="border: 1px solid #2F5CFF; box-shadow: inset 0 0 0 1px #2F5CFF; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 17px; line-height: 24px; font-weight: 600">Agent</span><span class="chip" style="background: #2F5CFF; color: #FFFFFF">Start here</span></span><span style="font-size: 13px; color: #B9BCC4">Ana Kovač · Taskmint</span></div>
+            <p style="font-size: 14px; line-height: 20px; color: #B9BCC4; flex: 1">Works the shared inbox, replies in live chat, writes internal notes and drafts with Assist.</p>
+            <a class="btn btn-primary" href="Login.dc.html" style="width: 100%">Log in as Agent</a>
+          </li>
+          <li style="border: 1px solid #3B3F48; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; line-height: 24px; font-weight: 600">Supervisor</span><span style="font-size: 13px; color: #B9BCC4">Marko Petrović · Taskmint</span></div>
+            <p style="font-size: 14px; line-height: 20px; color: #B9BCC4; flex: 1">Watches SLA risk, team workload and live dashboard counters. Reassigns tickets.</p>
+            <a class="btn btn-secondary" href="Login.dc.html" style="width: 100%; border-color: #FAFAF8">Log in as Supervisor</a>
+          </li>
+          <li style="border: 1px solid #3B3F48; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; line-height: 24px; font-weight: 600">Admin</span><span style="font-size: 13px; color: #B9BCC4">Jelena Ilić · Taskmint</span></div>
+            <p style="font-size: 14px; line-height: 20px; color: #B9BCC4; flex: 1">Configures the workspace: members, roles, SLA policies, categories and billing.</p>
+            <a class="btn btn-secondary" href="Login.dc.html" style="width: 100%; border-color: #FAFAF8">Log in as Admin</a>
+          </li>
+          <li style="border: 1px solid #3B3F48; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; line-height: 24px; font-weight: 600">Super Admin</span><span style="font-size: 13px; color: #B9BCC4">Nikola Stojanović · Deskvio</span></div>
+            <p style="font-size: 14px; line-height: 20px; color: #B9BCC4; flex: 1">Oversees every organization on the platform: Taskmint, Nordhaus Living and Pixelforge Games.</p>
+            <a class="btn btn-secondary" href="Login.dc.html" style="width: 100%; border-color: #FAFAF8">Log in as Super Admin</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer style="padding: 56px 0 40px">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; gap: 40px 64px; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 320px">
+          <span style="display: inline-flex; align-items: center; gap: 8px"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-5 4v-4.4A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z" fill="#2F5CFF"></path><rect x="7" y="9.25" width="10" height="2.5" rx="1.25" fill="#FFFFFF"></rect></svg><span class="wm" style="font-size: 18px">deskvio</span></span>
+          <p class="muted" style="font-size: 14px; line-height: 20px">Helpdesk and customer-support ticketing for small teams.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 32px 64px">
+          <nav aria-label="Product" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 20px">
+            <span style="font-weight: 600">Product</span>
+            <a href="#features" style="color: #2A2D34">Features</a>
+            <a href="#pricing" style="color: #2A2D34">Pricing</a>
+            <a href="#demo" style="color: #2A2D34">Live demo</a>
+          </nav>
+          <nav aria-label="Get started" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 20px">
+            <span style="font-weight: 600">Get started</span>
+            <a href="Login.dc.html" style="color: #2A2D34">Log in</a>
+            <a href="Register.dc.html" style="color: #2A2D34">Create an organization</a>
+            <a href="Portal.dc.html" style="color: #2A2D34">Example customer portal</a>
+          </nav>
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 20px">
+            <span style="font-weight: 600">Language</span>
+            <div class="seg" role="group" aria-label="Language"><button type="button" aria-pressed="true" lang="en">English</button><button type="button" aria-pressed="false" lang="sr">Srpski</button></div>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; border-top: 1px solid #D6D4CD; font-size: 13px; line-height: 18px">
+        <span class="muted">© 2026 Deskvio</span>
+        <span class="muted">A portfolio project by <a href="https://miroslavjovic.com/">Miroslav Jović</a> — built like a production app, not a commercial service.</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:7600}}">
+class Component extends DCLogic {
+  renderVals() {
+    const open = !!(this.state && this.state.menuOpen);
+    return {
+      menuOpen: open,
+      menuClosed: !open,
+      menuLabel: open ? 'Close menu' : 'Open menu',
+      toggleMenu: () => this.setState({ menuOpen: !open }),
+      closeMenu: () => this.setState({ menuOpen: false })
+    };
+  }
+}
+</script>
+
+
+</body></html>

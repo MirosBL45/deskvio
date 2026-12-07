@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Deskvio design system — Badges, people and overlays</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Geist @font-face rules removed: the app loads Geist separately -->
+<style>
+body{margin:0;background:#ECEBE6}
+*,*::before,*::after{box-sizing:border-box}
+.dv{font-family:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2A2D34;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.dv h1,.dv h2,.dv h3,.dv p,.dv ul{margin:0}
+.dv ul{padding:0;list-style:none}
+.tnum{font-variant-numeric:tabular-nums}
+.muted{color:#5F636B}
+a{color:#2448D8;text-decoration:none}
+a:hover{color:#2449D8;text-decoration:underline}
+.card{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px}
+.eyebrow{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#5F636B}
+.sec-title{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-0.01em}
+.sec-desc{font-size:14px;line-height:20px;color:#5F636B;max-width:760px}
+.use{font-size:12px;line-height:16px;color:#5F636B}
+.hex{font-size:12px;line-height:16px;color:#5F636B;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid transparent;font-family:inherit;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none;color:#2A2D34;background:transparent}
+.btn:focus-visible{outline:2px solid #2F5CFF;outline-offset:2px}
+.btn-primary{background:#2F5CFF;color:#FFFFFF}
+.btn-primary:hover{background:#2449D8;color:#FFFFFF}
+.btn-secondary{background:#FAFAF8;border-color:#D6D4CD}
+.btn-secondary:hover{background:#E3E2DC}
+.btn-ghost:hover{background:#E3E2DC}
+.btn-icon{width:36px;padding:0}
+.btn-sm{height:30px;padding:0 10px;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.s-new{background:#ECE8FF;color:#4F2FD6}
+.s-open{background:#E1E9FB;color:#1F4FB8}
+.s-pending{background:#FCEFD2;color:#8A5A00}
+.s-hold{background:#E3E2DC;color:#4A4E56}
+.s-solved{background:#DCF0E5;color:#17663F}
+.s-closed{background:#D6D4CD;color:#2A2D34}
+.sla-ok{background:transparent;color:#4A4E56;box-shadow:inset 0 0 0 1px #D6D4CD}
+.sla-risk{background:#FCEFD2;color:#8A5A00}
+.sla-breach{background:#FBE3E1;color:#B42318}
+.prio{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:500;color:#2A2D34}
+.chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500;background:#E3E2DC;color:#2A2D34;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:30px}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:600;flex:none;position:relative;letter-spacing:0}
+.av24{width:24px;height:24px;font-size:12px}
+.av32{width:32px;height:32px;font-size:12px}
+.av40{width:40px;height:40px;font-size:14px}
+.c-blue{background:#DCE4FF;color:#1F3FA8}
+.c-teal{background:#D3EFEA;color:#0E6B5F}
+.c-amber{background:#F6E4C6;color:#7A4E00}
+.c-coral{background:#F8DCD7;color:#9A2E1F}
+.c-violet{background:#ECE8FF;color:#4F2FD6}
+.c-gray{background:#E3E2DC;color:#2A2D34}
+.pres{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;border:2px solid #FAFAF8}
+.on{background:#1E7F4F}
+.away{background:#D99A0B}
+.off{background:#FAFAF8;box-shadow:inset 0 0 0 1.5px #8B8F96}
+.stack{display:flex}
+.stack .av{box-shadow:0 0 0 2px #FAFAF8}
+.stack .av + .av{margin-left:-6px}
+.typing{display:inline-flex;gap:3px;align-items:center}
+.typing i{width:5px;height:5px;border-radius:50%;background:#5F636B;animation:dvblink 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dvblink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.tab{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;font-family:inherit;font-size:14px;font-weight:500;color:#5F636B;cursor:pointer}
+.tab:hover{color:#2A2D34}
+.tab.is-active{color:#2A2D34;border-bottom-color:#2F5CFF}
+.count{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;background:#E3E2DC;color:#4A4E56;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;padding:2px;background:#E3E2DC;border-radius:6px;gap:2px}
+.seg button{height:30px;padding:0 12px;border:1px solid transparent;border-radius:4px;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:#4A4E56;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;color:#B9BCC4;font-size:14px;font-weight:500;text-decoration:none}
+.nav:hover{background:#33363E;color:#FAFAF8;text-decoration:none}
+.nav.is-hover{background:#33363E;color:#FAFAF8}
+.nav.is-active{background:#3B3F48;color:#FFFFFF}
+.nav .n{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;color:#9EA2AA}
+.nav.is-active .n{color:#FFFFFF;background:#2F5CFF;border-radius:4px;padding:0 6px;line-height:18px}
+.pop{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px;box-shadow:0 1px 2px rgba(42,45,52,0.06),0 6px 16px rgba(42,45,52,0.08)}
+.mi{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px;border:0;border-radius:6px;background:transparent;font-family:inherit;font-size:14px;color:#2A2D34;text-align:left;cursor:pointer}
+.mi:hover,.mi.is-hover{background:#E3E2DC}
+.mi .k{margin-left:auto}
+.mi.danger{color:#B42318}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid #D6D4CD;border-bottom-width:2px;border-radius:4px;background:#FAFAF8;font-size:12px;line-height:16px;color:#5F636B}
+.toast{display:flex;gap:12px;align-items:flex-start;width:100%;max-width:380px;padding:12px 12px 12px 14px;background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px;box-shadow:0 1px 2px rgba(42,45,52,0.06),0 6px 16px rgba(42,45,52,0.08)}
+.toast .x{margin-left:auto}
+.cb{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;border:1.5px solid #8B8F96;border-radius:4px;background:#FAFAF8}
+.cb:checked{background:#2F5CFF;border-color:#2F5CFF}
+.box{position:relative;display:inline-flex;width:16px;height:16px;flex:none;margin-top:2px}
+.box svg{position:absolute;inset:0;pointer-events:none;color:#FFFFFF;display:none}
+.cb:checked + svg{display:block}
+</style>
+</helmet>
+<div class="dv" style="width: 1440px; min-height: 2000px; background: #ECEBE6; padding: 64px; display: flex; flex-direction: column; gap: 56px">
+
+  <header style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 32px; border-bottom: 1px solid #D6D4CD">
+    <div class="eyebrow">Deskvio design system · 01c</div>
+    <h1 style="font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em">Badges, people &amp; overlays</h1>
+    <p class="muted" style="font-size: 16px; line-height: 24px; max-width: 760px">Status, priority and SLA each have their own shape, so a row never relies on color alone: status is a filled badge with a dot, priority is a bar icon, SLA is a clock badge with time left.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <h2 class="sec-title">Badges</h2>
+    <div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 16px; align-items: start">
+
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-weight: 600; margin-bottom: 4px">Ticket status</span>
+        <div class="row"><span class="badge s-new"><span class="dot" style="background: #6D4AFF"></span>New</span><span class="hex">dot #6D4AFF · #ECE8FF / #4F2FD6</span></div>
+        <div class="row"><span class="badge s-open"><span class="dot" style="background: #2F5CFF"></span>Open</span><span class="hex">dot #2F5CFF · #E1E9FB / #1F4FB8</span></div>
+        <div class="row"><span class="badge s-pending"><span class="dot" style="background: #D99A0B"></span>Pending</span><span class="hex">dot #D99A0B · #FCEFD2 / #8A5A00</span></div>
+        <div class="row"><span class="badge s-hold"><span class="dot" style="background: #8B8F96"></span>On hold</span><span class="hex">dot #8B8F96 · #E3E2DC / #4A4E56</span></div>
+        <div class="row"><span class="badge s-solved"><span class="dot" style="background: #1E7F4F"></span>Solved</span><span class="hex">dot #1E7F4F · #DCF0E5 / #17663F</span></div>
+        <div class="row"><span class="badge s-closed"><span class="dot" style="background: #2A2D34"></span>Closed</span><span class="hex">dot #2A2D34 · #D6D4CD / #2A2D34</span></div>
+        <p class="use" style="margin-top: 6px">Pending means waiting on the customer; its SLA clock pauses.</p>
+      </div>
+
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-weight: 600; margin-bottom: 4px">Priority</span>
+        <div class="row"><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#8B8F96"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D6D4CD"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D6D4CD"></rect></svg>Low</span><span class="hex">#8B8F96</span></div>
+        <div class="row"><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#2F5CFF"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#2F5CFF"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D6D4CD"></rect></svg>Medium</span><span class="hex">#2F5CFF</span></div>
+        <div class="row"><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#D99A0B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#D99A0B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D99A0B"></rect></svg>High</span><span class="hex">#D99A0B</span></div>
+        <div class="row"><span class="prio"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#D93636"></rect><path d="M8 4.5v4.25" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"></path><circle cx="8" cy="11.25" r="1" fill="#FFFFFF"></circle></svg>Urgent</span><span class="hex">#D93636</span></div>
+        <p class="use" style="margin-top: 6px">Bars count up; urgent switches shape. Label always shown in tables, icon-only in dense lists with a tooltip.</p>
+      </div>
+
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-weight: 600; margin-bottom: 4px">SLA</span>
+        <div class="row"><span class="badge sla-ok tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg>3h 12m</span><span class="hex">on track</span></div>
+        <div class="row"><span class="badge sla-risk tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg>42m left</span><span class="hex">at risk · under 25%</span></div>
+        <div class="row"><span class="badge sla-breach tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.5M8 10.75v.25"></path></svg>Breached 1h 05m</span><span class="hex">breached</span></div>
+        <div class="row"><span class="badge sla-ok tnum" style="color: #5F636B"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 4.5v7M10 4.5v7"></path></svg>Paused</span><span class="hex">pending / on hold</span></div>
+        <p class="use" style="margin-top: 6px">Times are live and tabular. At risk starts when under 25% of the target remains.</p>
+      </div>
+
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-weight: 600; margin-bottom: 4px">Plan &amp; role</span>
+        <div class="row"><span class="chip">Free</span><span class="chip" style="background: #2A2D34; color: #FAFAF8">Pro</span><span class="hex" style="margin-left: auto">plan</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px">
+          <span class="chip" style="background: transparent; box-shadow: inset 0 0 0 1px #D6D4CD">Customer</span>
+          <span class="chip" style="background: transparent; box-shadow: inset 0 0 0 1px #D6D4CD">Agent</span>
+          <span class="chip" style="background: transparent; box-shadow: inset 0 0 0 1px #D6D4CD">Supervisor</span>
+          <span class="chip" style="background: transparent; box-shadow: inset 0 0 0 1px #D6D4CD">Admin</span>
+          <span class="chip" style="background: transparent; box-shadow: inset 0 0 0 1px #D6D4CD">Super Admin</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px">
+          <span class="chip"><svg width="12" height="12" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10"></path></svg>login</span>
+          <span class="chip">sso</span>
+          <span class="chip">billing</span>
+        </div>
+        <p class="use" style="margin-top: 6px">Roles are outlined so they never read as status. Tags are plain sunken chips.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <h2 class="sec-title">People &amp; presence</h2>
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; gap: 32px; align-items: flex-end">
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span class="av av24 c-blue">A</span><span class="use tnum">24</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span class="av av32 c-teal">MP</span><span class="use tnum">32</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span class="av av40 c-violet">JI</span><span class="use tnum">40</span></div>
+          <div style="width: 1px; align-self: stretch; background: #D6D4CD"></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span class="av av32 c-blue">AK<span class="pres on"></span></span><span class="use">Online</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span class="av av32 c-amber">SJ<span class="pres away"></span></span><span class="use">Away</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span class="av av32 c-gray">MH<span class="pres off"></span></span><span class="use">Offline</span></div>
+          <div style="width: 1px; align-self: stretch; background: #D6D4CD"></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><span class="stack"><span class="av av24 c-blue">A</span><span class="av av24 c-teal">M</span><span class="av av24 c-amber">S</span><span class="av av24 c-gray" style="font-size: 12px">+3</span></span><span class="use">Stack</span></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span class="use">Who's viewing · ticket header</span>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #D6D4CD; border-radius: 6px; background: #FAFAF8">
+            <svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#5F636B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"></path><circle cx="8" cy="8" r="2"></circle></svg>
+            <span class="stack"><span class="av av24 c-teal">M</span><span class="av av24 c-amber">S</span></span>
+            <span style="font-size: 13px">Marko and Stefan are viewing</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; background: #FCEFD2; color: #8A5A00">
+            <span class="av av24 c-amber" style="box-shadow: 0 0 0 2px #FCEFD2">S</span>
+            <span style="font-size: 13px; font-weight: 500">Stefan is writing a reply to this ticket</span>
+            <span class="typing" style="margin-left: auto"><i style="background: #8A5A00"></i><i style="background: #8A5A00"></i><i style="background: #8A5A00"></i></span>
+          </div>
+          <span class="use">Collision warning appears above the composer when a second agent starts replying.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span class="use">Typing indicator · live chat</span>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span class="av av24 c-coral">L</span>
+            <span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 10px; background: #E3E2DC"><span class="typing"><i></i><i></i><i></i></span></span>
+            <span class="use">Laura is typing…</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <h2 class="sec-title">Navigation</h2>
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span class="use">Tabs</span>
+          <div role="tablist" aria-label="Ticket sections" style="display: flex; gap: 4px; border-bottom: 1px solid #D6D4CD">
+            <button class="tab is-active" role="tab" aria-selected="true" type="button">Conversation</button>
+            <button class="tab" role="tab" aria-selected="false" type="button">Activity <span class="count">14</span></button>
+            <button class="tab" role="tab" aria-selected="false" type="button">Linked tickets <span class="count">2</span></button>
+            <button class="tab" role="tab" aria-selected="false" type="button">Customer</button>
+          </div>
+        </div>
+        <div style="display: flex; gap: 32px; flex-wrap: wrap">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span class="use">Segmented control</span>
+            <div class="seg" role="group" aria-label="Reply type"><button type="button" aria-pressed="true">Public reply</button><button type="button" aria-pressed="false"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="7" width="9.5" height="6.75" rx="1.5"></rect><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"></path></svg>Internal note</button></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span class="use">Language switcher</span>
+            <div class="seg" role="group" aria-label="Language"><button type="button" aria-pressed="true" lang="en">EN</button><button type="button" aria-pressed="false" lang="sr">SR</button></div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span class="use">Sidebar items · on anthracite</span>
+          <div style="background: #2A2D34; border-radius: 10px; padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <a class="nav is-active" href="#inbox"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5h3.2l1 1.8h3.6l1-1.8H14"></path><path d="M3.6 3.5h8.8L14 9.5v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3z"></path></svg>Inbox<span class="n">12</span></a>
+              <a class="nav is-hover" href="#mine"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"></circle><path d="M3 13.5c.7-2.3 2.6-3.5 5-3.5s4.3 1.2 5 3.5"></path></svg>My tickets<span class="n">8</span></a>
+              <a class="nav" href="#unassigned"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11v2.1a1.4 1.4 0 0 0 0 2.8v2.1h-11V9.4a1.4 1.4 0 0 0 0-2.8z"></path></svg>Unassigned<span class="n">5</span></a>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <a class="nav" href="#kb"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.8V3.5A1.5 1.5 0 0 1 4.5 2H13v9.5H4.5A1.5 1.5 0 0 0 3 13a1.5 1.5 0 0 0 1.5 1.5H13"></path></svg>Knowledge base</a>
+              <a class="nav" href="#analytics"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V8.5M8 11V4.5M11.5 11V7"></path></svg>Analytics<span class="n" style="color: #9EA2AA">Pro</span></a>
+              <a class="nav" href="#settings"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h6.5M12.5 4.5h1M2.5 11.5h1.5M7 11.5h6.5"></path><circle cx="10.75" cy="4.5" r="1.5"></circle><circle cx="5.5" cy="11.5" r="1.5"></circle></svg>Settings</a>
+            </div>
+          </div>
+          <span class="use">Active · hover · idle. Idle text #9EA2AA–#B9BCC4 on #2A2D34 passes AA.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 class="sec-title">Overlays</h2>
+      <p class="sec-desc">Popovers, menus and toasts use elevation 1; modals use elevation 2 over a 45% anthracite scrim. On mobile, menus and side panels open as bottom sheets.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 300px 400px 1fr; gap: 16px; align-items: start">
+
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px; background: #ECEBE6">
+        <span class="use">Dropdown menu</span>
+        <div><button class="btn btn-secondary btn-icon" type="button" aria-label="More actions" aria-expanded="true" style="outline: 2px solid #2F5CFF; outline-offset: 2px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.25" fill="currentColor"></circle><circle cx="8" cy="8" r="1.25" fill="currentColor"></circle><circle cx="12.5" cy="8" r="1.25" fill="currentColor"></circle></svg></button></div>
+        <div class="pop" role="menu" aria-label="Ticket actions" style="padding: 4px; display: flex; flex-direction: column">
+          <button class="mi is-hover" role="menuitem" type="button"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"></circle><path d="M3 13.5c.7-2.3 2.6-3.5 5-3.5s4.3 1.2 5 3.5"></path></svg>Assign to me<span class="k kbd">I</span></button>
+          <button class="mi" role="menuitem" type="button"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="4" rx="1" fill="#5F636B"></rect><rect x="6.5" y="6" width="3" height="7" rx="1" fill="#5F636B"></rect><rect x="11" y="3" width="3" height="10" rx="1" fill="#D6D4CD"></rect></svg>Change priority<span class="k kbd">P</span></button>
+          <button class="mi" role="menuitem" type="button"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v3.5a3 3 0 0 0 3 3h5M10 7l2.5 2.5L10 12M4 13V9"></path></svg>Merge into…<span class="k kbd">M</span></button>
+          <button class="mi" role="menuitem" type="button"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"></path></svg>Copy ticket link</button>
+          <div role="separator" style="height: 1px; background: #D6D4CD; margin: 4px 0"></div>
+          <button class="mi" role="menuitem" type="button"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="m4 4 8 8"></path></svg>Mark as spam</button>
+          <button class="mi danger" role="menuitem" type="button"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2a1 1 0 0 0 1 .8h3.8a1 1 0 0 0 1-.8l.6-8.2"></path></svg>Delete ticket</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #ECEBE6">
+          <span class="use">Tooltip</span>
+          <div style="display: flex; gap: 40px; align-items: flex-end; padding-top: 4px">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <div role="tooltip" style="position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: #2A2D34; color: #FAFAF8; font-size: 12px; line-height: 16px; white-space: nowrap">Copy ticket link<span style="color: #B9BCC4" class="tnum">C</span><span style="position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: #2A2D34; transform: translateX(-50%) rotate(45deg)"></span></div>
+              <button class="btn btn-secondary btn-icon" type="button" aria-label="Copy ticket link"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1"></path></svg></button>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <div role="tooltip" style="position: relative; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 6px; background: #2A2D34; color: #FAFAF8; font-size: 12px; line-height: 16px; white-space: nowrap"><span style="font-weight: 600">First response due 14:30</span><span class="tnum" style="color: #B9BCC4">Policy: Pro · High · 4h</span><span style="position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: #2A2D34; transform: translateX(-50%) rotate(45deg)"></span></div>
+              <span class="badge sla-risk tnum"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg>42m left</span>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #ECEBE6">
+          <span class="use">Toasts · bottom-right on desktop, top on mobile</span>
+          <div class="toast" role="status">
+            <svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#1E7F4F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 2px; flex: none"><circle cx="8" cy="8" r="6.25"></circle><path d="m5.25 8.25 1.9 1.9 3.6-4"></path></svg>
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">Reply sent to Laura Bennett</span><span class="use">TM-1042 moved to Pending</span></div>
+            <div class="x" style="display: flex; gap: 4px; align-items: center"><button class="btn btn-ghost btn-sm" type="button" style="color: #2448D8">Undo</button><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Dismiss" style="width: 30px"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"></path></svg></button></div>
+          </div>
+          <div class="toast" role="alert">
+            <svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#D93636" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" style="margin-top: 2px; flex: none"><circle cx="8" cy="8" r="6.25"></circle><path d="M8 5v3.5M8 10.75v.25"></path></svg>
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">Couldn't send reply</span><span class="use">Connection lost. Your draft is saved.</span></div>
+            <div class="x" style="display: flex; gap: 4px; align-items: center"><button class="btn btn-ghost btn-sm" type="button" style="color: #2448D8">Retry</button><button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Dismiss" style="width: 30px"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"></path></svg></button></div>
+          </div>
+          <div class="toast" role="status">
+            <svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="#2F5CFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 2px; flex: none"><path d="M4 11V7.2a4 4 0 0 1 8 0V11l1.2 1.5H2.8z"></path><path d="M6.5 14.2h3"></path></svg>
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">TM-1043 assigned to you</span><span class="use">Charged twice for March invoice · Urgent</span></div>
+            <div class="x" style="display: flex; gap: 4px; align-items: center"><button class="btn btn-ghost btn-sm" type="button" style="color: #2448D8">Open</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #ECEBE6">
+        <span class="use">Modal · confirm</span>
+        <div style="border-radius: 10px; background: rgba(42,45,52,0.45); padding: 48px 32px; display: flex; justify-content: center">
+          <div role="dialog" aria-modal="true" aria-labelledby="mdl-t" style="width: 100%; max-width: 440px; background: #FAFAF8; border-radius: 10px; box-shadow: 0 2px 6px rgba(42,45,52,0.08), 0 20px 48px rgba(42,45,52,0.16); display: flex; flex-direction: column">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 20px 0">
+              <h3 id="mdl-t" style="font-size: 18px; line-height: 26px; font-weight: 600">Close <span class="tnum">TM-1042</span>?</h3>
+              <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Close dialog" style="width: 30px; margin: -4px -6px 0 0"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"></path></svg></button>
+            </div>
+            <div style="padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+              <p class="muted">Laura Bennett will get a final email. If she replies, the ticket reopens and returns to your queue.</p>
+              <label style="display: flex; gap: 10px; align-items: flex-start"><span class="box"><input class="cb" type="checkbox" checked=""><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span><span>Send satisfaction survey</span></label>
+            </div>
+            <div style="display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 14px 20px; border-top: 1px solid #D6D4CD">
+              <button class="btn btn-secondary" type="button">Cancel</button>
+              <button class="btn btn-primary" type="button">Close ticket</button>
+            </div>
+          </div>
+        </div>
+        <span class="use">Esc and the scrim close it; focus returns to the trigger. Destructive confirms swap the primary for #B42318.</span>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:2000}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+
+
+</body></html>

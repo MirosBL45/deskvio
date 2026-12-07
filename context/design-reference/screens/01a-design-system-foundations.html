@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Deskvio design system — Foundations</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Geist @font-face rules removed: the app loads Geist separately -->
+<style>
+body{margin:0;background:#ECEBE6}
+*,*::before,*::after{box-sizing:border-box}
+.dv{font-family:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2A2D34;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.dv h1,.dv h2,.dv h3,.dv h4,.dv p,.dv ul,.dv figure{margin:0}
+.dv ul{padding:0;list-style:none}
+.tnum{font-variant-numeric:tabular-nums}
+.muted{color:#5F636B}
+a{color:#2448D8;text-decoration:none}
+a:hover{color:#2449D8;text-decoration:underline}
+.card{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px}
+.eyebrow{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#5F636B}
+.sec-title{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-0.01em}
+.sec-desc{font-size:14px;line-height:20px;color:#5F636B;max-width:760px}
+.tok{font-size:13px;line-height:18px;font-weight:600}
+.hex{font-size:13px;line-height:18px;font-variant-numeric:tabular-nums;color:#2A2D34}
+.use{font-size:12px;line-height:16px;color:#5F636B}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.pass{background:#DCF0E5;color:#17663F}
+.warn{background:#FCEFD2;color:#8A5A00}
+</style>
+</helmet>
+<div class="dv" style="width: 1440px; min-height: 3240px; background: #ECEBE6; padding: 64px; display: flex; flex-direction: column; gap: 56px">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid #D6D4CD">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div class="eyebrow">Deskvio design system · Part 1 · v0.1</div>
+      <h1 style="font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em">Foundations</h1>
+      <p class="muted" style="font-size: 16px; line-height: 24px; max-width: 760px">Color, type, radius, elevation, spacing and icons. Light theme only. Every text pairing used in the product is checked against WCAG AA below.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <svg width="24" height="24" sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-5 4v-4.4A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z" fill="#2F5CFF"></path><rect x="7" y="9.25" width="10" height="2.5" rx="1.25" fill="#FFFFFF"></rect></svg>
+      <span style="font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.03em">deskvio</span>
+    </div>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 class="sec-title">Color · 60 / 30 / 10</h2>
+      <p class="sec-desc">Warm light gray carries the page, anthracite carries text and the app sidebar, blue is reserved for primary actions, active states and key highlights.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 6fr 3fr 1.6fr; gap: 16px">
+      <div style="height: 180px; border-radius: 10px; background: #ECEBE6; border: 1px solid #D6D4CD; padding: 20px; display: flex; flex-direction: column; justify-content: space-between">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 16px; font-weight: 600">Background</span><span style="font-size: 40px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em" class="tnum">60%</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="hex">#ECEBE6 · bg</span><span class="use">Page background, landing sections, app canvas behind cards</span></div>
+      </div>
+      <div style="height: 180px; border-radius: 10px; background: #2A2D34; color: #FAFAF8; padding: 20px; display: flex; flex-direction: column; justify-content: space-between">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 16px; font-weight: 600">Anthracite</span><span style="font-size: 40px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em" class="tnum">30%</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tnum" style="font-size: 13px; line-height: 18px">#2A2D34 · text, dark</span><span style="font-size: 12px; line-height: 16px; color: #B9BCC4">Primary text, app sidebar, dark surfaces</span></div>
+      </div>
+      <div style="height: 180px; border-radius: 10px; background: #2F5CFF; color: #FFFFFF; padding: 20px; display: flex; flex-direction: column; justify-content: space-between">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 16px; font-weight: 600">Accent</span><span style="font-size: 40px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em" class="tnum">10%</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tnum" style="font-size: 13px; line-height: 18px">#2F5CFF · primary</span><span style="font-size: 12px; line-height: 16px">Buttons, active, focus</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 class="sec-title">Supporting tokens</h2>
+      <p class="sec-desc">Surfaces sit on the background with a 1px border. Blue text on the background always uses primary-text, never the accent itself.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px">
+      <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="height: 64px; border-radius: 6px; background: #FAFAF8; border: 1px solid #D6D4CD"></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">surface</span><span class="hex">#FAFAF8</span><span class="use">Cards, tables, inputs, modals</span></div>
+      </div>
+      <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="height: 64px; border-radius: 6px; background: #E3E2DC"></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">surface-sunken</span><span class="hex">#E3E2DC</span><span class="use">Row hover, secondary fills</span></div>
+      </div>
+      <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="height: 64px; border-radius: 6px; background: #D6D4CD"></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">border</span><span class="hex">#D6D4CD</span><span class="use">Dividers, outlines, table lines</span></div>
+      </div>
+      <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="height: 64px; border-radius: 6px; background: #5F636B"></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">text-muted</span><span class="hex">#5F636B</span><span class="use">Secondary text, meta, hints</span></div>
+      </div>
+      <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="height: 64px; border-radius: 6px; background: #2449D8"></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">primary-hover</span><span class="hex">#2449D8</span><span class="use">Primary button hover, pressed</span></div>
+      </div>
+      <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="height: 64px; border-radius: 6px; background: #ECEBE6; border: 1px solid #D6D4CD; display: flex; align-items: center; justify-content: center"><span style="color: #2448D8; font-weight: 500; text-decoration: underline">View ticket</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">primary-text</span><span class="hex">#2448D8</span><span class="use">Links and blue text on bg</span></div>
+      </div>
+      <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="height: 64px; border-radius: 6px; background: #ECEBE6; display: flex; align-items: center; justify-content: center"><span style="display: inline-flex; height: 32px; padding: 0 12px; align-items: center; border-radius: 6px; background: #FAFAF8; border: 1px solid #D6D4CD; outline: 2px solid #2F5CFF; outline-offset: 2px; font-weight: 500">Focused</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">focus-ring</span><span class="hex">2px #2F5CFF · 2px offset</span><span class="use">Every focusable element</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 class="sec-title">Semantic</h2>
+      <p class="sec-desc">Badges use the soft background with the dark text shade. The solid shade is for dots, icons and progress only.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">Success</span><span class="badge" style="background: #DCF0E5; color: #17663F"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1E7F4F"></span>Reply sent</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #1E7F4F"></div><span class="use">solid</span><span class="hex">#1E7F4F</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #17663F"></div><span class="use">text</span><span class="hex">#17663F</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #DCF0E5; border: 1px solid #C3E3D1"></div><span class="use">soft</span><span class="hex">#DCF0E5</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">Warning</span><span class="badge" style="background: #FCEFD2; color: #8A5A00"><span style="width: 8px; height: 8px; border-radius: 50%; background: #D99A0B"></span>SLA at risk</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #D99A0B"></div><span class="use">solid</span><span class="hex">#D99A0B</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #8A5A00"></div><span class="use">text</span><span class="hex">#8A5A00</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #FCEFD2; border: 1px solid #F1DDB0"></div><span class="use">soft</span><span class="hex">#FCEFD2</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">Danger</span><span class="badge" style="background: #FBE3E1; color: #B42318"><span style="width: 8px; height: 8px; border-radius: 50%; background: #D93636"></span>Breached</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #D93636"></div><span class="use">solid</span><span class="hex">#D93636</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #B42318"></div><span class="use">text · destructive</span><span class="hex">#B42318</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #FBE3E1; border: 1px solid #F2CBC7"></div><span class="use">soft</span><span class="hex">#FBE3E1</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">Info</span><span class="badge" style="background: #E1E9FB; color: #1F4FB8"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2F5CFF"></span>Synced</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #2F5CFF"></div><span class="use">solid</span><span class="hex">#2F5CFF</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #1F4FB8"></div><span class="use">text</span><span class="hex">#1F4FB8</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 40px; border-radius: 6px; background: #E1E9FB; border: 1px solid #C9D6F4"></div><span class="use">soft</span><span class="hex">#E1E9FB</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h2 class="sec-title">Chart palette</h2>
+        <p class="sec-desc">Six series, used in this order. Neighbours differ in lightness as well as hue, so adjacent series stay apart for color-blind viewers.</p>
+      </div>
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 6px; background: #2F5CFF"></div><span class="tok">1 · Blue</span><span class="hex">#2F5CFF</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 6px; background: #12A594"></div><span class="tok">2 · Teal</span><span class="hex">#12A594</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 6px; background: #E5A00D"></div><span class="tok">3 · Amber</span><span class="hex">#E5A00D</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 6px; background: #E5604D"></div><span class="tok">4 · Coral</span><span class="hex">#E5604D</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 6px; background: #7C5CFF"></div><span class="tok">5 · Violet</span><span class="hex">#7C5CFF</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 6px; background: #5F636B"></div><span class="tok">6 · Slate</span><span class="hex">#5F636B</span></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #D6D4CD">
+          <span class="use">Tickets by channel · last 7 days (sample)</span>
+          <div style="display: flex; height: 20px; border-radius: 4px; overflow: hidden; gap: 2px">
+            <div style="flex: 34; background: #2F5CFF"></div>
+            <div style="flex: 22; background: #12A594"></div>
+            <div style="flex: 16; background: #E5A00D"></div>
+            <div style="flex: 12; background: #E5604D"></div>
+            <div style="flex: 9; background: #7C5CFF"></div>
+            <div style="flex: 7; background: #5F636B"></div>
+          </div>
+          <span class="use">Values always sit next to the color in a legend or label; color is never the only key.</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h2 class="sec-title">Contrast check · WCAG AA</h2>
+        <p class="sec-desc">4.5 : 1 for body text, 3 : 1 for text 24px and up and for icons.</p>
+      </div>
+      <div class="card" style="overflow: hidden">
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 10px 16px; background: #E3E2DC; border-bottom: 1px solid #D6D4CD" class="use">
+          <span style="font-weight: 500; color: #2A2D34">Sample</span><span style="font-weight: 500; color: #2A2D34">Pair</span><span style="font-weight: 500; color: #2A2D34">Ratio</span><span style="font-weight: 500; color: #2A2D34">Result</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 8px 16px; border-bottom: 1px solid #D6D4CD; align-items: center"><span style="background: #ECEBE6; color: #2A2D34; padding: 4px 8px; border-radius: 4px">Ticket subject</span><span>text #2A2D34 on bg #ECEBE6</span><span class="tnum">11.55 : 1</span><span><span class="badge pass">AA pass</span></span></div>
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 8px 16px; border-bottom: 1px solid #D6D4CD; align-items: center"><span style="background: #FAFAF8; border: 1px solid #D6D4CD; color: #2A2D34; padding: 3px 8px; border-radius: 4px">Ticket subject</span><span>text on surface #FAFAF8</span><span class="tnum">13.19 : 1</span><span><span class="badge pass">AA pass</span></span></div>
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 8px 16px; border-bottom: 1px solid #D6D4CD; align-items: center"><span style="background: #ECEBE6; color: #5F636B; padding: 4px 8px; border-radius: 4px">Updated 4m ago</span><span>text-muted #5F636B on bg</span><span class="tnum">5.05 : 1</span><span><span class="badge pass">AA pass</span></span></div>
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 8px 16px; border-bottom: 1px solid #D6D4CD; align-items: center"><span style="background: #E3E2DC; color: #5F636B; padding: 4px 8px; border-radius: 4px">Updated 4m ago</span><span>text-muted on surface-sunken #E3E2DC</span><span class="tnum">4.64 : 1</span><span><span class="badge pass">AA pass</span></span></div>
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 8px 16px; border-bottom: 1px solid #D6D4CD; align-items: center"><span style="background: #ECEBE6; color: #2448D8; padding: 4px 8px; border-radius: 4px; text-decoration: underline">Forgot password?</span><span>primary-text #2448D8 on bg</span><span class="tnum">5.88 : 1</span><span><span class="badge pass">AA pass</span></span></div>
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 8px 16px; border-bottom: 1px solid #D6D4CD; align-items: center"><span style="background: #2F5CFF; color: #FFFFFF; padding: 4px 8px; border-radius: 4px; font-weight: 500">Send reply</span><span>white on primary #2F5CFF</span><span class="tnum">5.13 : 1</span><span><span class="badge pass">AA pass</span></span></div>
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 8px 16px; border-bottom: 1px solid #D6D4CD; align-items: center"><span style="background: #B42318; color: #FFFFFF; padding: 4px 8px; border-radius: 4px; font-weight: 500">Delete ticket</span><span>white on destructive #B42318</span><span class="tnum">6.57 : 1</span><span><span class="badge pass">AA pass</span></span></div>
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 8px 16px; border-bottom: 1px solid #D6D4CD; align-items: center"><span style="background: #2A2D34; color: #9EA2AA; padding: 4px 8px; border-radius: 4px">Knowledge base</span><span>sidebar idle #9EA2AA on #2A2D34</span><span class="tnum">5.38 : 1</span><span><span class="badge pass">AA pass</span></span></div>
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 8px 16px; border-bottom: 1px solid #D6D4CD; align-items: center"><span style="background: #FAFAF8; border: 1px solid #D6D4CD; color: #6B6F77; padding: 3px 8px; border-radius: 4px">name@company.com</span><span>placeholder #6B6F77 on surface</span><span class="tnum">4.82 : 1</span><span><span class="badge pass">AA pass</span></span></div>
+        <div style="display: grid; grid-template-columns: 160px 1fr 92px 120px; gap: 16px; padding: 8px 16px; align-items: center"><span style="background: #ECEBE6; color: #2F5CFF; padding: 4px 8px; border-radius: 4px">Small blue text</span><span>accent #2F5CFF as text on bg</span><span class="tnum">4.30 : 1</span><span><span class="badge warn">24px+ / icons only</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 class="sec-title">Typography · Geist</h2>
+      <p class="sec-desc">One family for everything. App UI runs on 14px body; the landing page on 16px. Counters, timers, ticket IDs and table numbers use tabular figures so columns don't jitter.</p>
+    </div>
+    <div class="card" style="overflow: hidden">
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 10px 20px; background: #E3E2DC; border-bottom: 1px solid #D6D4CD; font-size: 12px; line-height: 16px; font-weight: 500">
+        <span>Token · desktop</span><span>Sample</span><span>Mobile (390)</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 20px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">display</span><span class="use tnum">56 / 60 · 600 · −3%</span><span class="use">Landing hero only</span></div>
+        <span style="font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -0.03em">Every ticket, on time.</span>
+        <span class="use tnum">36 / 40 · 600 · −3%</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 18px 20px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">heading-xl</span><span class="use tnum">36 / 44 · 600 · −2%</span><span class="use">Landing section titles</span></div>
+        <span style="font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em">Built for people who live in it</span>
+        <span class="use tnum">28 / 34 · 600 · −2%</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 16px 20px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">page-title</span><span class="use tnum">24 / 32 · 600 · −1%</span><span class="use">App page title</span></div>
+        <span style="font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">My tickets</span>
+        <span class="use tnum">22 / 28 · 600</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 16px 20px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">section-title</span><span class="use tnum">18 / 26 · 600</span><span class="use">Panels, modals, cards</span></div>
+        <span style="font-size: 18px; line-height: 26px; font-weight: 600">Can't log in after enabling SSO</span>
+        <span class="use tnum">18 / 26 · 600</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 16px 20px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">subsection</span><span class="use tnum">15 / 22 · 600</span><span class="use">Group labels, card titles</span></div>
+        <span style="font-size: 15px; line-height: 22px; font-weight: 600">SLA policy · First response</span>
+        <span class="use tnum">15 / 22 · 600</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 16px 20px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">body-lg</span><span class="use tnum">16 / 24 · 400</span><span class="use">Landing body, auth intro</span></div>
+        <span style="font-size: 16px; line-height: 24px">Customers open tickets in your portal, your team answers them in one shared queue.</span>
+        <span class="use tnum">16 / 24 · 400</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 16px 20px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">body</span><span class="use tnum">14 / 20 · 400 · 500</span><span class="use">App default</span></div>
+        <span style="font-size: 14px; line-height: 20px">Hi Laura, thanks for the details. SSO is enforced for your workspace, so the old password no longer works.</span>
+        <span class="use tnum">15 / 22 · 400</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 16px 20px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">small</span><span class="use tnum">13 / 18 · 400</span><span class="use">Meta, table cells, hints</span></div>
+        <span style="font-size: 13px; line-height: 18px; color: #5F636B">Laura Bennett · Brightline Studio · via portal · 10:42</span>
+        <span class="use tnum">13 / 18 · 400</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 16px 20px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">label</span><span class="use tnum">12 / 16 · 500</span><span class="use">Badges, captions, table headers</span></div>
+        <span style="font-size: 12px; line-height: 16px; font-weight: 500">ASSIGNEE · PRIORITY · SLA — 12px is the minimum size anywhere</span>
+        <span class="use tnum">12 / 16 · 500</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 220px 1fr 200px; gap: 24px; padding: 16px 20px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span class="tok">numeric</span><span class="use tnum">tabular-nums · any size</span><span class="use">IDs, timers, counters</span></div>
+        <div style="display: flex; gap: 32px; align-items: baseline">
+          <span class="tnum" style="font-size: 14px; font-weight: 500">TM-1042</span>
+          <span class="tnum" style="font-size: 14px; font-weight: 500">NH-311</span>
+          <span class="tnum" style="font-size: 14px; font-weight: 500">PF-87</span>
+          <span class="tnum" style="font-size: 14px">02:41:09</span>
+          <span class="tnum" style="font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em">1,284</span>
+        </div>
+        <span class="use">same</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 class="sec-title">Radius · elevation · spacing · icons</h2>
+      <p class="sec-desc">Subtle radii, never sharp and never pill-shaped except avatars and status dots. Depth comes from borders; shadows appear only on popovers and modals.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch">
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-weight: 600">Radius</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 4px; background: #E3E2DC; border: 1px solid #D6D4CD"></div><span class="tok tnum">4px</span><span class="use">Badges, chips</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 6px; background: #E3E2DC; border: 1px solid #D6D4CD"></div><span class="tok tnum">6px</span><span class="use">Buttons, inputs</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 10px; background: #E3E2DC; border: 1px solid #D6D4CD"></div><span class="tok tnum">10px</span><span class="use">Cards, modals, popovers</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; width: 56px; border-radius: 50%; background: #E3E2DC; border: 1px solid #D6D4CD"></div><span class="tok">full</span><span class="use">Avatars, dots only</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px; background: #ECEBE6">
+        <span style="font-weight: 600">Elevation</span>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div style="background: #FAFAF8; border: 1px solid #D6D4CD; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 2px"><span class="tok">0 · flat</span><span class="use">1px border #D6D4CD. Cards, tables, panels.</span></div>
+          <div style="background: #FAFAF8; border: 1px solid #D6D4CD; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 1px 2px rgba(42,45,52,0.06), 0 6px 16px rgba(42,45,52,0.08)"><span class="tok">1 · popover</span><span class="use tnum">0 1 2 / 6% · 0 6 16 / 8%</span></div>
+          <div style="background: #FAFAF8; border: 1px solid #D6D4CD; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 2px 6px rgba(42,45,52,0.08), 0 20px 48px rgba(42,45,52,0.16)"><span class="tok">2 · modal</span><span class="use tnum">0 2 6 / 8% · 0 20 48 / 16%</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-weight: 600">Spacing · 4px base</span>
+        <div style="display: flex; flex-direction: column; gap: 7px">
+          <div style="display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center"><span class="use tnum">4</span><div style="height: 10px; width: 4px; background: #2F5CFF; border-radius: 2px"></div></div>
+          <div style="display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center"><span class="use tnum">8</span><div style="height: 10px; width: 8px; background: #2F5CFF; border-radius: 2px"></div></div>
+          <div style="display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center"><span class="use tnum">12</span><div style="height: 10px; width: 12px; background: #2F5CFF; border-radius: 2px"></div></div>
+          <div style="display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center"><span class="use tnum">16</span><div style="height: 10px; width: 16px; background: #2F5CFF; border-radius: 2px"></div></div>
+          <div style="display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center"><span class="use tnum">24</span><div style="height: 10px; width: 24px; background: #2F5CFF; border-radius: 2px"></div></div>
+          <div style="display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center"><span class="use tnum">32</span><div style="height: 10px; width: 32px; background: #2F5CFF; border-radius: 2px"></div></div>
+          <div style="display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center"><span class="use tnum">48</span><div style="height: 10px; width: 48px; background: #2F5CFF; border-radius: 2px"></div></div>
+          <div style="display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center"><span class="use tnum">64</span><div style="height: 10px; width: 64px; background: #2F5CFF; border-radius: 2px"></div></div>
+          <div style="display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: center"><span class="use tnum">96</span><div style="height: 10px; width: 96px; background: #2F5CFF; border-radius: 2px"></div></div>
+        </div>
+        <span class="use">Row height 40 (app tables), 44 minimum touch target on mobile.</span>
+      </div>
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-weight: 600">Icons · 16px, 1.5 stroke</span>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5h3.2l1 1.8h3.6l1-1.8H14"></path><path d="M3.6 3.5h8.8L14 9.5v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3z"></path></svg><span class="use">Inbox</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11v2.1a1.4 1.4 0 0 0 0 2.8v2.1h-11V9.4a1.4 1.4 0 0 0 0-2.8z"></path><path d="M10 6.2v.3M10 7.85v.3M10 9.5v.3"></path></svg><span class="use">Ticket</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.2l2.2 1.3"></path></svg><span class="use">SLA</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7.5L4.5 14v-2.5H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path></svg><span class="use">Chat</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V7.2a4 4 0 0 1 8 0V11l1.2 1.5H2.8z"></path><path d="M6.5 14.2h3"></path></svg><span class="use">Notify</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.8V3.5A1.5 1.5 0 0 1 4.5 2H13v9.5H4.5A1.5 1.5 0 0 0 3 13a1.5 1.5 0 0 0 1.5 1.5H13"></path></svg><span class="use">KB</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V8.5M8 11V4.5M11.5 11V7"></path></svg><span class="use">Analytics</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8 3 3.8v4c0 3 2.1 5.1 5 6.4 2.9-1.3 5-3.4 5-6.4v-4z"></path></svg><span class="use">Roles</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"></path><circle cx="8" cy="8" r="2"></circle></svg><span class="use">Viewing</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="7" width="9.5" height="6.75" rx="1.5"></rect><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"></path></svg><span class="use">Internal</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h6.5M12.5 4.5h1M2.5 11.5h1.5M7 11.5h6.5"></path><circle cx="10.75" cy="4.5" r="1.5"></circle><circle cx="5.5" cy="11.5" r="1.5"></circle></svg><span class="use">Settings</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #2448D8"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2.5"></rect><path d="M4.75 6h6.5M4.75 9h3.5M10.5 8v2.75"></path></svg><span style="font-size: 12px; line-height: 16px; font-weight: 500">Assist</span></div>
+        </div>
+        <span class="use">Assist is the only AI glyph: a draft being written. It always sits next to the word "Assist".</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:3240}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+
+
+</body></html>

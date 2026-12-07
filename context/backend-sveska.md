@@ -12,3 +12,7 @@ Lična beleška vlasnika: šta je urađeno na backend-u u svakom feature-u, **za
 6. Postojeći upisi se ne menjaju.
 
 ---
+
+### Ponedeljak, 07.12.2026. | 20:55 — Faza 0, 1/5: Dizajn referenca i radna pravila
+
+Bez backend promena.

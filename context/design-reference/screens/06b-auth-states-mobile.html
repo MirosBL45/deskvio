@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Auth states — Deskvio, mobile</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Geist @font-face rules removed: the app loads Geist separately -->
+<style>
+body{margin:0;background:#ECEBE6}
+*,*::before,*::after{box-sizing:border-box}
+.dv{font-family:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2A2D34;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.dv h1,.dv h2,.dv h3,.dv p,.dv ul{margin:0}
+.dv ul{padding:0;list-style:none}
+.tnum{font-variant-numeric:tabular-nums}
+.muted{color:#5F636B}
+a{color:#2448D8;text-decoration:none}
+a:hover{color:#2449D8;text-decoration:underline}
+.wm{font-weight:600;letter-spacing:-0.035em;line-height:1}
+.card{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid transparent;font-family:inherit;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none;color:#2A2D34;background:transparent}
+.btn:hover{text-decoration:none}
+.btn:focus-visible{outline:2px solid #2F5CFF;outline-offset:2px}
+.btn-primary{background:#2F5CFF;color:#FFFFFF}
+.btn-primary:hover{background:#2449D8;color:#FFFFFF}
+.btn-secondary{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.btn-secondary:hover{background:#E3E2DC;color:#2A2D34}
+.btn[disabled]{background:#E3E2DC;border-color:#D6D4CD;color:#5F636B;cursor:not-allowed}
+.btn-lg{height:44px;padding:0 18px;font-size:15px}
+.btn-block{width:100%}
+.field{display:flex;flex-direction:column;gap:6px}
+.label{font-size:13px;line-height:18px;font-weight:500;color:#2A2D34}
+.hint{font-size:12px;line-height:16px;color:#5F636B}
+.err{font-size:12px;line-height:16px;color:#B42318;display:flex;gap:6px;align-items:flex-start}
+.input{height:40px;width:100%;padding:0 12px;border:1px solid #D6D4CD;border-radius:6px;background:#FAFAF8;font-family:inherit;font-size:14px;line-height:20px;color:#2A2D34}
+.input::placeholder{color:#6B6F77}
+.input:focus{outline:2px solid #2F5CFF;outline-offset:2px;border-color:#2F5CFF}
+.input.is-error{border-color:#D93636}
+.input[disabled]{background:#E3E2DC;color:#5F636B}
+.tile{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.state{display:flex;flex-direction:column;gap:10px}
+.route{display:flex;align-items:baseline;gap:8px;font-size:12px;line-height:16px;color:#5F636B}
+.route b{color:#2A2D34;font-weight:600}
+.route code{font-family:inherit;font-variant-numeric:tabular-nums;background:#E3E2DC;color:#2A2D34;border-radius:4px;padding:1px 5px}
+.acard{padding:28px;display:flex;flex-direction:column;gap:20px}
+.req li{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:32px 24px;align-items:start}
+@media (max-width:720px){
+  .pad{padding-left:16px !important;padding-right:16px !important}
+  .acard{padding:24px 16px}
+  .input{height:44px}
+  .btn{min-height:44px}
+}
+</style>
+</helmet>
+<div class="dv" style="min-height: 100vh; background: #ECEBE6">
+
+  <header class="pad" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px 40px; border-bottom: 1px solid #D6D4CD">
+    <a href="Landing.dc.html" aria-label="Deskvio home" style="display: inline-flex; align-items: center; gap: 8px; color: #2A2D34; text-decoration: none">
+      <svg width="22" height="22" sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M7 3h10a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-7l-5 4v-4.4A5 5 0 0 1 2 13V8a5 5 0 0 1 5-5z" fill="#2F5CFF"></path><rect x="7" y="9.25" width="10" height="2.5" rx="1.25" fill="#FFFFFF"></rect></svg>
+      <span class="wm" style="font-size: 18px">deskvio</span>
+    </a>
+    <span class="muted" style="font-size: 13px">Each card is shown centred on the plain auth page.</span>
+  </header>
+
+  <main class="pad" style="padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em">Auth states</h1>
+      <p class="muted">Verification, password recovery, lockout and invites. One message and one clear next step per screen.</p>
+    </div>
+
+    <div class="grid">
+
+      <section class="state" aria-labelledby="s1">
+        <div class="route"><b>06.1 Check your email</b><code>/verify-email/sent</code></div>
+        <div class="card acard">
+          <span class="tile" style="background: #E1E9FB; color: #1F4FB8"><svg width="20" height="20" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"></rect><path d="m2.5 4.8 5.5 3.9 5.5-3.9"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h2 id="s1" style="font-size: 20px; line-height: 28px; font-weight: 600">Check your email</h2>
+            <p class="muted">We sent a verification link to <b style="color: #2A2D34; font-weight: 500">jelena@taskmint.io</b>. It expires in 24 hours.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <button class="btn btn-secondary btn-lg btn-block" type="button" disabled="">Resend email in <span class="tnum">0:42</span></button>
+            <p class="muted" style="font-size: 13px; line-height: 18px">Wrong address? <a href="Register.dc.html">Change email</a></p>
+          </div>
+          <p class="hint" style="padding-top: 16px; border-top: 1px solid #D6D4CD">Can't find it? Check spam, or ask IT to allow no-reply@deskvio.app.</p>
+        </div>
+      </section>
+
+      <section class="state" aria-labelledby="s2">
+        <div class="route"><b>06.2 Email verified</b><code>/verify-email/confirmed</code></div>
+        <div class="card acard">
+          <span class="tile" style="background: #DCF0E5; color: #17663F"><svg width="20" height="20" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h2 id="s2" style="font-size: 20px; line-height: 28px; font-weight: 600">Email verified</h2>
+            <p class="muted">Your Taskmint workspace is ready. Next, invite your agents or set up your first SLA policy.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <a class="btn btn-primary btn-lg btn-block" href="#workspace">Continue to workspace</a>
+            <a class="btn btn-secondary btn-lg btn-block" href="#invite">Invite agents</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="state" aria-labelledby="s3">
+        <div class="route"><b>06.3 Forgot password</b><code>/forgot-password</code></div>
+        <div class="card acard">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h2 id="s3" style="font-size: 20px; line-height: 28px; font-weight: 600">Reset your password</h2>
+            <p class="muted">Enter your work email and we'll send you a link to set a new password.</p>
+          </div>
+          <form style="display: flex; flex-direction: column; gap: 16px" sc-camel-on-submit="{{ stopSubmit }}">
+            <div class="field">
+              <label class="label" for="fp-email">Work email</label>
+              <input class="input" id="fp-email" type="email" value="ana@taskmint.io" autocomplete="email">
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Send reset link</button>
+          </form>
+          <a href="Login.dc.html" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"></path></svg>Back to log in</a>
+        </div>
+      </section>
+
+      <section class="state" aria-labelledby="s4">
+        <div class="route"><b>06.4 Reset password</b><code>/reset-password?token=…</code></div>
+        <div class="card acard">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h2 id="s4" style="font-size: 20px; line-height: 28px; font-weight: 600">Set a new password</h2>
+            <p class="muted">For <b style="color: #2A2D34; font-weight: 500">ana@taskmint.io</b>. You'll be logged out on other devices.</p>
+          </div>
+          <form style="display: flex; flex-direction: column; gap: 16px" sc-camel-on-submit="{{ stopSubmit }}">
+            <div class="field">
+              <label class="label" for="rp-new">New password</label>
+              <input class="input" id="rp-new" type="password" value="mintyfresh2026" autocomplete="new-password" aria-describedby="rp-req">
+              <ul class="req" id="rp-req" style="display: flex; flex-direction: column; gap: 4px; margin-top: 2px">
+                <li style="color: #17663F"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>At least 10 characters</li>
+                <li style="color: #17663F"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg>Includes a number</li>
+                <li class="muted"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5"></circle></svg>Not used for this account before</li>
+              </ul>
+            </div>
+            <div class="field">
+              <label class="label" for="rp-confirm">Confirm new password</label>
+              <input class="input is-error" id="rp-confirm" type="password" value="mintyfresh2025" aria-invalid="true" aria-describedby="rp-err" autocomplete="new-password">
+              <span class="err" id="rp-err"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.5M8 10.75v.25"></path></svg>Passwords don't match.</span>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Update password</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="state" aria-labelledby="s5">
+        <div class="route"><b>06.5 Account locked</b><code>/login · locked</code></div>
+        <div class="card acard">
+          <span class="tile" style="background: #FBE3E1; color: #B42318"><svg width="20" height="20" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="7" width="9.5" height="6.75" rx="1.5"></rect><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h2 id="s5" style="font-size: 20px; line-height: 28px; font-weight: 600">Too many attempts</h2>
+            <p class="muted">For your security, sign-in for <b style="color: #2A2D34; font-weight: 500">ana@taskmint.io</b> is paused after 5 wrong passwords.</p>
+          </div>
+          <div role="timer" aria-live="off" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 8px; background: #ECEBE6">
+            <span class="muted">Try again in</span>
+            <span class="tnum" style="font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em">14:52</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <a class="btn btn-secondary btn-lg btn-block" href="#forgot">Reset password instead</a>
+            <p class="muted" style="font-size: 13px; line-height: 18px">Wasn't you? <a href="#admin">Contact your workspace admin</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="state" aria-labelledby="s6">
+        <div class="route"><b>06.6 Accept invite</b><code>/invite/:token</code></div>
+        <div class="card acard">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span class="tile" style="background: #0E7C6F; color: #FFFFFF; font-size: 16px; font-weight: 600">T</span>
+            <div style="display: flex; flex-direction: column; line-height: 18px"><b style="font-weight: 600">Taskmint</b><span class="muted" style="font-size: 13px">deskvio.app/portal/taskmint</span></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <h2 id="s6" style="font-size: 20px; line-height: 28px; font-weight: 600">Jelena Ilić invited you to join Taskmint</h2>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="muted">Your role</span><span class="chip" style="box-shadow: inset 0 0 0 1px #D6D4CD">Agent</span></div>
+            <p class="muted">You'll answer customer tickets in the Taskmint workspace.</p>
+          </div>
+          <form style="display: flex; flex-direction: column; gap: 14px" sc-camel-on-submit="{{ stopSubmit }}">
+            <div class="field">
+              <label class="label" for="iv-name">Your name</label>
+              <input class="input" id="iv-name" type="text" value="Ana Kovač" autocomplete="name">
+            </div>
+            <div class="field">
+              <label class="label" for="iv-email">Email</label>
+              <input class="input" id="iv-email" type="email" value="ana@taskmint.io" disabled="">
+            </div>
+            <div class="field">
+              <label class="label" for="iv-pw">Create a password</label>
+              <input class="input" id="iv-pw" type="password" autocomplete="new-password">
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Accept and join Taskmint</button>
+          </form>
+          <p class="hint">Invite expires on <span class="tnum">Dec 12, 2026</span>. Not you? <a href="#decline">Decline invite</a></p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:3260}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { stopSubmit: (e) => { if (e && e.preventDefault) e.preventDefault(); } };
+  }
+}
+</script>
+
+
+</body></html>

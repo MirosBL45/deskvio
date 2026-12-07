@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Deskvio design system — Buttons and inputs</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<!-- Geist @font-face rules removed: the app loads Geist separately -->
+<style>
+body{margin:0;background:#ECEBE6}
+*,*::before,*::after{box-sizing:border-box}
+.dv{font-family:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2A2D34;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.dv h1,.dv h2,.dv h3,.dv p,.dv ul{margin:0}
+.dv ul{padding:0;list-style:none}
+.tnum{font-variant-numeric:tabular-nums}
+.muted{color:#5F636B}
+a{color:#2448D8;text-decoration:none}
+a:hover{color:#2449D8;text-decoration:underline}
+.card{background:#FAFAF8;border:1px solid #D6D4CD;border-radius:10px}
+.eyebrow{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#5F636B}
+.sec-title{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-0.01em}
+.sec-desc{font-size:14px;line-height:20px;color:#5F636B;max-width:760px}
+.use{font-size:12px;line-height:16px;color:#5F636B}
+.colhead{font-size:12px;line-height:16px;font-weight:500;color:#2A2D34}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid transparent;font-family:inherit;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none;color:#2A2D34;background:transparent}
+.btn:hover{text-decoration:none}
+.btn:focus-visible,.btn.is-focus{outline:2px solid #2F5CFF;outline-offset:2px}
+.btn-primary{background:#2F5CFF;color:#FFFFFF}
+.btn-primary:hover,.btn-primary.is-hover{background:#2449D8;color:#FFFFFF}
+.btn-secondary{background:#FAFAF8;border-color:#D6D4CD;color:#2A2D34}
+.btn-secondary:hover,.btn-secondary.is-hover{background:#E3E2DC;color:#2A2D34}
+.btn-ghost:hover,.btn-ghost.is-hover{background:#E3E2DC;color:#2A2D34}
+.btn-danger{background:#B42318;color:#FFFFFF}
+.btn-danger:hover,.btn-danger.is-hover{background:#912018;color:#FFFFFF}
+.btn-link{height:auto;padding:2px 0;border:0;color:#2448D8;background:transparent}
+.btn-link:hover,.btn-link.is-hover{color:#2449D8;text-decoration:underline}
+.btn[disabled]{background:#E3E2DC;border-color:#D6D4CD;color:#6B6F77;cursor:not-allowed}
+.btn-link[disabled]{background:transparent;border:0;color:#6B6F77}
+.btn-sm{height:30px;padding:0 10px;font-size:13px}
+.btn-lg{height:44px;padding:0 18px;font-size:15px}
+.btn-icon{width:36px;padding:0}
+.spin{animation:dvspin .8s linear infinite}
+@keyframes dvspin{to{transform:rotate(360deg)}}
+.field{display:flex;flex-direction:column;gap:6px}
+.label{font-size:13px;line-height:18px;font-weight:500;color:#2A2D34}
+.opt{font-weight:400;color:#5F636B}
+.hint{font-size:12px;line-height:16px;color:#5F636B}
+.err{font-size:12px;line-height:16px;color:#B42318;display:flex;gap:6px;align-items:flex-start}
+.input{height:36px;width:100%;padding:0 12px;border:1px solid #D6D4CD;border-radius:6px;background:#FAFAF8;font-family:inherit;font-size:14px;line-height:20px;color:#2A2D34}
+.input::placeholder{color:#6B6F77}
+.input:focus,.input.is-focus{outline:2px solid #2F5CFF;outline-offset:2px;border-color:#2F5CFF}
+.input.is-error{border-color:#D93636}
+.input[disabled]{background:#E3E2DC;color:#5F636B;cursor:not-allowed}
+textarea.input{height:96px;padding:8px 12px;resize:vertical}
+.affix{position:relative;display:flex;align-items:center}
+.affix .input{padding-right:40px}
+.affix .ic{position:absolute;right:12px;color:#5F636B;pointer-events:none;display:flex}
+.affix-l .input{padding-left:36px;padding-right:12px}
+.affix-l .ic{left:12px;right:auto}
+.choice{display:flex;align-items:flex-start;gap:10px}
+.choice .t{display:flex;flex-direction:column;gap:2px}
+.box{position:relative;display:inline-flex;width:16px;height:16px;flex:none;margin-top:2px}
+.cb,.rd{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;border:1.5px solid #8B8F96;background:#FAFAF8;cursor:pointer}
+.cb{border-radius:4px}
+.rd{border-radius:50%}
+.cb:checked,.cb.is-mixed{background:#2F5CFF;border-color:#2F5CFF}
+.rd:checked{border:5px solid #2F5CFF;background:#FFFFFF}
+.cb:disabled,.rd:disabled{background:#E3E2DC;border-color:#C9C7C0;cursor:not-allowed}
+.cb:focus-visible,.rd:focus-visible,.sw:focus-visible,.cb.is-focus{outline:2px solid #2F5CFF;outline-offset:2px}
+.box svg{position:absolute;inset:0;pointer-events:none;color:#FFFFFF;display:none}
+.cb:checked + svg,.cb.is-mixed + svg{display:block}
+.sw{appearance:none;-webkit-appearance:none;margin:2px 0 0;width:34px;height:20px;border-radius:5px;background:#8B8F96;position:relative;cursor:pointer;flex:none;transition:background .15s}
+.sw::before{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:3px;background:#FFFFFF;transition:left .15s}
+.sw:checked{background:#2F5CFF}
+.sw:checked::before{left:17px}
+.sw:disabled{background:#D6D4CD;cursor:not-allowed}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid #D6D4CD;border-bottom-width:2px;border-radius:4px;background:#FAFAF8;font-size:12px;line-height:16px;color:#5F636B}
+.day{height:32px;border:0;border-radius:6px;background:transparent;font-family:inherit;font-size:13px;color:#2A2D34;cursor:pointer;font-variant-numeric:tabular-nums}
+.day:hover{background:#E3E2DC}
+.day.is-out{color:#6B6F77}
+.day.is-today{box-shadow:inset 0 0 0 1px #8B8F96;font-weight:600}
+.day.is-sel{background:#2F5CFF;color:#FFFFFF;font-weight:600}
+.dow{height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#5F636B}
+</style>
+</helmet>
+<div class="dv" style="width: 1440px; min-height: 2160px; background: #ECEBE6; padding: 64px; display: flex; flex-direction: column; gap: 56px">
+
+  <header style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 32px; border-bottom: 1px solid #D6D4CD">
+    <div class="eyebrow">Deskvio design system · 01b</div>
+    <h1 style="font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em">Buttons &amp; inputs</h1>
+    <p class="muted" style="font-size: 16px; line-height: 24px; max-width: 760px">One primary action per view. Labels never truncate: buttons, tabs and table headers size to their text so Serbian strings fit without redesign.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 class="sec-title">Buttons · variants × states</h2>
+      <p class="sec-desc">Medium (36px) is the app default. Focus uses the 2px blue ring with 2px offset on every variant. Loading keeps the button width and swaps the label for a progress verb.</p>
+    </div>
+    <div class="card" style="overflow: hidden">
+      <div style="display: grid; grid-template-columns: 160px repeat(5, minmax(0, 1fr)); gap: 16px; padding: 12px 24px; background: #E3E2DC; border-bottom: 1px solid #D6D4CD">
+        <span class="colhead">Variant</span><span class="colhead">Default</span><span class="colhead">Hover</span><span class="colhead">Focus</span><span class="colhead">Disabled</span><span class="colhead">Loading</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 160px repeat(5, minmax(0, 1fr)); gap: 16px; padding: 18px 24px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Primary</span><span class="use">#2F5CFF · white</span></div>
+        <div><button class="btn btn-primary" type="button">Send reply</button></div>
+        <div><button class="btn btn-primary is-hover" type="button">Send reply</button></div>
+        <div><button class="btn btn-primary is-focus" type="button">Send reply</button></div>
+        <div><button class="btn btn-primary" type="button" disabled="">Send reply</button></div>
+        <div><button class="btn btn-primary" type="button" aria-busy="true"><svg class="spin" width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-opacity=".35" stroke-width="2"></circle><path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Sending…</button></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 160px repeat(5, minmax(0, 1fr)); gap: 16px; padding: 18px 24px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Secondary</span><span class="use">surface · border</span></div>
+        <div><button class="btn btn-secondary" type="button">Assign</button></div>
+        <div><button class="btn btn-secondary is-hover" type="button">Assign</button></div>
+        <div><button class="btn btn-secondary is-focus" type="button">Assign</button></div>
+        <div><button class="btn btn-secondary" type="button" disabled="">Assign</button></div>
+        <div><button class="btn btn-secondary" type="button" aria-busy="true"><svg class="spin" width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-opacity=".3" stroke-width="2"></circle><path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Assigning…</button></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 160px repeat(5, minmax(0, 1fr)); gap: 16px; padding: 18px 24px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Ghost</span><span class="use">no fill until hover</span></div>
+        <div><button class="btn btn-ghost" type="button">Cancel</button></div>
+        <div><button class="btn btn-ghost is-hover" type="button">Cancel</button></div>
+        <div><button class="btn btn-ghost is-focus" type="button">Cancel</button></div>
+        <div><button class="btn btn-ghost" type="button" disabled="" style="background: transparent; border-color: transparent">Cancel</button></div>
+        <div><span class="use">Not used — ghost actions are instant</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 160px repeat(5, minmax(0, 1fr)); gap: 16px; padding: 18px 24px; border-bottom: 1px solid #D6D4CD; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Destructive</span><span class="use">#B42318 · white</span></div>
+        <div><button class="btn btn-danger" type="button">Delete ticket</button></div>
+        <div><button class="btn btn-danger is-hover" type="button">Delete ticket</button></div>
+        <div><button class="btn btn-danger is-focus" type="button">Delete ticket</button></div>
+        <div><button class="btn btn-danger" type="button" disabled="">Delete ticket</button></div>
+        <div><button class="btn btn-danger" type="button" aria-busy="true"><svg class="spin" width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-opacity=".35" stroke-width="2"></circle><path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Deleting…</button></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 160px repeat(5, minmax(0, 1fr)); gap: 16px; padding: 18px 24px; align-items: center">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Link</span><span class="use">#2448D8 · underline on hover</span></div>
+        <div><button class="btn btn-link" type="button">View history</button></div>
+        <div><button class="btn btn-link is-hover" type="button">View history</button></div>
+        <div><button class="btn btn-link is-focus" type="button">View history</button></div>
+        <div><button class="btn btn-link" type="button" disabled="">View history</button></div>
+        <div><span class="use">Not used</span></div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 20px">
+        <span style="font-weight: 600">Sizes &amp; shapes</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end">
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><button class="btn btn-secondary btn-sm" type="button">Merge</button><span class="use tnum">Small · 30</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><button class="btn btn-secondary" type="button">Merge</button><span class="use tnum">Medium · 36</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><button class="btn btn-primary btn-lg" type="button">Try the live demo</button><span class="use tnum">Large · 44 · landing, mobile</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start"><button class="btn btn-secondary btn-icon" type="button" aria-label="More actions"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.25" fill="currentColor"></circle><circle cx="8" cy="8" r="1.25" fill="currentColor"></circle><circle cx="12.5" cy="8" r="1.25" fill="currentColor"></circle></svg></button><span class="use">Icon · 36</span></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+          <button class="btn btn-primary" type="button"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>New ticket</button>
+          <button class="btn btn-secondary" type="button"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2F5CFF"></span>Open<svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"></path></svg></button>
+          <button class="btn btn-secondary" type="button">Assign to me <span class="kbd">I</span></button>
+          <button class="btn btn-ghost" type="button"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"></path></svg>Back to inbox</button>
+        </div>
+        <p class="use">Under 720px every button and tappable row is at least 44px tall. Icon-only buttons always carry an aria-label and a tooltip.</p>
+      </div>
+
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">Label length · EN vs SR</span><span class="use">SR runs 20–30% longer</span></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-items: center">
+          <span class="colhead">English</span><span class="colhead">Srpski</span>
+          <div><button class="btn btn-primary" type="button">Log in</button></div>
+          <div><button class="btn btn-primary" type="button" lang="sr">Prijavi se</button></div>
+          <div><button class="btn btn-primary" type="button">Try the live demo</button></div>
+          <div><button class="btn btn-primary" type="button" lang="sr">Isprobaj demo uživo</button></div>
+          <div><button class="btn btn-secondary" type="button">Create organization</button></div>
+          <div><button class="btn btn-secondary" type="button" lang="sr">Napravi organizaciju</button></div>
+          <div><button class="btn btn-secondary" type="button">Assign to me</button></div>
+          <div><button class="btn btn-secondary" type="button" lang="sr">Dodeli meni</button></div>
+          <div><button class="btn btn-link" type="button">Forgot password?</button></div>
+          <div><button class="btn btn-link" type="button" lang="sr">Zaboravljena lozinka?</button></div>
+        </div>
+        <p class="use">No fixed widths on buttons, nav items, tabs or table headers. Containers wrap instead of clipping.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 class="sec-title">Inputs</h2>
+      <p class="sec-desc">Label above, hint below, error replaces the hint. Inputs are 36px in the app and 44px under 720px. Checkbox, radio and switch outlines use #8B8F96 so they stay visible against the surface.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start">
+
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 24px">
+        <span style="font-weight: 600">Text input</span>
+        <div class="field">
+          <label class="label" for="in-default">Work email</label>
+          <input class="input" id="in-default" type="email" placeholder="name@company.com">
+          <span class="hint">We'll send a verification link to this address.</span>
+        </div>
+        <div class="field">
+          <label class="label" for="in-focus">Work email <span class="use">· focus</span></label>
+          <input class="input is-focus" id="in-focus" type="email" value="jelena@taskmint.io">
+          <span class="hint">We'll send a verification link to this address.</span>
+        </div>
+        <div class="field">
+          <label class="label" for="in-error">Work email <span class="use">· error</span></label>
+          <input class="input is-error" id="in-error" type="email" value="jelena@taskmint" aria-invalid="true" aria-describedby="in-error-msg">
+          <span class="err" id="in-error-msg"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="flex: none"><circle cx="8" cy="8" r="5.75"></circle><path d="M8 5v3.5M8 10.75v.25"></path></svg>Enter a full email address, like name@company.com.</span>
+        </div>
+        <div class="field">
+          <label class="label" for="in-disabled">Workspace URL <span class="use">· disabled</span></label>
+          <input class="input" id="in-disabled" type="text" value="deskvio.app/portal/taskmint" disabled="">
+          <span class="hint">Only the org admin can change the portal URL.</span>
+        </div>
+        <div class="field">
+          <label class="label" for="in-search">Search</label>
+          <div class="affix affix-l">
+            <span class="ic"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg></span>
+            <input class="input" id="in-search" type="search" placeholder="Search tickets, people, articles">
+            <span class="kbd" style="position: absolute; right: 8px">/</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 24px">
+        <span style="font-weight: 600">Textarea · select · date</span>
+        <div class="field">
+          <div style="display: flex; justify-content: space-between"><label class="label" for="ta">Describe the issue</label><span class="use tnum">214 / 2000</span></div>
+          <textarea class="input" id="ta">Since we switched on Google SSO this morning, three people on our design team get "Account not linked" when they sign in. Their emails match the ones in Taskmint.</textarea>
+          <span class="hint">Include steps to reproduce and any error text.</span>
+        </div>
+        <div class="field">
+          <label class="label" for="sel">Category</label>
+          <div class="affix">
+            <sc-raw-select class="input" id="sel" style="appearance: none; -webkit-appearance: none">
+              <option>Login &amp; SSO</option>
+              <option>Billing</option>
+              <option>Integrations</option>
+              <option>Bug report</option>
+            </sc-raw-select>
+            <span class="ic"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"></path></svg></span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="due">Follow-up date <span class="opt">(optional)</span></label>
+          <div class="affix">
+            <input class="input is-focus" id="due" type="text" value="Sat, Dec 12, 2026">
+            <span class="ic"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"></rect><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"></path></svg></span>
+          </div>
+          <div style="margin-top: 4px; width: 280px; background: #FAFAF8; border: 1px solid #D6D4CD; border-radius: 10px; padding: 12px; box-shadow: 0 1px 2px rgba(42,45,52,0.06), 0 6px 16px rgba(42,45,52,0.08); display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Previous month" style="width: 30px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 4.5 6.25 8l3.5 3.5"></path></svg></button>
+              <span style="font-weight: 600">December 2026</span>
+              <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Next month" style="width: 30px"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.25 4.5 3.5 3.5-3.5 3.5"></path></svg></button>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px">
+              <span class="dow">Mo</span><span class="dow">Tu</span><span class="dow">We</span><span class="dow">Th</span><span class="dow">Fr</span><span class="dow">Sa</span><span class="dow">Su</span>
+              <button class="day is-out" type="button">30</button><button class="day" type="button">1</button><button class="day" type="button">2</button><button class="day" type="button">3</button><button class="day" type="button">4</button><button class="day is-today" type="button" aria-current="date">5</button><button class="day" type="button">6</button>
+              <button class="day" type="button">7</button><button class="day" type="button">8</button><button class="day" type="button">9</button><button class="day" type="button">10</button><button class="day" type="button">11</button><button class="day is-sel" type="button" aria-pressed="true">12</button><button class="day" type="button">13</button>
+              <button class="day" type="button">14</button><button class="day" type="button">15</button><button class="day" type="button">16</button><button class="day" type="button">17</button><button class="day" type="button">18</button><button class="day" type="button">19</button><button class="day" type="button">20</button>
+              <button class="day" type="button">21</button><button class="day" type="button">22</button><button class="day" type="button">23</button><button class="day" type="button">24</button><button class="day" type="button">25</button><button class="day" type="button">26</button><button class="day" type="button">27</button>
+              <button class="day" type="button">28</button><button class="day" type="button">29</button><button class="day" type="button">30</button><button class="day" type="button">31</button><button class="day is-out" type="button">1</button><button class="day is-out" type="button">2</button><button class="day is-out" type="button">3</button>
+            </div>
+            <span class="use">Weeks start on Monday. Format follows the EN / SR setting.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 24px">
+        <span style="font-weight: 600">Checkbox · radio · switch</span>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+          <legend class="label" style="padding: 0; margin-bottom: 12px">Checkbox</legend>
+          <label class="choice"><span class="box"><input class="cb" type="checkbox"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span><span class="t"><span>Notify the requester</span><span class="hint">Sends an email when the status changes.</span></span></label>
+          <label class="choice"><span class="box"><input class="cb" type="checkbox" checked=""><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span><span class="t"><span>Send satisfaction survey</span></span></label>
+          <label class="choice"><span class="box"><input class="cb is-mixed" type="checkbox" aria-checked="mixed"><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 8h7"></path></svg></span><span class="t"><span>Select all <span class="muted tnum">· 3 of 25 selected</span></span></span></label>
+          <label class="choice"><span class="box"><input class="cb" type="checkbox" disabled=""><svg width="16" height="16" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8.25 2.6 2.6L12 5.5"></path></svg></span><span class="t"><span class="muted">Auto-close after 7 days <span class="use">· Pro</span></span></span></label>
+        </fieldset>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+          <legend class="label" style="padding: 0; margin-bottom: 12px">Radio · Plan</legend>
+          <label class="choice"><span class="box"><input class="rd" type="radio" name="plan"></span><span class="t"><span>Free</span><span class="hint">Core helpdesk, default SLA policy.</span></span></label>
+          <label class="choice"><span class="box"><input class="rd" type="radio" name="plan" checked=""></span><span class="t"><span>Pro</span><span class="hint">Assist, analytics, custom SLA policies.</span></span></label>
+          <label class="choice"><span class="box"><input class="rd" type="radio" name="plan2" disabled=""></span><span class="t"><span class="muted">Enterprise · not offered</span></span></label>
+        </fieldset>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+          <legend class="label" style="padding: 0; margin-bottom: 12px">Switch</legend>
+          <label class="choice" style="justify-content: space-between"><span class="t"><span>Email notifications</span><span class="hint">New replies and assignments</span></span><input class="sw" type="checkbox" role="switch" checked=""></label>
+          <label class="choice" style="justify-content: space-between"><span class="t"><span>Desktop notifications</span></span><input class="sw" type="checkbox" role="switch"></label>
+          <label class="choice" style="justify-content: space-between"><span class="t"><span class="muted">Assist suggestions <span class="use">· Pro only</span></span></span><input class="sw" type="checkbox" role="switch" disabled=""></label>
+        </fieldset>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:2160}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+
+
+</body></html>
