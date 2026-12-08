@@ -1,4 +1,4 @@
-# Current Feature: Dizajn referenca i radna pravila
+# Current Feature: Monorepo inicijalizacija
 
 ## Status
 
@@ -7,27 +7,30 @@ Completed
 ## Faza i grana
 
 <!-- npr. Faza 0, 1/5 — grana phase/00-setup -->
-Faza 0, 1/5 — grana phase/00-setup (pravi se u ovom feature-u, od ažurnog develop-a)
+Faza 0, 2/5 — grana phase/00-setup (već postoji, nastavlja se na njoj)
 
 ## Goals
 
-1. Grana `phase/00-setup` napravljena od ažurnog `develop`-a.
-2. Skripta `context/design-reference/tools/unpack-design.mjs` (Node, bez zavisnosti — `node:zlib`, `node:fs`) raspakuje svaki originalni fajl: čita `manifest`, `page_order` i `template`, uzima naslove i dimenzije artboard-a, raspakuje stranicu pa njen unutrašnji bundle i snima samo unutrašnji `template` kao `screens/{id}-{slug}.html` (bez runtime skripti i fontova).
-3. Originali premešteni u `context/design-reference/originals/` sa ASCII nazivima (10 fajlova, nazivi iz spec-a).
-4. `context/design-reference/NOTES.md` sadrži: postupak uvoza i komandu za ponovno raspakivanje; indeks svih 123 ekrana (id, naziv, desktop/mobilni, širina × visina, ruta, fajl); paletu (potvrda tokena iz pogl. 26 + sve dodatne boje sa ulogom i predlogom naziva tokena); tipografsku skalu, radijuse, senke, breakpoint-e i visine kontrola; inventar zajedničkih CSS klasa/komponenti; logo (SVG putanja znaka i wordmark); šta dizajn ne pokriva i placeholder linkove.
-5. Prazan `design-export/` obrisan.
-6. `context/design-reference/PROMPTS.md` potvrđen na mestu.
-7. Nijedna komponenta, stranica ni kod aplikacije nije napravljen.
+1. npm workspaces u korenu: `apps/web`, `apps/api`, `packages/shared` (overview pogl. 6).
+2. `.nvmrc` + `engines` sa aktuelnom Node LTS verzijom (proverena u trenutku rada); ista verzija kasnije ide u Dockerfile i CI.
+3. `packages/shared`: TS paket sa Zod-om kao jedinom runtime zavisnošću; build ili direktan TS import — rešenje koje radi i za Vite i za Node bez komplikacija, obrazloženo u Backend rezimeu.
+4. `apps/web`: prazna Vite + React + TS aplikacija (samo „Deskvio" tekst) koja importuje nešto iz `shared`.
+5. `apps/api`: prazna Express + TS aplikacija sa `GET /api/v1/health` → `{ status: "ok" }`, dev server sa watch-om (npr. `tsx watch`), importuje iz `shared`.
+6. Zajednički `tsconfig.base.json` (strict), ESLint (flat config) i Prettier za ceo repo.
+7. Root skripte: `dev` (web + api paralelno), `build`, `lint`, `typecheck`, `test` (Vitest prolazi i bez testova), `format`.
+8. `.env.example` u `apps/api` i `apps/web` sa varijablama iz overview pogl. 28.1 (prazne vrednosti, komentari).
+9. `README.md` sa sekcijom **Getting started** (Node verzija, `npm install`, `npm run dev`, portovi).
+10. `.vscode/extensions.json` sa preporučenim ekstenzijama (ESLint, Prettier, Tailwind CSS, Prisma).
+11. Bez poslovne logike.
 
 ## Notes
 
-1. Ulaz: 10 fajlova u `design-export/` (originalni nazivi sa `–`, `·`, `&` i razmacima), ukupno 123 artboard-a, duplo spakovani (spoljni bundle → stranica iz `page_order` je opet bundle sa `template`-om).
-2. U `screens/` ide samo čitljiv markup ekrana (`<x-dc>`, `<helmet>` sa `<style>`, zajedničke klase, inline `style`, media query-ji); dc-runtime i React se ne prenose.
-3. Testiranje: 123 fajla u `screens/` koji se poklapaju sa indeksom; ručno otvoriti `09a`, `16b`, `30c`; originali se i dalje otvaraju u browseru.
-4. Šta naučiti: bundle format (base64 + gzip u JSON-u) i `zlib.gunzipSync`.
-5. Reference: overview pogl. 26 (paleta i dizajn sistem), `context/design-reference/PROMPTS.md`.
+1. Testiranje: `npm install` iz korena bez grešaka; `npm run dev` podiže web (5173) i api (4000), `/api/v1/health` vraća `ok`; `npm run lint`, `npm run typecheck`, `npm run build` prolaze; promena konstante u `shared` se vidi i u webu i u api-ju.
+2. Šta naučiti: kako npm workspaces linkuju lokalne pakete (`node_modules` symlink) i zašto `shared` ne sme da zavisi od app-ova; razlika između `dependencies` i `devDependencies` u monorepu.
+3. Reference: overview pogl. 4 (stack), 6 (struktura monorepa), 28.1 (env varijable); `coding-standards.md` (Monorepo, TypeScript, Kvalitet).
+4. Verzije paketa (Vite, React, Express, Zod, TypeScript, ESLint, Prettier, Vitest, tsx) se biraju i pinuju posle provere kroz Context7 (overview pogl. 4, AGENTS.md pravilo 5); posebno proveriti Express 4 vs 5 (async greške, coding-standards Backend 4) i Zod verziju.
+5. Dizajn ekran nije potreban — web prikazuje samo tekst „Deskvio"; Tailwind, router, i18n i ostalo dolaze u 00-05, pino/helmet/env validacija u 00-04, Docker u 00-03.
 6. Iz `todo.md` nijedan odloženi zadatak nema okidač u ovom feature-u.
-7. Šablon prompta za sledeće feature sesije je u spec-u (vizuelna referenca = ekrani iz `NOTES.md`, 1:1; ništa van feature-a se ne implementira).
 
 ## History
 
@@ -48,3 +51,14 @@ Bez naziva fajlova u tekstu. -->
    5. šta dizajn ne pokriva i placeholder linkovi.
 5. Zabeleženo je 12 odstupanja dizajna od overview-a (cena po agentu, domen, veličine i tipovi fajlova, kanal tiketa, dodatne SLA opcije, AI kvote, KB i kategorije, pravila lozinke, naplata, maintenance). Odluka vlasnika: sve ostaje po overview-u.
 6. Nijedna komponenta ni stranica nije napravljena. Build, lint, typecheck i testovi nisu pokrenuti jer projekat još nema npm komande (uvodi ih 00-02).
+
+### Utorak, 08.12.2026. | 13:06 — Monorepo inicijalizacija (Faza 0, 2/5)
+
+1. Postavljen je monorepo sa tri workspace-a (web, api, shared), zajedničkom strogom TypeScript konfiguracijom, ESLint-om sa type-checked pravilima i Prettier-om; verzije su proverene i tačno pinovane.
+2. Node 26 (Active LTS) je obavezan za projekat. Vlasnik je instalirao nvm-windows u shim modu, pa projekat automatski koristi Node 26, a ostali projekti ostaju na Node 24.
+3. TypeScript je ostao na 6.0 jer typescript-eslint još ne podržava verziju 7.
+4. Shared paket se ne build-uje; web i dev API ga čitaju direktno iz izvornog koda, a produkcioni build API-ja ga ugrađuje u bundle (tsdown).
+5. API ima health endpoint i minimalnu Zod validaciju env-a; web prikazuje naziv aplikacije iz shared paketa.
+6. Dodati su primeri env fajlova sa svim varijablama, uputstvo za pokretanje u README-u, preporučene VS Code ekstenzije i LF kraj linija za ceo repo. Prettier preskače context dokumente i šablon PR-a.
+7. npm install-skripta esbuild-a je eksplicitno odobrena (novi npm mehanizam allowScripts).
+8. Build, lint, typecheck, testovi (bez testova, prolaze) i provera formatiranja prolaze na Node 26; vlasnik je proverio web i health u browseru.
