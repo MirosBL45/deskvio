@@ -1,4 +1,5 @@
 context/
 .claude/
 package-lock.json
+apps/api/src/generated/
 .github/PULL_REQUEST_TEMPLATE.md

@@ -1,0 +1,11 @@
+// Models are added per feature through migrations (first ones in 02-01).
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
