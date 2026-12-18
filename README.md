@@ -30,14 +30,18 @@ npm run dev
 
 `npm install` also generates the Prisma client (`postinstall`). `npm run dev` starts both apps in parallel:
 
-| App | URL                   | Check                                                                    |
-| --- | --------------------- | ------------------------------------------------------------------------ |
-| Web | http://localhost:5173 | page shows "Deskvio"                                                     |
-| API | http://localhost:4000 | `GET /api/v1/health` returns `"status": "ok"` for the database and Redis |
+| App      | URL                        | Check                                                                    |
+| -------- | -------------------------- | ------------------------------------------------------------------------ |
+| Web      | http://localhost:5173      | page shows "Deskvio"                                                     |
+| API      | http://localhost:4000      | `GET /api/v1/health` returns `"status": "ok"` for the database and Redis |
+| API docs | http://localhost:4000/docs | Swagger UI; the raw OpenAPI document is at `/docs.json`                  |
 
 ### Environment variables
 
-`apps/api/.env.example` already contains working values for the local Docker services. Secrets belong only in `apps/api`; every `VITE_*` variable is public. The API refuses to start when a required variable is missing or invalid.
+`apps/api/.env.example` already contains working values for the local Docker services. Secrets belong only in `apps/api`; every `VITE_*` variable is public. The API refuses to start when a required variable is missing or invalid, and prints which one.
+
+- `WEB_ORIGIN` must be the exact URL of the web app: CORS and the origin check reject `POST`/`PUT`/`PATCH`/`DELETE` requests from any other origin (`403 ORIGIN_NOT_ALLOWED`).
+- `TRUST_PROXY_HOPS` is the number of proxies in front of the API (`0` locally). It decides how `req.ip` is read from `X-Forwarded-For`; a wrong value lets clients spoof their IP or makes all clients share the proxy's IP.
 
 ### Scripts (run from the repository root)
 
