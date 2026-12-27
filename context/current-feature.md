@@ -1,4 +1,4 @@
-# Current Feature: API osnova
+# Current Feature: Web osnova
 
 ## Status
 
@@ -7,46 +7,42 @@ Completed
 ## Faza i grana
 
 <!-- npr. Faza 0, 1/5 — grana phase/00-setup -->
-Faza 0, 4/5 — grana phase/00-setup (već postoji, nastavlja se na njoj)
+Faza 0, 5/5 — grana phase/00-setup (već postoji, nastavlja se na njoj; poslednji fajl faze → posle commit-a i push-a javiti vlasniku da otvori PR)
 
 ## Goals
 
-1. `src/config/env.ts`: Zod šema env-a (overview pogl. 28.1, za sada samo varijable koje se koriste); server ne startuje uz neispravan env i ispisuje koja varijabla fali.
-2. Podela `app.ts` (Express app, bez `listen`) i `server.ts` (http server) — da Supertest testira app bez porta.
-3. Middleware: `helmet`, `cors` (samo `WEB_ORIGIN`, `credentials: true`), JSON body sa limitom veličine, `cookie-parser`, request ID, pino HTTP logger (bez tela zahteva i kolačića u logu).
-4. `packages/shared/src/error-codes.ts`: početni kodovi (`VALIDATION_ERROR`, `NOT_FOUND`, `INTERNAL_ERROR`, `RATE_LIMITED`…).
-5. `AppError(code, status, details?)` + centralni error handler (format iz overview pogl. 23.3) + 404 handler za nepostojeće rute.
-6. `validate({ body, params, query })` middleware sa Zod-om; greške → `VALIDATION_ERROR` sa `details` (polje + kod).
-7. `originCheck` middleware za POST/PUT/PATCH/DELETE (overview pogl. 9.6).
-8. OpenAPI: biblioteka za Zod → OpenAPI kompatibilna sa korišćenom Zod verzijom (izbor obrazložen), registry, generisanje dokumenta, Swagger UI na `/docs`, JSON na `/docs.json`. Health endpoint dokumentovan kao prvi primer.
-9. Vitest + Supertest setup u `apps/api`; test helper koji pravi app.
-10. Modul obrazac (routes → controller → service) prikazan na health modulu.
-11. `trust proxy` iz `TRUST_PROXY_HOPS` (overview pogl. 28, stavka 12): `req.ip` je jedini izvor IP adrese za rate limit-e; nikad ručno čitanje `X-Forwarded-For`.
+1. Tailwind CSS v4 (Vite plugin) + `styles/globals.css` sa `@theme` tokenima iz overview pogl. 26 i dodatnim tokenima iz `NOTES.md` (boje, radijusi, font, breakpoint-i). Bez `tailwind.config`.
+2. Geist font (sve težine korišćene u dizajnu), `font-variant-numeric: tabular-nums` kao utility.
+3. shadcn/ui init (bez dark mode bloka); semantičke shadcn varijable (`primary`, `muted`, `ring`, `destructive`…) mapirane na naše tokene, da tokeni ostanu jedini izvor istine. Komponente se dodaju tek u 01-01.
+4. TanStack Router (file-based sa Vite plugin-om ili code-based — izabrati i obrazložiti), tipizirane rute; za sada `/` i 404 placeholder.
+5. TanStack Query: `QueryClient` sa razumnim podrazumevanim vrednostima (retry ne za 4xx), Devtools samo u dev-u.
+6. react-i18next: `en` (default) i `sr`, namespace `common`, tipizirani ključevi (en kao izvor tipa), detekcija jezika (localStorage → pregledač), `Intl` helperi za datum, relativno vreme i brojeve.
+7. API klijent (`lib/api-client.ts`): `fetch` wrapper sa `credentials: "include"`, JSON, `ApiError` sa `code` i `details`, mesto za automatski refresh (implementacija u 02-03).
+8. `lib/utils.ts` sa `cn()`.
+9. Početna stranica prikazuje health status API-ja kroz TanStack Query (dokaz da front ↔ back radi), na oba jezika.
 
 ## Notes
 
-1. Polazno stanje iz 00-02/00-03: `app.ts` i `server.ts` su već razdvojeni, `config/env.ts` ima minimalnu Zod validaciju (sa tretiranjem praznih vrednosti kao nepostavljenih), health modul već ima routes/controller/service i proverava bazu i Redis. Ovaj feature to proverava i dopunjuje, ne piše ispočetka.
-2. Kroz Context7 proveriti:
-   1. kako aktuelna Express verzija hvata async greške (Express 5 automatski; ako je 4 — wrapper, usklađeno za ceo projekat);
-   2. kako Express tumači broj hop-ova u `trust proxy`;
-   3. helmet, cors, cookie-parser, pino/pino-http, Vitest i Supertest (aktuelne verzije i API);
-   4. biblioteku za Zod → OpenAPI i kompatibilnost sa korišćenom Zod verzijom, plus Swagger UI za Express.
-3. Verzije se pinuju tačno, kao u 00-02 i 00-03.
-4. Helmet (CSP) može da blokira Swagger UI na `/docs` — proveriti i podesiti samo za tu rutu ako treba.
-5. Kodovi grešaka žive u `packages/shared` (bez runtime zavisnosti osim Zod-a); `AppError` prima samo kod iz te liste, nikad slobodan string.
-6. Format greške: `{ "error": { "code", "details"? } }`; `details` samo za validacione greške; nikad stack ni interna poruka; neočekivane greške se loguju (pino) i vraćaju kao `INTERNAL_ERROR`.
-7. Logovanje isključivo kroz pino (bez `console.log`), bez tela zahteva, kolačića, tokena i ličnih podataka.
-8. Nove env varijable (npr. `TRUST_PROXY_HOPS`, `WEB_ORIGIN` ako još nije tu) idu u Zod šemu, `.env.example` i README.
-9. Testiranje:
-   1. Unit: `validate` vraća `VALIDATION_ERROR` sa ispravnim `details`; error handler ne vraća stack.
-   2. Supertest: `/health` 200; nepostojeća ruta 404 sa `NOT_FOUND`; POST sa pogrešnim `Origin` → 403.
-   3. `/docs` prikazuje Swagger UI sa health endpointom (vlasnik proverava u browseru).
-   4. Pokretanje sa obrisanom obaveznom env varijablom → jasna greška i izlaz.
-   5. Supertest: uz `TRUST_PROXY_HOPS=0` lažni `X-Forwarded-For` ne menja `req.ip`; uz `1` uzima se poslednja adresa koju je dodao proksi.
-   6. Build, lint, typecheck, testovi i format prolaze.
-10. Šta naučiti: zašto se `app` i `server` razdvajaju (testabilnost); redosled middleware-a u Express-u i gde ide error handler; zašto API vraća kodove grešaka umesto tekstova.
-11. Reference: overview pogl. 5, 9.6, 23, 28; `coding-standards.md` (Backend).
-12. Iz `todo.md` nijedan odloženi zadatak nema okidač u ovom feature-u.
+1. Polazno stanje: `apps/web` ima samo React + Vite i stranicu sa nazivom aplikacije iz shared paketa. Health šema, kodovi grešaka i format greške već postoje u `packages/shared` i koriste se odatle, ne pišu se ponovo.
+2. Kroz Context7 proveriti (aktuelne verzije i API): Tailwind v4 + Vite plugin, shadcn/ui init za Vite i Tailwind v4, TanStack Router, TanStack Query + Devtools, i18next / react-i18next (tipizacija, detekcija jezika), paket za Geist font.
+3. Verzije se pinuju tačno, kao u prethodnim feature-ima; proveriti kompatibilnost sa Vite 8, React 19 i TypeScript 6.
+4. Odluke vlasnika (27.12.2026.):
+   1. **Breakpoint-i:** uvode se odmah, ne u 01-01: `md` = 721px, plus pragovi 861 / 961 / 1181px iz dizajna (`NOTES.md`, odeljak 8).
+   2. **Naziv `muted`:** `text-muted` ostaje naša boja prigušenog teksta (`#5F636B`), a shadcn pozadina `bg-muted` pokazuje na `surface-sunken`. Pre pisanja koda proveriti kroz Context7 kako Tailwind v4 to podržava.
+   3. **`VITE_API_URL`:** vrednost uvek uključuje `/api`, a API klijent sam dodaje `/v1`. Lokalno `http://localhost:4000/api` (tako se proverava i CORS sa kolačićima), u produkciji `/api` preko rewrite-a.
+5. Health vraća 503 sa telom health odgovora (ne u formatu greške) kad baza ili Redis ne rade — API klijent i početna moraju to da podnesu, kao i slučaj kad API uopšte ne radi (mrežna greška).
+6. Težine fonta su 400, 500 i 600. Dodatne boje, radijusi, senke i tipografija su u `NOTES.md`, odeljci 5–7.
+7. Početna, prekidač EN/SR i 404 su privremeni prikazi; prave komponente, layout-i i stranice stižu u fazi 1.
+8. Sav vidljivi tekst ide kroz i18n; bez sirovih hex vrednosti u klasama, bez `dark:` varijanti i bez inline `style`-a. Prikaz proveriti i na 390px.
+9. Nove komande, env vrednosti ili koraci setup-a → README i `.env.example`.
+10. Testiranje:
+    1. `npm run dev`: početna prikazuje „API: ok" (i grešku kad API ne radi).
+    2. Prebacivanje EN/SR menja tekst; izbor preživi refresh.
+    3. Tokeni potvrđeni u kompajliranom CSS-u (npr. `bg-surface`, `text-muted`, `rounded-md`).
+    4. Build, lint, typecheck, testovi i format prolaze.
+11. Šta naučiti: server state (TanStack Query) vs client state (Zustand) i zašto ih ne mešamo; zašto `credentials: "include"` i šta to traži od CORS-a na API-ju.
+12. Reference: overview pogl. 22, 24, 26; `NOTES.md` (tokeni); `coding-standards.md` (Frontend, Tailwind CSS v4).
+13. Iz `todo.md` nijedan odloženi zadatak nema okidač u ovom feature-u.
 
 ## History
 
@@ -101,3 +97,18 @@ Bez naziva fajlova u tekstu. -->
 7. `trust proxy` radi sa brojem hop-ova, pa klijent ne može da podmetne svoju IP adresu.
 8. Vitest i Supertest su podešeni za API, sa helperom koji pravi app i fiksnim test env-om; 26 testova pokriva validaciju, error handler, env, health, 404, proveru origin-a, header-e, dokumentaciju i trust proxy.
 9. Provereno: vlasnik je u browseru proverio Swagger UI i health. Build, lint, typecheck, testovi i format prolaze. Za deploy (10-02) zapamćeno: produkcija mora imati `NODE_ENV=production`.
+
+### Nedelja, 27.12.2026. | 23:36 — Web osnova (Faza 0, 5/5)
+
+1. Uveden je Tailwind CSS v4 sa svim tokenima dizajna na jednom mestu (boje, radijusi, senke, tipografija, font, breakpoint-i). Podrazumevane Tailwind boje, radijusi, senke i breakpoint-i su uklonjeni, pa klasa van dizajna ne radi ništa. Font je Geist, hostovan uz aplikaciju.
+2. Odluke vlasnika: breakpoint-i se uvode odmah (`md` 721px, `lg` 861px, `xl` 961px, `2xl` 1181px, bez `sm`); `text-muted` je boja teksta, a `bg-muted` pozadina; `VITE_API_URL` uvek uključuje `/api`, bez verzije.
+3. shadcn/ui je podešen (Radix varijanta), a njegove varijable pokazuju na naše tokene. Potreban CSS je prebačen u projekat, pa sam paket nije zavisnost. `dark:` klase iz njegovih komponenti su neutralisane. Za spajanje klasa se koristi paket `cn`, koji shadcn komponente same uvoze.
+4. TanStack Router je file-based (tipizirane rute, lazy učitavanje po ruti), sa početnom i privremenom 404 stranicom.
+5. TanStack Query ne ponavlja zahteve posle 4xx grešaka; Devtools postoje samo u dev-u.
+6. i18n na en i sr sa tipiziranim ključevima (ključ koji fali u srpskom obara typecheck), pamćenje izabranog jezika, detekcija iz pregledača i helperi za datum, broj i relativno vreme.
+7. API klijent šalje kolačiće, proverava odgovor šemom i razlikuje grešku API-ja, nedostupan API i neočekivan odgovor. Mesto za automatski refresh (02-03) je označeno. Aplikacija odmah javlja ako adresa API-ja nije podešena.
+8. Početna prikazuje stanje API-ja na oba jezika (ok, bez baze ili Redis-a, nedostupan).
+9. Ranjiv `mysql2` iz Prisma CLI-ja podignut je kroz override (0 ranjivosti); ukloniti ga kad Prisma sama pređe na ispravljenu verziju.
+10. Dodata su 23 testa za web logiku, ukupno 49.
+11. Provereno: vlasnik je proverio stranicu u browseru; automatski su u Chrome-u provereni sva stanja API-ja, jezik posle osvežavanja, 404 i prikaz na 390px. Build, lint, typecheck, testovi i format prolaze.
+12. Za 01-01 zapamćeno: klase shadcn komponenti prilagoditi našim tokenima (nema `sm:` ni podrazumevanih boja); radijus od 8px i boja nepročitanog reda još čekaju odluku.

@@ -354,7 +354,7 @@ Media query-ji:
 2. `max-width: 860px` / `min-width: 861px` — portal: dve kolone (`.cols2`, 1fr + 320px) prelaze u jednu, a bočni blok menja redosled (`.side-first`).
 3. `min-width: 721px and max-width: 1180px` — KB editor i nalog na tablet širini.
 4. `max-width: 960px` i `max-width: 1180px` — samo landing (mockup i grid).
-5. Predlog za Tailwind (mobile-first): osnovno = mobilni, a `md` = 721px (sve što je u dizajnu „> 720"). Portal ima dodatni prag 861px, a landing 961px i 1181px. Odluka pada u 01-01.
+5. Tailwind (mobile-first), odluka vlasnika od 27.12.2026. (uvedeno u 00-05): osnovno = mobilni, a `md` = 721px (sve što je u dizajnu „> 720"), `lg` = 861px (portal), `xl` = 961px i `2xl` = 1181px (landing). `sm` ne postoji.
 
 Visine kontrola (desktop → mobilni ≤ 720):
 
