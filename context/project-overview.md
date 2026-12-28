@@ -959,7 +959,7 @@ DEMO_MODE=false
 DEMO_UPLOAD_LIMIT_IP_DAILY=20 / DEMO_UPLOAD_LIMIT_GLOBAL_DAILY=300 / DEMO_UPLOAD_MAX_BYTES_DAILY=209715200
 
 # apps/web
-VITE_API_URL=            # /api (preko rewrite-a) ili pun URL API-ja
+VITE_API_URL=            # uvek uključuje /api, bez /v1: lokalno http://localhost:4000/api, u produkciji /api (preko rewrite-a)
 VITE_SOCKET_URL=         # pun URL API-ja (WebSocket ide direktno)
 ```
 

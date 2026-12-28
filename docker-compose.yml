@@ -1,0 +1,56 @@
+# Local development services only (never used in production).
+# Start: npm run db:up · Stop: npm run db:down
+
+services:
+  postgres:
+    # Same major version as Neon in production (Neon supports up to 18)
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: deskvio
+      POSTGRES_PASSWORD: deskvio
+      POSTGRES_DB: deskvio
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      # Postgres 18+ images keep data under /var/lib/postgresql/<major>, so the volume mounts the parent
+      - postgres-data:/var/lib/postgresql
+      # Runs only on the first start with an empty volume
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U deskvio -d deskvio']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8.12.1-alpine
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Upstash-compatible REST API in front of Redis, so @upstash/redis works locally like in production
+  redis-http:
+    image: hiett/serverless-redis-http:0.0.10
+    environment:
+      SRH_MODE: env
+      SRH_TOKEN: local_dev_token
+      SRH_CONNECTION_STRING: redis://redis:6379
+    ports:
+      - '127.0.0.1:8079:80'
+    # Without it `up --wait` returns before the proxy accepts requests
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:80']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  redis-data:

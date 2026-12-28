@@ -57,7 +57,7 @@ Zajednički tok za svaki feature:
 ## Commit poruke
 
 1. Pitaj pre commit-a (nikad automatski).
-2. Conventional commits (`feat:`, `fix:`, `chore:`, `test:`, `docs:`), na srpskom, kratko, sa fazom i rednim brojem, npr. `feat: registracija i verifikacija email-a (faza 2, 2/4)`.
+2. Conventional commits (`feat:`, `fix:`, `chore:`, `test:`, `docs:`), na **engleskom**, kratko, sa fazom i rednim brojem, npr. `feat: registration and email verification (phase 2, 2/4)`. Commit-i pre 00-04 su ostali na srpskom.
 3. **Nikad** ne pominji Claude, Codex ni bilo koji AI u commit porukama, i ne dodavati `Co-Authored-By` za AI.
 
 ## Kad zapne
