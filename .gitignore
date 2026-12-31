@@ -27,8 +27,6 @@ npm-debug.log*
 # OS / editor
 .DS_Store
 Thumbs.db
-.vscode/*
-!.vscode/extensions.json
 
 # Claude Code local settings
 .claude/settings.local.json
