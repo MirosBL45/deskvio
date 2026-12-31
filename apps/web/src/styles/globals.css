@@ -47,10 +47,16 @@
   --text-subsection: 0.9375rem;
   --text-subsection--line-height: 1.375rem;
   --text-subsection--font-weight: 600;
+  --text-sheet-title: 1.0625rem;
+  --text-sheet-title--line-height: 1.5rem;
+  --text-sheet-title--font-weight: 600;
   --text-body-lg: 1rem;
   --text-body-lg--line-height: 1.5rem;
   --text-body: 0.9375rem;
   --text-body--line-height: 1.375rem;
+  /* Buttons, tabs and menus: the same size on mobile and desktop; form fields use it from md up */
+  --text-control: 0.875rem;
+  --text-control--line-height: 1.25rem;
   --text-small: 0.8125rem;
   --text-small--line-height: 1.125rem;
   --text-label: 0.75rem;
@@ -60,6 +66,7 @@
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
+  --radius-tile: 8px;
   --radius-lg: 10px;
   --radius-xl: 12px;
 
@@ -67,6 +74,15 @@
   --shadow-modal: 0 2px 6px rgb(42 45 52 / 0.08), 0 20px 48px rgb(42 45 52 / 0.16);
   --shadow-sheet: 0 -2px 6px rgb(42 45 52 / 0.08);
   --shadow-thumb: 0 1px 2px rgb(42 45 52 / 0.12);
+
+  --animate-spin: spin 0.8s linear infinite;
+  --animate-skeleton: skeleton 1.6s ease-in-out infinite;
+
+  @keyframes skeleton {
+    50% {
+      opacity: 0.55;
+    }
+  }
 
   /* Base palette */
   --color-white: #ffffff;
@@ -78,6 +94,8 @@
   --color-surface: #fafaf8;
   --color-surface-sunken: #e3e2dc;
   --color-selected: #e8edfc;
+  --color-unread: #f1e6fa;
+  --color-unread-border: #9fb0e0;
   --color-scrim: rgb(42 45 52 / 0.45);
 
   --color-border: #d6d4cd;

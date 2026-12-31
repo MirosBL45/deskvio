@@ -71,3 +71,7 @@ Feature je pretežno frontend; na backend-u su bile dve male izmene, a prvi put 
 4. **Ranjiv `mysql2` podignut kroz npm `overrides`.** Prisma CLI ga povlači za MySQL baze, koje ne koristimo, pa je stvarni rizik mali. Automatski `npm audit fix --force` bi prešao na Prismu 8. Zamka: `npm install` ne menja verziju koja je već u lock fajlu, pa je uz override trebao i `npm update mysql2`. Override se uklanja kad Prisma sama pređe na ispravljenu verziju.
 
 **Za ponavljanje:** kolačići između različitih origin-a (`credentials` + tačan origin, zašto ne `*`) i preflight · server state vs client state: podaci sa API-ja su samo kopija koja zastareva, pa njima upravlja TanStack Query (keš, ponovno učitavanje), a Zustand čuva samo stanje koje postoji isključivo u UI-ju. Kad bi se podaci sa servera kopirali u Zustand, postojala bi dva izvora istine.
+
+### Četvrtak, 31.12.2026. | 16:08 — Faza 1, 1/3: UI primitivi i logo
+
+Bez backend promena.

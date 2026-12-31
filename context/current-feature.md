@@ -1,4 +1,4 @@
-# Current Feature: Web osnova
+# Current Feature: UI primitivi i logo
 
 ## Status
 
@@ -7,42 +7,63 @@ Completed
 ## Faza i grana
 
 <!-- npr. Faza 0, 1/5 — grana phase/00-setup -->
-Faza 0, 5/5 — grana phase/00-setup (već postoji, nastavlja se na njoj; poslednji fajl faze → posle commit-a i push-a javiti vlasniku da otvori PR)
+Faza 1, 1/3 — grana phase/01-ui-and-layouts
 
 ## Goals
 
-1. Tailwind CSS v4 (Vite plugin) + `styles/globals.css` sa `@theme` tokenima iz overview pogl. 26 i dodatnim tokenima iz `NOTES.md` (boje, radijusi, font, breakpoint-i). Bez `tailwind.config`.
-2. Geist font (sve težine korišćene u dizajnu), `font-variant-numeric: tabular-nums` kao utility.
-3. shadcn/ui init (bez dark mode bloka); semantičke shadcn varijable (`primary`, `muted`, `ring`, `destructive`…) mapirane na naše tokene, da tokeni ostanu jedini izvor istine. Komponente se dodaju tek u 01-01.
-4. TanStack Router (file-based sa Vite plugin-om ili code-based — izabrati i obrazložiti), tipizirane rute; za sada `/` i 404 placeholder.
-5. TanStack Query: `QueryClient` sa razumnim podrazumevanim vrednostima (retry ne za 4xx), Devtools samo u dev-u.
-6. react-i18next: `en` (default) i `sr`, namespace `common`, tipizirani ključevi (en kao izvor tipa), detekcija jezika (localStorage → pregledač), `Intl` helperi za datum, relativno vreme i brojeve.
-7. API klijent (`lib/api-client.ts`): `fetch` wrapper sa `credentials: "include"`, JSON, `ApiError` sa `code` i `details`, mesto za automatski refresh (implementacija u 02-03).
-8. `lib/utils.ts` sa `cn()`.
-9. Početna stranica prikazuje health status API-ja kroz TanStack Query (dokaz da front ↔ back radi), na oba jezika.
+1. **Logo:** `Logo` komponenta (znak + wordmark „deskvio") iz SVG-a u `NOTES.md`; varijante za svetlu i tamnu podlogu i samo znak; favicon iz znaka.
+2. **Primitivi** prema ekranima 01a–01d:
+   1. Button — primary, secondary, ghost, destructive, link; sm/md/lg; icon; disabled i loading;
+   2. Input, Textarea, Select, Checkbox, Radio, Switch;
+   3. Field — labela + hint + greška;
+   4. Badge — status tiketa, prioritet, SLA (on track / at risk / breached), plan;
+   5. Avatar — inicijali, slika, presence tačka, grupa avatara;
+   6. Tabs, Segmented control (EN/SR), Chip, Kbd.
+3. **shadcn komponente** (samo potrebne): Dialog, Sheet, DropdownMenu, Popover, Tooltip, Select, Tabs, Toast/Sonner, AlertDialog — stilizovane našim tokenima, touch mete ≥ 44px na mobilnom.
+4. **Prikaz podataka:** Table (zaglavlje, red, hover, selektovan red), Pagination/„Load more", EmptyState, Skeleton, ErrorState sa „Retry".
+5. **Stilovi za tiket** iz 01d: AI blok (tiha ikonica + labela), interna beleška (amber tint + „Internal"), sistemski događaj u threadu.
+6. **Mapa statusa i prioriteta** → boja i i18n labela na jednom mestu (statusi i prioriteti iz `packages/shared`).
+7. **Privremena dev stranica `/dev/ui`** (samo u dev buildu, briše se u 10-03) sa svim varijantama i stanjima, za vizuelnu proveru.
 
 ## Notes
 
-1. Polazno stanje: `apps/web` ima samo React + Vite i stranicu sa nazivom aplikacije iz shared paketa. Health šema, kodovi grešaka i format greške već postoje u `packages/shared` i koriste se odatle, ne pišu se ponovo.
-2. Kroz Context7 proveriti (aktuelne verzije i API): Tailwind v4 + Vite plugin, shadcn/ui init za Vite i Tailwind v4, TanStack Router, TanStack Query + Devtools, i18next / react-i18next (tipizacija, detekcija jezika), paket za Geist font.
-3. Verzije se pinuju tačno, kao u prethodnim feature-ima; proveriti kompatibilnost sa Vite 8, React 19 i TypeScript 6.
-4. Odluke vlasnika (27.12.2026.):
-   1. **Breakpoint-i:** uvode se odmah, ne u 01-01: `md` = 721px, plus pragovi 861 / 961 / 1181px iz dizajna (`NOTES.md`, odeljak 8).
-   2. **Naziv `muted`:** `text-muted` ostaje naša boja prigušenog teksta (`#5F636B`), a shadcn pozadina `bg-muted` pokazuje na `surface-sunken`. Pre pisanja koda proveriti kroz Context7 kako Tailwind v4 to podržava.
-   3. **`VITE_API_URL`:** vrednost uvek uključuje `/api`, a API klijent sam dodaje `/v1`. Lokalno `http://localhost:4000/api` (tako se proverava i CORS sa kolačićima), u produkciji `/api` preko rewrite-a.
-5. Health vraća 503 sa telom health odgovora (ne u formatu greške) kad baza ili Redis ne rade — API klijent i početna moraju to da podnesu, kao i slučaj kad API uopšte ne radi (mrežna greška).
-6. Težine fonta su 400, 500 i 600. Dodatne boje, radijusi, senke i tipografija su u `NOTES.md`, odeljci 5–7.
-7. Početna, prekidač EN/SR i 404 su privremeni prikazi; prave komponente, layout-i i stranice stižu u fazi 1.
-8. Sav vidljivi tekst ide kroz i18n; bez sirovih hex vrednosti u klasama, bez `dark:` varijanti i bez inline `style`-a. Prikaz proveriti i na 390px.
-9. Nove komande, env vrednosti ili koraci setup-a → README i `.env.example`.
-10. Testiranje:
-    1. `npm run dev`: početna prikazuje „API: ok" (i grešku kad API ne radi).
-    2. Prebacivanje EN/SR menja tekst; izbor preživi refresh.
-    3. Tokeni potvrđeni u kompajliranom CSS-u (npr. `bg-surface`, `text-muted`, `rounded-md`).
-    4. Build, lint, typecheck, testovi i format prolaze.
-11. Šta naučiti: server state (TanStack Query) vs client state (Zustand) i zašto ih ne mešamo; zašto `credentials: "include"` i šta to traži od CORS-a na API-ju.
-12. Reference: overview pogl. 22, 24, 26; `NOTES.md` (tokeni); `coding-standards.md` (Frontend, Tailwind CSS v4).
-13. Iz `todo.md` nijedan odloženi zadatak nema okidač u ovom feature-u.
+1. Bez poslovne logike i bez backend promena.
+2. Polazno stanje iz 00-05: svi tokeni su u `globals.css`, shadcn/ui je podešen (Radix varijanta), a nijedna komponenta još nije dodata. Podrazumevane Tailwind boje, radijusi, senke i `sm` breakpoint su uklonjeni, pa se klase preuzetih shadcn komponenti moraju prilagoditi našim tokenima.
+3. **Odluke vlasnika (31.12.2026.):**
+   1. **Radijus 8px** (ikonice-pločice, thumbnail priloga, radio kartica, callout): uvodi se token `radius-tile`.
+   2. **Izabrano i nepročitano se razlikuju:** izabrano ostaje `selected` (`#E8EDFC`), a nepročitano dobija nove tokene: blago ljubičastu pozadinu `unread` (`#F1E6FA`; `#F1F4FD` iz dizajna je bila previše slična izabranoj, promenjeno posle pregleda stranice) i traku uz levu ivicu `unread-border` (`#9FB0E0`), uz plavu tačku iz dizajna. Trake nema u dizajnu, dodaje se po odluci vlasnika. `#9FB0E0` se ne koristi kao pozadina, jer sivi tekst na njoj ima kontrast 2.80:1. U tabeli tiketa nepročitan red ostaje kao u 01d: bez pozadine, samo tačka i podebljan tekst.
+   3. **Statusi i prioriteti u `packages/shared`:** spec ih koristi odatle, ali ih uvodi tek 04-01. Sada se dodaju samo liste vrednosti i tipovi, a prelazi statusa ostaju za 04-01. SLA stanja i plan ostaju u web komponentama do 05-04 i 03-01.
+   4. **Ikonice:** shadcn podrazumeva `lucide-react` (još nije instaliran), a dizajn ima svoje SVG ikonice (16px, stroke 1.5). Koriste se ikonice iz dizajna kao mali sopstveni skup, bez lucide zavisnosti. Razlog je izgled 1:1, a ne brzina (50 ikonica: 1.7 kB naspram 5.7 kB gzip).
+   5. **Select:** dizajn crta native `select`, a spec ga navodi i kao primitiv i kao shadcn komponentu. Pravi se jedna komponenta, shadcn (Radix) Select, sa izgledom iz 01b. Razlog je isti izgled liste na svim uređajima; cena je oko 7.6 kB gzip. Stavke liste na mobilnom su ≥ 44px.
+   6. **Tekst na `/dev/ui`:** labele samih komponenti idu kroz i18n, a naslovi i primeri na dev stranici su samo na engleskom (odobren izuzetak), jer ne ulaze u produkciju i brišu se u 10-03.
+   7. **Tekst u poljima:** input, textarea i select imaju 16px na mobilnom, a 14px od `md` naviše. Dizajn svuda ima 14px, ali iOS Safari zumira stranicu kad fokus dobije polje sa tekstom manjim od 16px.
+4. Kroz Context7 proveriti: shadcn/ui komponente (Radix varijanta, Tailwind v4), Sonner i kako TanStack Router izostavlja rutu iz produkcije. Verzije se pinuju tačno.
+5. `/dev/ui` ne sme da uđe u produkcioni bundle. Generisano stablo ruta je u git-u, pa produkcioni build ne sme da ga menja.
+6. Visine kontrola su u `NOTES.md`, odeljak 8. Gde beleške za mobilni navode 40px (malo dugme, čipovi pogleda), važi strože pravilo iz spec-a: ≥ 44px. Checkbox (16px) i switch (34 × 20) zadržavaju izgled, a touch meta se širi kroz labelu ili red.
+7. Tabs, Select i Toast se prave po jednom: shadcn komponenta je naš primitiv, bez duplikata. Postojeći prekidač EN/SR prelazi na Segmented control.
+8. Pravila iz dizajna:
+   1. bez fiksnih širina na dugmadi, tabovima i zaglavljima (srpski je 20–30% duži);
+   2. ikonično dugme uvek ima `aria-label` i tooltip;
+   3. greška polja zamenjuje hint; loading zadržava širinu dugmeta;
+   4. toast je dole desno na desktopu, a gore na mobilnom;
+   5. modal ide na pun ekran na mobilnom, osim confirm dijaloga;
+   6. boja nikad nije jedini znak: status ima tačku, prioritet stubiće, SLA sat, uvek uz labelu.
+9. Kontrast (izračunat iz tokena): tekst bedževa, avatara, beleške i dugmadi prolazi AA. Ograničenja:
+   1. `placeholder` samo na `surface` (na `background` je 4.22:1);
+   2. ivica checkbox-a, radio-a i switch-a (`border-strong`) samo na `surface` (na `background` je 2.72:1);
+   3. amber ikonica (High, at risk) uvek uz tekst, jer sama ima 2.34:1.
+10. Postoji u 01a–01d, a spec ga ne traži, pa se **ne pravi** sada: kalendar, traka „Marko and Stefan are viewing", indikator kucanja, stavke sidebar-a (01-02), kompozer, streaming kursor, predlog trijaže, „Seen by" i prečice na tastaturi (`Kbd` je samo prikaz).
+11. Sav tekst u komponentama kroz i18n (i skriveni tekst u shadcn komponentama, npr. „Close"); bez hex vrednosti u klasama, bez `dark:` varijanti i bez inline `style`-a.
+12. Testiranje:
+    1. `/dev/ui` uporediti sa 01a–01d i 02 (logo): 1:1 boje, radijusi, visine i razmaci.
+    2. Tastatura: fokus vidljiv (2px ring + offset) na svim interaktivnim elementima.
+    3. Kontrast AA za sve varijante, proveren alatom u browseru.
+    4. Mobilni (390px): komponente ne pucaju, touch mete ≥ 44px.
+    5. Unit testovi samo za čistu logiku (npr. inicijali), ne za komponente.
+    6. Build, lint, typecheck, testovi i format prolaze.
+13. Šta naučiti: kako shadcn „vendoruje" komponente u projekat (kod je naš) i zašto se mapiraju na tokene umesto da imaju svoje boje.
+14. Reference: dizajn 01a, 01b, 01c, 01d, 02; overview pogl. 11.1, 12 i 26; `NOTES.md`, odeljci 5–10.
+15. Iz `todo.md` nijedan odloženi zadatak nema okidač u ovom feature-u.
 
 ## History
 
@@ -112,3 +133,21 @@ Bez naziva fajlova u tekstu. -->
 10. Dodata su 23 testa za web logiku, ukupno 49.
 11. Provereno: vlasnik je proverio stranicu u browseru; automatski su u Chrome-u provereni sva stanja API-ja, jezik posle osvežavanja, 404 i prikaz na 390px. Build, lint, typecheck, testovi i format prolaze.
 12. Za 01-01 zapamćeno: klase shadcn komponenti prilagoditi našim tokenima (nema `sm:` ni podrazumevanih boja); radijus od 8px i boja nepročitanog reda još čekaju odluku.
+
+### Četvrtak, 31.12.2026. | 16:08 — UI primitivi i logo (Faza 1, 1/3)
+
+1. Napravljena je grana faze 1 od ažurnog develop-a.
+2. Napravljeni su logo (svetla i tamna podloga, samo znak), favicon i svi primitivi iz dizajna: dugmad, polja i izbori, labele sa hint-om i greškom, bedževi, avatari, tabovi, segmentirana kontrola, tabela, paginacija, prazna stanja, greška i skeleton.
+3. Dijalozi, sheet, meni, popover, tooltip, select i tabovi rade preko Radix-a, a toast preko Sonner-a. Ikonice su sopstveni skup iz dizajna, bez lucide-a.
+4. Statusi i prioriteti su u deljenom paketu (samo vrednosti), a njihove boje i labele na jednom mestu u web-u. Dodati su i stilovi za AI blok, internu belešku i sistemski događaj.
+5. Odluke vlasnika posle pregleda: nepročitano je blago ljubičasto, jer je boja iz dizajna bila previše slična izabranoj; tekst u poljima je 16px na mobilnom, zbog zumiranja u iOS Safari-ju.
+6. Odstupanja od dizajna i shadcn-a:
+   1. paginacija na mobilnom ima samo strelice i broj prikazanih redova, jer dugmad od 44px ne staju u red;
+   2. confirm dijalog koristi običan Radix dijalog, da bi se zatvarao i klikom na pozadinu; fokus kreće sa „Cancel";
+   3. meni na mobilnom ostaje padajući, a dizajn traži bottom sheet; rešava se po ekranu.
+7. Privremena stranica sa svim komponentama postoji samo u dev-u; u produkciji vraća 404 i ne ulazi u bundle.
+8. Radix je instaliran bez dupliranja njegovih pomoćnih paketa, koje je Prisma Studio već povukao u starijoj verziji. Početna je veća za 1.2 kB JS i 4.5 kB CSS (gzip); Radix i Sonner se učitavaju tek kad ih neka stranica koristi.
+9. Ranjiv `minimatch` (koristi ga samo ESLint) ispravljen je na posebnoj fix grani, koju je vlasnik spojio u develop.
+10. Dodato je 12 testova, ukupno 61.
+11. Provereno: vlasnik je pregledao stranicu u browseru; automatski su u Chrome-u provereni mere i boje prema dizajnu, tastatura i fokus, kontrast, touch mete, oba jezika i prikaz na 390px. Na pravom telefonu i u Safari-ju nije provereno. Build, lint, typecheck i testovi prolaze.
+12. Za 01-02 zapamćeno: toast se postavlja jednom po layout-u zone, da ga landing ne učitava.
