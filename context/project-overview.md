@@ -193,7 +193,7 @@ deskvio/
 | `ADMIN`      | org       | upravlja organizacijom, članovima, naplatom     | `/app`                  |
 | Super Admin  | platforma | vlasnik Deskvio platforme (`User.isSuperAdmin`) | `/admin`                |
 
-Jedan korisnik može biti član više organizacija (različite role u svakoj). Staff ima **aktivnu organizaciju** u sesiji (org switcher u sidebar-u); portal korisnika određuje organizaciju iz `{slug}` u URL-u.
+Jedan korisnik može biti član više organizacija (različite role u svakoj). Staff ima **aktivnu organizaciju** u sesiji (org switcher u sidebar-u, a na mobilnom u „More" sheet-u); portal korisnika određuje organizaciju iz `{slug}` u URL-u.
 
 ### 7.2 Permisije (podaci u `packages/shared/src/permissions.ts`)
 
@@ -821,7 +821,7 @@ Ulazak u `ticket:*` sobu proverava permisije na serveru (isto kao REST). Korisni
 
 ## 22. i18n
 
-1. **react-i18next**, jezici `en` (default) i `sr` (latinica). Prekidač EN/SR u top baru i na portalu.
+1. **react-i18next**, jezici `en` (default) i `sr` (latinica). Prekidač EN/SR u top baru (u app-u na mobilnom: „More" sheet) i na portalu.
 2. Prevodi po namespace-u (`common`, `auth`, `tickets`, `inbox`, `portal`, `kb`, `settings`, `billing`, `admin`, `errors`…); `en` je izvor tipa — TypeScript puca ako ključ ne postoji.
 3. Izabrani jezik: za prijavljenog korisnika iz `User.locale` (čuva se na serveru, važi i za mejlove); za goste iz localStorage-a / jezika pregledača.
 4. Datumi i brojevi kroz `Intl` po jeziku (`en-US`, `sr-Latn-RS`); relativno vreme („5m ago") takođe kroz `Intl.RelativeTimeFormat`.
@@ -874,10 +874,17 @@ Ulazak u `ticket:*` sobu proverava permisije na serveru (isto kao REST). Korisni
 | `/app/notifications`                                                                                            | 11b (mobilni)                   | staff            |
 | `/app/dashboard`                                                                                                | 12, 13                          | `analytics:read` |
 | `/app/kb`, `/app/kb/new`, `/app/kb/$slug/edit`                                                                  | 23                              | `kb:write`       |
+| `/app/settings`                                                                                                 | 25b (mobilni)                   | staff            |
 | `/app/settings/account`                                                                                         | 24a                             | staff            |
 | `/app/settings/general`, `/members`, `/customers`, `/roles`, `/sla`, `/categories`, `/billing`, `/ai`, `/audit` | 25–32                           | po permisiji     |
 | `/admin`, `/admin/orgs`, `/admin/orgs/$slug`, `/admin/audit`                                                    | 33–36                           | Super Admin      |
 | sve ostalo                                                                                                      | 404 (37)                        | —                |
+
+Navigacija (odluke od 01.01.2027.):
+
+1. „My tickets" nema svoju rutu: vodi na `/app/inbox?view=mine`, kao i ostali pogledi inbox-a (pogl. 11.2).
+2. Na mobilnom „More" u donjoj traci otvara bottom sheet: baza znanja, podešavanja, org switcher, EN/SR, nalog i odjava.
+3. `/app/settings` je lista podešavanja na mobilnom; na desktopu je isti meni leva kolona pored svake stranice podešavanja.
 
 ### 25.2 API grupe (`/api/v1`)
 
@@ -1032,3 +1039,4 @@ Env se validira Zod-om pri pokretanju API-ja — server ne startuje sa nedostaju
 | 3   | Kupovina domena `getdeskvio.com`                                                               | 10-02 (opciono — rewrite radi i bez domena) |
 | 4   | Verifikacija domena u Resend-u (posle #3)                                                      | slanje mejlova bilo kome osim vlasniku      |
 | 5   | Izbor hostinga za API: Railway ili Render                                                      | 10-02                                       |
+| 6   | Globalna pretraga u top baru: povezati je ili ukloniti (`todo.md`, stavka 5)                   | 10-02                                       |

@@ -1,5 +1,6 @@
-import { DropdownMenu as DropdownMenuPrimitive } from 'radix-ui';
+import { DropdownMenu as DropdownMenuPrimitive, Slot } from 'radix-ui';
 import type { ComponentProps, ReactNode } from 'react';
+import { CheckIcon } from '@/components/ui/icons';
 import { Kbd } from '@/components/ui/Kbd';
 import { PANEL_CLASSES, PANEL_ITEM_CLASSES } from '@/components/ui/panel-classes';
 import { cn } from '@/lib/utils';
@@ -46,9 +47,30 @@ export function DropdownMenuItem({
       {...props}
     >
       {icon}
-      {children}
+      {/* With `asChild` the child (e.g. a router `Link`) becomes the item and wraps the icon too */}
+      <Slot.Slottable>{children}</Slot.Slottable>
       {shortcut && <Kbd className="ml-auto">{shortcut}</Kbd>}
     </DropdownMenuPrimitive.Item>
+  );
+}
+
+export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
+
+/** One of several options in a `DropdownMenuRadioGroup`; the selected one has a check */
+export function DropdownMenuRadioItem({
+  className,
+  children,
+  ...props
+}: ComponentProps<typeof DropdownMenuPrimitive.RadioItem>) {
+  return (
+    <DropdownMenuPrimitive.RadioItem className={cn(PANEL_ITEM_CLASSES, className)} {...props}>
+      {children}
+      <span className="ml-auto flex size-4">
+        <DropdownMenuPrimitive.ItemIndicator>
+          <CheckIcon className="text-primary" />
+        </DropdownMenuPrimitive.ItemIndicator>
+      </span>
+    </DropdownMenuPrimitive.RadioItem>
   );
 }
 

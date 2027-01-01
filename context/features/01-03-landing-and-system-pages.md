@@ -6,7 +6,7 @@ Faza 1, fajl 3/3 — grana `phase/01-ui-and-layouts`. Javna landing stranica i s
 
 ## Zahtevi
 
-1. Landing (`/`, dizajn 03a/03b): hero sa mockup-om tiket ekrana (kako je u dizajnu), „How it works" (3 koraka), grid funkcija, poređenje planova Free vs Pro (cene iz `packages/shared/plans.ts`), sekcija „Try the demo — log in as any role" (link na `/login`), footer sa jednim redom da je reč o portfolio projektu.
+1. Landing (`/`, dizajn 03a/03b): hero sa mockup-om tiket ekrana (kako je u dizajnu), „How it works" (3 koraka), grid funkcija, poređenje planova Free vs Pro (cene iz `packages/shared/plans.ts`), sekcija „Try the demo — log in as any role" (link na `/login`), footer sa jednim redom da je reč o portfolio projektu. Sekcije nose `id` `features`, `pricing` i `demo`, jer na njih vode linkovi Features, Pricing i Demo roles iz header-a i footer-a (01-02).
 2. Sav tekst kroz i18n (en + sr); kratak i pošten copy, bez tvrdnji o pravim klijentima.
 3. Sistemske stranice (dizajn 37): 404 (nepoznata ruta), 403 (nema permisiju), 500 (error boundary sa „Try again"), Maintenance.
 4. Globalni error boundary u ruteru koji prikazuje 500 stranicu; 404 kao „not found" ruta.

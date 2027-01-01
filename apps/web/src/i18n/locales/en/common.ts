@@ -47,6 +47,19 @@ export const common = {
     AWAY: 'Away',
     OFFLINE: 'Offline',
   },
+  role: {
+    AGENT: 'Agent',
+    SUPERVISOR: 'Supervisor',
+    ADMIN: 'Admin',
+    SUPER_ADMIN: 'Super Admin',
+  },
+  shell: {
+    accountMenu: 'Account menu for {{name}}',
+    accountSettings: 'Account settings',
+    logOut: 'Log out',
+    mainNavigation: 'Main',
+    more: 'More',
+  },
   toast: {
     region: 'Notifications',
   },

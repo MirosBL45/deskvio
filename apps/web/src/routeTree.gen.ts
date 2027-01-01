@@ -9,54 +9,691 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthCardRouteRouteImport } from './routes/_auth-card/route'
+import { Route as PublicRouteRouteImport } from './routes/_public/route'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
+import { Route as AppRouteRouteImport } from './routes/app/route'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as AuthCardForgotPasswordRouteImport } from './routes/_auth-card/forgot-password'
+import { Route as AuthCardResetPasswordRouteImport } from './routes/_auth-card/reset-password'
+import { Route as AuthCardVerifyEmailRouteImport } from './routes/_auth-card/verify-email'
+import { Route as PublicIndexRouteImport } from './routes/_public/index'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAuditRouteImport } from './routes/admin/audit'
+import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppDashboardRouteImport } from './routes/app/dashboard'
+import { Route as AppInboxRouteImport } from './routes/app/inbox'
+import { Route as AppNotificationsRouteImport } from './routes/app/notifications'
+import { Route as AppSettingsRouteRouteImport } from './routes/app/settings/route'
 import { Route as DevUiRouteImport } from './routes/dev/ui'
+import { Route as PortalSlugRouteRouteImport } from './routes/portal.$slug/route'
+import { Route as RateTokenRouteImport } from './routes/rate.$token'
+import { Route as AuthCardInviteTokenRouteImport } from './routes/_auth-card/invite.$token'
+import { Route as AdminOrgsIndexRouteImport } from './routes/admin/orgs.index'
+import { Route as AdminOrgsSlugRouteImport } from './routes/admin/orgs.$slug'
+import { Route as AppKbIndexRouteImport } from './routes/app/kb.index'
+import { Route as AppKbNewRouteImport } from './routes/app/kb.new'
+import { Route as AppSettingsIndexRouteImport } from './routes/app/settings/index'
+import { Route as AppSettingsAccountRouteImport } from './routes/app/settings/account'
+import { Route as AppSettingsAiRouteImport } from './routes/app/settings/ai'
+import { Route as AppSettingsAuditRouteImport } from './routes/app/settings/audit'
+import { Route as AppSettingsBillingRouteImport } from './routes/app/settings/billing'
+import { Route as AppSettingsCategoriesRouteImport } from './routes/app/settings/categories'
+import { Route as AppSettingsCustomersRouteImport } from './routes/app/settings/customers'
+import { Route as AppSettingsGeneralRouteImport } from './routes/app/settings/general'
+import { Route as AppSettingsMembersRouteImport } from './routes/app/settings/members'
+import { Route as AppSettingsRolesRouteImport } from './routes/app/settings/roles'
+import { Route as AppSettingsSlaRouteImport } from './routes/app/settings/sla'
+import { Route as AppTicketsNumberRouteImport } from './routes/app/tickets.$number'
+import { Route as AppTicketsNewRouteImport } from './routes/app/tickets.new'
+import { Route as PortalSlugIndexRouteImport } from './routes/portal.$slug/index'
+import { Route as PortalSlugAccountRouteImport } from './routes/portal.$slug/account'
+import { Route as AppKbSlugEditRouteImport } from './routes/app/kb.$slug.edit'
+import { Route as PortalSlugKbIndexRouteImport } from './routes/portal.$slug/kb.index'
+import { Route as PortalSlugKbArticleSlugRouteImport } from './routes/portal.$slug/kb.$articleSlug'
+import { Route as PortalSlugRequestsIndexRouteImport } from './routes/portal.$slug/requests.index'
+import { Route as PortalSlugRequestsNumberRouteImport } from './routes/portal.$slug/requests.$number'
+import { Route as PortalSlugRequestsNewRouteImport } from './routes/portal.$slug/requests.new'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthCardRouteRoute = AuthCardRouteRouteImport.update({
+  id: '/_auth-card',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicRouteRoute = PublicRouteRouteImport.update({
+  id: '/_public',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRouteRoute = AppRouteRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCardForgotPasswordRoute = AuthCardForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => AuthCardRouteRoute,
+} as any)
+const AuthCardResetPasswordRoute = AuthCardResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => AuthCardRouteRoute,
+} as any)
+const AuthCardVerifyEmailRoute = AuthCardVerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
+  getParentRoute: () => AuthCardRouteRoute,
+} as any)
+const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminAuditRoute = AdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppInboxRoute = AppInboxRouteImport.update({
+  id: '/inbox',
+  path: '/inbox',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppNotificationsRoute = AppNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppSettingsRouteRoute = AppSettingsRouteRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRouteRoute,
 } as any)
 const DevUiRoute = DevUiRouteImport.update({
   id: '/dev/ui',
   path: '/dev/ui',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalSlugRouteRoute = PortalSlugRouteRouteImport.update({
+  id: '/portal/$slug',
+  path: '/portal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RateTokenRoute = RateTokenRouteImport.update({
+  id: '/rate/$token',
+  path: '/rate/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCardInviteTokenRoute = AuthCardInviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => AuthCardRouteRoute,
+} as any)
+const AdminOrgsIndexRoute = AdminOrgsIndexRouteImport.update({
+  id: '/orgs/',
+  path: '/orgs/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminOrgsSlugRoute = AdminOrgsSlugRouteImport.update({
+  id: '/orgs/$slug',
+  path: '/orgs/$slug',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AppKbIndexRoute = AppKbIndexRouteImport.update({
+  id: '/kb/',
+  path: '/kb/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppKbNewRoute = AppKbNewRouteImport.update({
+  id: '/kb/new',
+  path: '/kb/new',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppSettingsAccountRoute = AppSettingsAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppSettingsAiRoute = AppSettingsAiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppSettingsAuditRoute = AppSettingsAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppSettingsBillingRoute = AppSettingsBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppSettingsCategoriesRoute = AppSettingsCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppSettingsCustomersRoute = AppSettingsCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppSettingsGeneralRoute = AppSettingsGeneralRouteImport.update({
+  id: '/general',
+  path: '/general',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppSettingsMembersRoute = AppSettingsMembersRouteImport.update({
+  id: '/members',
+  path: '/members',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppSettingsRolesRoute = AppSettingsRolesRouteImport.update({
+  id: '/roles',
+  path: '/roles',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppSettingsSlaRoute = AppSettingsSlaRouteImport.update({
+  id: '/sla',
+  path: '/sla',
+  getParentRoute: () => AppSettingsRouteRoute,
+} as any)
+const AppTicketsNumberRoute = AppTicketsNumberRouteImport.update({
+  id: '/tickets/$number',
+  path: '/tickets/$number',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppTicketsNewRoute = AppTicketsNewRouteImport.update({
+  id: '/tickets/new',
+  path: '/tickets/new',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const PortalSlugIndexRoute = PortalSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalSlugRouteRoute,
+} as any)
+const PortalSlugAccountRoute = PortalSlugAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => PortalSlugRouteRoute,
+} as any)
+const AppKbSlugEditRoute = AppKbSlugEditRouteImport.update({
+  id: '/kb/$slug/edit',
+  path: '/kb/$slug/edit',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const PortalSlugKbIndexRoute = PortalSlugKbIndexRouteImport.update({
+  id: '/kb/',
+  path: '/kb/',
+  getParentRoute: () => PortalSlugRouteRoute,
+} as any)
+const PortalSlugKbArticleSlugRoute = PortalSlugKbArticleSlugRouteImport.update({
+  id: '/kb/$articleSlug',
+  path: '/kb/$articleSlug',
+  getParentRoute: () => PortalSlugRouteRoute,
+} as any)
+const PortalSlugRequestsIndexRoute = PortalSlugRequestsIndexRouteImport.update({
+  id: '/requests/',
+  path: '/requests/',
+  getParentRoute: () => PortalSlugRouteRoute,
+} as any)
+const PortalSlugRequestsNumberRoute =
+  PortalSlugRequestsNumberRouteImport.update({
+    id: '/requests/$number',
+    path: '/requests/$number',
+    getParentRoute: () => PortalSlugRouteRoute,
+  } as any)
+const PortalSlugRequestsNewRoute = PortalSlugRequestsNewRouteImport.update({
+  id: '/requests/new',
+  path: '/requests/new',
+  getParentRoute: () => PortalSlugRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof PublicIndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/app': typeof AppRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/app/settings': typeof AppSettingsRouteRouteWithChildren
+  '/portal/$slug': typeof PortalSlugRouteRouteWithChildren
+  '/forgot-password': typeof AuthCardForgotPasswordRoute
+  '/reset-password': typeof AuthCardResetPasswordRoute
+  '/verify-email': typeof AuthCardVerifyEmailRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/inbox': typeof AppInboxRoute
+  '/app/notifications': typeof AppNotificationsRoute
   '/dev/ui': typeof DevUiRoute
+  '/rate/$token': typeof RateTokenRoute
+  '/admin/': typeof AdminIndexRoute
+  '/app/': typeof AppIndexRoute
+  '/invite/$token': typeof AuthCardInviteTokenRoute
+  '/admin/orgs/$slug': typeof AdminOrgsSlugRoute
+  '/app/kb/new': typeof AppKbNewRoute
+  '/app/settings/account': typeof AppSettingsAccountRoute
+  '/app/settings/ai': typeof AppSettingsAiRoute
+  '/app/settings/audit': typeof AppSettingsAuditRoute
+  '/app/settings/billing': typeof AppSettingsBillingRoute
+  '/app/settings/categories': typeof AppSettingsCategoriesRoute
+  '/app/settings/customers': typeof AppSettingsCustomersRoute
+  '/app/settings/general': typeof AppSettingsGeneralRoute
+  '/app/settings/members': typeof AppSettingsMembersRoute
+  '/app/settings/roles': typeof AppSettingsRolesRoute
+  '/app/settings/sla': typeof AppSettingsSlaRoute
+  '/app/tickets/$number': typeof AppTicketsNumberRoute
+  '/app/tickets/new': typeof AppTicketsNewRoute
+  '/portal/$slug/account': typeof PortalSlugAccountRoute
+  '/admin/orgs/': typeof AdminOrgsIndexRoute
+  '/app/kb/': typeof AppKbIndexRoute
+  '/app/settings/': typeof AppSettingsIndexRoute
+  '/portal/$slug/': typeof PortalSlugIndexRoute
+  '/app/kb/$slug/edit': typeof AppKbSlugEditRoute
+  '/portal/$slug/kb/$articleSlug': typeof PortalSlugKbArticleSlugRoute
+  '/portal/$slug/requests/$number': typeof PortalSlugRequestsNumberRoute
+  '/portal/$slug/requests/new': typeof PortalSlugRequestsNewRoute
+  '/portal/$slug/kb/': typeof PortalSlugKbIndexRoute
+  '/portal/$slug/requests/': typeof PortalSlugRequestsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof PublicIndexRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/forgot-password': typeof AuthCardForgotPasswordRoute
+  '/reset-password': typeof AuthCardResetPasswordRoute
+  '/verify-email': typeof AuthCardVerifyEmailRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/inbox': typeof AppInboxRoute
+  '/app/notifications': typeof AppNotificationsRoute
   '/dev/ui': typeof DevUiRoute
+  '/rate/$token': typeof RateTokenRoute
+  '/admin': typeof AdminIndexRoute
+  '/app': typeof AppIndexRoute
+  '/invite/$token': typeof AuthCardInviteTokenRoute
+  '/admin/orgs/$slug': typeof AdminOrgsSlugRoute
+  '/app/kb/new': typeof AppKbNewRoute
+  '/app/settings/account': typeof AppSettingsAccountRoute
+  '/app/settings/ai': typeof AppSettingsAiRoute
+  '/app/settings/audit': typeof AppSettingsAuditRoute
+  '/app/settings/billing': typeof AppSettingsBillingRoute
+  '/app/settings/categories': typeof AppSettingsCategoriesRoute
+  '/app/settings/customers': typeof AppSettingsCustomersRoute
+  '/app/settings/general': typeof AppSettingsGeneralRoute
+  '/app/settings/members': typeof AppSettingsMembersRoute
+  '/app/settings/roles': typeof AppSettingsRolesRoute
+  '/app/settings/sla': typeof AppSettingsSlaRoute
+  '/app/tickets/$number': typeof AppTicketsNumberRoute
+  '/app/tickets/new': typeof AppTicketsNewRoute
+  '/portal/$slug/account': typeof PortalSlugAccountRoute
+  '/admin/orgs': typeof AdminOrgsIndexRoute
+  '/app/kb': typeof AppKbIndexRoute
+  '/app/settings': typeof AppSettingsIndexRoute
+  '/portal/$slug': typeof PortalSlugIndexRoute
+  '/app/kb/$slug/edit': typeof AppKbSlugEditRoute
+  '/portal/$slug/kb/$articleSlug': typeof PortalSlugKbArticleSlugRoute
+  '/portal/$slug/requests/$number': typeof PortalSlugRequestsNumberRoute
+  '/portal/$slug/requests/new': typeof PortalSlugRequestsNewRoute
+  '/portal/$slug/kb': typeof PortalSlugKbIndexRoute
+  '/portal/$slug/requests': typeof PortalSlugRequestsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_auth-card': typeof AuthCardRouteRouteWithChildren
+  '/_public': typeof PublicRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/app': typeof AppRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/app/settings': typeof AppSettingsRouteRouteWithChildren
+  '/portal/$slug': typeof PortalSlugRouteRouteWithChildren
+  '/_auth-card/forgot-password': typeof AuthCardForgotPasswordRoute
+  '/_auth-card/reset-password': typeof AuthCardResetPasswordRoute
+  '/_auth-card/verify-email': typeof AuthCardVerifyEmailRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/inbox': typeof AppInboxRoute
+  '/app/notifications': typeof AppNotificationsRoute
   '/dev/ui': typeof DevUiRoute
+  '/rate/$token': typeof RateTokenRoute
+  '/_public/': typeof PublicIndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/app/': typeof AppIndexRoute
+  '/_auth-card/invite/$token': typeof AuthCardInviteTokenRoute
+  '/admin/orgs/$slug': typeof AdminOrgsSlugRoute
+  '/app/kb/new': typeof AppKbNewRoute
+  '/app/settings/account': typeof AppSettingsAccountRoute
+  '/app/settings/ai': typeof AppSettingsAiRoute
+  '/app/settings/audit': typeof AppSettingsAuditRoute
+  '/app/settings/billing': typeof AppSettingsBillingRoute
+  '/app/settings/categories': typeof AppSettingsCategoriesRoute
+  '/app/settings/customers': typeof AppSettingsCustomersRoute
+  '/app/settings/general': typeof AppSettingsGeneralRoute
+  '/app/settings/members': typeof AppSettingsMembersRoute
+  '/app/settings/roles': typeof AppSettingsRolesRoute
+  '/app/settings/sla': typeof AppSettingsSlaRoute
+  '/app/tickets/$number': typeof AppTicketsNumberRoute
+  '/app/tickets/new': typeof AppTicketsNewRoute
+  '/portal/$slug/account': typeof PortalSlugAccountRoute
+  '/admin/orgs/': typeof AdminOrgsIndexRoute
+  '/app/kb/': typeof AppKbIndexRoute
+  '/app/settings/': typeof AppSettingsIndexRoute
+  '/portal/$slug/': typeof PortalSlugIndexRoute
+  '/app/kb/$slug/edit': typeof AppKbSlugEditRoute
+  '/portal/$slug/kb/$articleSlug': typeof PortalSlugKbArticleSlugRoute
+  '/portal/$slug/requests/$number': typeof PortalSlugRequestsNumberRoute
+  '/portal/$slug/requests/new': typeof PortalSlugRequestsNewRoute
+  '/portal/$slug/kb/': typeof PortalSlugKbIndexRoute
+  '/portal/$slug/requests/': typeof PortalSlugRequestsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dev/ui'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/app'
+    | '/login'
+    | '/register'
+    | '/app/settings'
+    | '/portal/$slug'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/verify-email'
+    | '/admin/audit'
+    | '/app/dashboard'
+    | '/app/inbox'
+    | '/app/notifications'
+    | '/dev/ui'
+    | '/rate/$token'
+    | '/admin/'
+    | '/app/'
+    | '/invite/$token'
+    | '/admin/orgs/$slug'
+    | '/app/kb/new'
+    | '/app/settings/account'
+    | '/app/settings/ai'
+    | '/app/settings/audit'
+    | '/app/settings/billing'
+    | '/app/settings/categories'
+    | '/app/settings/customers'
+    | '/app/settings/general'
+    | '/app/settings/members'
+    | '/app/settings/roles'
+    | '/app/settings/sla'
+    | '/app/tickets/$number'
+    | '/app/tickets/new'
+    | '/portal/$slug/account'
+    | '/admin/orgs/'
+    | '/app/kb/'
+    | '/app/settings/'
+    | '/portal/$slug/'
+    | '/app/kb/$slug/edit'
+    | '/portal/$slug/kb/$articleSlug'
+    | '/portal/$slug/requests/$number'
+    | '/portal/$slug/requests/new'
+    | '/portal/$slug/kb/'
+    | '/portal/$slug/requests/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dev/ui'
-  id: '__root__' | '/' | '/dev/ui'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/verify-email'
+    | '/admin/audit'
+    | '/app/dashboard'
+    | '/app/inbox'
+    | '/app/notifications'
+    | '/dev/ui'
+    | '/rate/$token'
+    | '/admin'
+    | '/app'
+    | '/invite/$token'
+    | '/admin/orgs/$slug'
+    | '/app/kb/new'
+    | '/app/settings/account'
+    | '/app/settings/ai'
+    | '/app/settings/audit'
+    | '/app/settings/billing'
+    | '/app/settings/categories'
+    | '/app/settings/customers'
+    | '/app/settings/general'
+    | '/app/settings/members'
+    | '/app/settings/roles'
+    | '/app/settings/sla'
+    | '/app/tickets/$number'
+    | '/app/tickets/new'
+    | '/portal/$slug/account'
+    | '/admin/orgs'
+    | '/app/kb'
+    | '/app/settings'
+    | '/portal/$slug'
+    | '/app/kb/$slug/edit'
+    | '/portal/$slug/kb/$articleSlug'
+    | '/portal/$slug/requests/$number'
+    | '/portal/$slug/requests/new'
+    | '/portal/$slug/kb'
+    | '/portal/$slug/requests'
+  id:
+    | '__root__'
+    | '/_auth-card'
+    | '/_public'
+    | '/admin'
+    | '/app'
+    | '/login'
+    | '/register'
+    | '/app/settings'
+    | '/portal/$slug'
+    | '/_auth-card/forgot-password'
+    | '/_auth-card/reset-password'
+    | '/_auth-card/verify-email'
+    | '/admin/audit'
+    | '/app/dashboard'
+    | '/app/inbox'
+    | '/app/notifications'
+    | '/dev/ui'
+    | '/rate/$token'
+    | '/_public/'
+    | '/admin/'
+    | '/app/'
+    | '/_auth-card/invite/$token'
+    | '/admin/orgs/$slug'
+    | '/app/kb/new'
+    | '/app/settings/account'
+    | '/app/settings/ai'
+    | '/app/settings/audit'
+    | '/app/settings/billing'
+    | '/app/settings/categories'
+    | '/app/settings/customers'
+    | '/app/settings/general'
+    | '/app/settings/members'
+    | '/app/settings/roles'
+    | '/app/settings/sla'
+    | '/app/tickets/$number'
+    | '/app/tickets/new'
+    | '/portal/$slug/account'
+    | '/admin/orgs/'
+    | '/app/kb/'
+    | '/app/settings/'
+    | '/portal/$slug/'
+    | '/app/kb/$slug/edit'
+    | '/portal/$slug/kb/$articleSlug'
+    | '/portal/$slug/requests/$number'
+    | '/portal/$slug/requests/new'
+    | '/portal/$slug/kb/'
+    | '/portal/$slug/requests/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AuthCardRouteRoute: typeof AuthCardRouteRouteWithChildren
+  PublicRouteRoute: typeof PublicRouteRouteWithChildren
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  AppRouteRoute: typeof AppRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
+  PortalSlugRouteRoute: typeof PortalSlugRouteRouteWithChildren
   DevUiRoute: typeof DevUiRoute
+  RateTokenRoute: typeof RateTokenRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_auth-card': {
+      id: '/_auth-card'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthCardRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_public': {
+      id: '/_public'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PublicRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth-card/forgot-password': {
+      id: '/_auth-card/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof AuthCardForgotPasswordRouteImport
+      parentRoute: typeof AuthCardRouteRoute
+    }
+    '/_auth-card/reset-password': {
+      id: '/_auth-card/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof AuthCardResetPasswordRouteImport
+      parentRoute: typeof AuthCardRouteRoute
+    }
+    '/_auth-card/verify-email': {
+      id: '/_auth-card/verify-email'
+      path: '/verify-email'
+      fullPath: '/verify-email'
+      preLoaderRoute: typeof AuthCardVerifyEmailRouteImport
+      parentRoute: typeof AuthCardRouteRoute
+    }
+    '/_public/': {
+      id: '/_public/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof PublicIndexRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/audit': {
+      id: '/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AdminAuditRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/dashboard': {
+      id: '/app/dashboard'
+      path: '/dashboard'
+      fullPath: '/app/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/inbox': {
+      id: '/app/inbox'
+      path: '/inbox'
+      fullPath: '/app/inbox'
+      preLoaderRoute: typeof AppInboxRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/notifications': {
+      id: '/app/notifications'
+      path: '/notifications'
+      fullPath: '/app/notifications'
+      preLoaderRoute: typeof AppNotificationsRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteRouteImport
+      parentRoute: typeof AppRouteRoute
     }
     '/dev/ui': {
       id: '/dev/ui'
@@ -65,12 +702,348 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevUiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portal/$slug': {
+      id: '/portal/$slug'
+      path: '/portal/$slug'
+      fullPath: '/portal/$slug'
+      preLoaderRoute: typeof PortalSlugRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rate/$token': {
+      id: '/rate/$token'
+      path: '/rate/$token'
+      fullPath: '/rate/$token'
+      preLoaderRoute: typeof RateTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth-card/invite/$token': {
+      id: '/_auth-card/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof AuthCardInviteTokenRouteImport
+      parentRoute: typeof AuthCardRouteRoute
+    }
+    '/admin/orgs/': {
+      id: '/admin/orgs/'
+      path: '/orgs'
+      fullPath: '/admin/orgs/'
+      preLoaderRoute: typeof AdminOrgsIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/orgs/$slug': {
+      id: '/admin/orgs/$slug'
+      path: '/orgs/$slug'
+      fullPath: '/admin/orgs/$slug'
+      preLoaderRoute: typeof AdminOrgsSlugRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/app/kb/': {
+      id: '/app/kb/'
+      path: '/kb'
+      fullPath: '/app/kb/'
+      preLoaderRoute: typeof AppKbIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/kb/new': {
+      id: '/app/kb/new'
+      path: '/kb/new'
+      fullPath: '/app/kb/new'
+      preLoaderRoute: typeof AppKbNewRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/settings/': {
+      id: '/app/settings/'
+      path: '/'
+      fullPath: '/app/settings/'
+      preLoaderRoute: typeof AppSettingsIndexRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/settings/account': {
+      id: '/app/settings/account'
+      path: '/account'
+      fullPath: '/app/settings/account'
+      preLoaderRoute: typeof AppSettingsAccountRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/settings/ai': {
+      id: '/app/settings/ai'
+      path: '/ai'
+      fullPath: '/app/settings/ai'
+      preLoaderRoute: typeof AppSettingsAiRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/settings/audit': {
+      id: '/app/settings/audit'
+      path: '/audit'
+      fullPath: '/app/settings/audit'
+      preLoaderRoute: typeof AppSettingsAuditRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/settings/billing': {
+      id: '/app/settings/billing'
+      path: '/billing'
+      fullPath: '/app/settings/billing'
+      preLoaderRoute: typeof AppSettingsBillingRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/settings/categories': {
+      id: '/app/settings/categories'
+      path: '/categories'
+      fullPath: '/app/settings/categories'
+      preLoaderRoute: typeof AppSettingsCategoriesRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/settings/customers': {
+      id: '/app/settings/customers'
+      path: '/customers'
+      fullPath: '/app/settings/customers'
+      preLoaderRoute: typeof AppSettingsCustomersRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/settings/general': {
+      id: '/app/settings/general'
+      path: '/general'
+      fullPath: '/app/settings/general'
+      preLoaderRoute: typeof AppSettingsGeneralRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/settings/members': {
+      id: '/app/settings/members'
+      path: '/members'
+      fullPath: '/app/settings/members'
+      preLoaderRoute: typeof AppSettingsMembersRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/settings/roles': {
+      id: '/app/settings/roles'
+      path: '/roles'
+      fullPath: '/app/settings/roles'
+      preLoaderRoute: typeof AppSettingsRolesRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/settings/sla': {
+      id: '/app/settings/sla'
+      path: '/sla'
+      fullPath: '/app/settings/sla'
+      preLoaderRoute: typeof AppSettingsSlaRouteImport
+      parentRoute: typeof AppSettingsRouteRoute
+    }
+    '/app/tickets/$number': {
+      id: '/app/tickets/$number'
+      path: '/tickets/$number'
+      fullPath: '/app/tickets/$number'
+      preLoaderRoute: typeof AppTicketsNumberRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/tickets/new': {
+      id: '/app/tickets/new'
+      path: '/tickets/new'
+      fullPath: '/app/tickets/new'
+      preLoaderRoute: typeof AppTicketsNewRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/portal/$slug/': {
+      id: '/portal/$slug/'
+      path: '/'
+      fullPath: '/portal/$slug/'
+      preLoaderRoute: typeof PortalSlugIndexRouteImport
+      parentRoute: typeof PortalSlugRouteRoute
+    }
+    '/portal/$slug/account': {
+      id: '/portal/$slug/account'
+      path: '/account'
+      fullPath: '/portal/$slug/account'
+      preLoaderRoute: typeof PortalSlugAccountRouteImport
+      parentRoute: typeof PortalSlugRouteRoute
+    }
+    '/app/kb/$slug/edit': {
+      id: '/app/kb/$slug/edit'
+      path: '/kb/$slug/edit'
+      fullPath: '/app/kb/$slug/edit'
+      preLoaderRoute: typeof AppKbSlugEditRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/portal/$slug/kb/': {
+      id: '/portal/$slug/kb/'
+      path: '/kb'
+      fullPath: '/portal/$slug/kb/'
+      preLoaderRoute: typeof PortalSlugKbIndexRouteImport
+      parentRoute: typeof PortalSlugRouteRoute
+    }
+    '/portal/$slug/kb/$articleSlug': {
+      id: '/portal/$slug/kb/$articleSlug'
+      path: '/kb/$articleSlug'
+      fullPath: '/portal/$slug/kb/$articleSlug'
+      preLoaderRoute: typeof PortalSlugKbArticleSlugRouteImport
+      parentRoute: typeof PortalSlugRouteRoute
+    }
+    '/portal/$slug/requests/': {
+      id: '/portal/$slug/requests/'
+      path: '/requests'
+      fullPath: '/portal/$slug/requests/'
+      preLoaderRoute: typeof PortalSlugRequestsIndexRouteImport
+      parentRoute: typeof PortalSlugRouteRoute
+    }
+    '/portal/$slug/requests/$number': {
+      id: '/portal/$slug/requests/$number'
+      path: '/requests/$number'
+      fullPath: '/portal/$slug/requests/$number'
+      preLoaderRoute: typeof PortalSlugRequestsNumberRouteImport
+      parentRoute: typeof PortalSlugRouteRoute
+    }
+    '/portal/$slug/requests/new': {
+      id: '/portal/$slug/requests/new'
+      path: '/requests/new'
+      fullPath: '/portal/$slug/requests/new'
+      preLoaderRoute: typeof PortalSlugRequestsNewRouteImport
+      parentRoute: typeof PortalSlugRouteRoute
+    }
   }
 }
 
+interface AuthCardRouteRouteChildren {
+  AuthCardForgotPasswordRoute: typeof AuthCardForgotPasswordRoute
+  AuthCardResetPasswordRoute: typeof AuthCardResetPasswordRoute
+  AuthCardVerifyEmailRoute: typeof AuthCardVerifyEmailRoute
+  AuthCardInviteTokenRoute: typeof AuthCardInviteTokenRoute
+}
+
+const AuthCardRouteRouteChildren: AuthCardRouteRouteChildren = {
+  AuthCardForgotPasswordRoute: AuthCardForgotPasswordRoute,
+  AuthCardResetPasswordRoute: AuthCardResetPasswordRoute,
+  AuthCardVerifyEmailRoute: AuthCardVerifyEmailRoute,
+  AuthCardInviteTokenRoute: AuthCardInviteTokenRoute,
+}
+
+const AuthCardRouteRouteWithChildren = AuthCardRouteRoute._addFileChildren(
+  AuthCardRouteRouteChildren,
+)
+
+interface PublicRouteRouteChildren {
+  PublicIndexRoute: typeof PublicIndexRoute
+}
+
+const PublicRouteRouteChildren: PublicRouteRouteChildren = {
+  PublicIndexRoute: PublicIndexRoute,
+}
+
+const PublicRouteRouteWithChildren = PublicRouteRoute._addFileChildren(
+  PublicRouteRouteChildren,
+)
+
+interface AdminRouteRouteChildren {
+  AdminAuditRoute: typeof AdminAuditRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminOrgsSlugRoute: typeof AdminOrgsSlugRoute
+  AdminOrgsIndexRoute: typeof AdminOrgsIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminAuditRoute: AdminAuditRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminOrgsSlugRoute: AdminOrgsSlugRoute,
+  AdminOrgsIndexRoute: AdminOrgsIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
+interface AppSettingsRouteRouteChildren {
+  AppSettingsAccountRoute: typeof AppSettingsAccountRoute
+  AppSettingsAiRoute: typeof AppSettingsAiRoute
+  AppSettingsAuditRoute: typeof AppSettingsAuditRoute
+  AppSettingsBillingRoute: typeof AppSettingsBillingRoute
+  AppSettingsCategoriesRoute: typeof AppSettingsCategoriesRoute
+  AppSettingsCustomersRoute: typeof AppSettingsCustomersRoute
+  AppSettingsGeneralRoute: typeof AppSettingsGeneralRoute
+  AppSettingsMembersRoute: typeof AppSettingsMembersRoute
+  AppSettingsRolesRoute: typeof AppSettingsRolesRoute
+  AppSettingsSlaRoute: typeof AppSettingsSlaRoute
+  AppSettingsIndexRoute: typeof AppSettingsIndexRoute
+}
+
+const AppSettingsRouteRouteChildren: AppSettingsRouteRouteChildren = {
+  AppSettingsAccountRoute: AppSettingsAccountRoute,
+  AppSettingsAiRoute: AppSettingsAiRoute,
+  AppSettingsAuditRoute: AppSettingsAuditRoute,
+  AppSettingsBillingRoute: AppSettingsBillingRoute,
+  AppSettingsCategoriesRoute: AppSettingsCategoriesRoute,
+  AppSettingsCustomersRoute: AppSettingsCustomersRoute,
+  AppSettingsGeneralRoute: AppSettingsGeneralRoute,
+  AppSettingsMembersRoute: AppSettingsMembersRoute,
+  AppSettingsRolesRoute: AppSettingsRolesRoute,
+  AppSettingsSlaRoute: AppSettingsSlaRoute,
+  AppSettingsIndexRoute: AppSettingsIndexRoute,
+}
+
+const AppSettingsRouteRouteWithChildren =
+  AppSettingsRouteRoute._addFileChildren(AppSettingsRouteRouteChildren)
+
+interface AppRouteRouteChildren {
+  AppSettingsRouteRoute: typeof AppSettingsRouteRouteWithChildren
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppInboxRoute: typeof AppInboxRoute
+  AppNotificationsRoute: typeof AppNotificationsRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppKbNewRoute: typeof AppKbNewRoute
+  AppTicketsNumberRoute: typeof AppTicketsNumberRoute
+  AppTicketsNewRoute: typeof AppTicketsNewRoute
+  AppKbIndexRoute: typeof AppKbIndexRoute
+  AppKbSlugEditRoute: typeof AppKbSlugEditRoute
+}
+
+const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppSettingsRouteRoute: AppSettingsRouteRouteWithChildren,
+  AppDashboardRoute: AppDashboardRoute,
+  AppInboxRoute: AppInboxRoute,
+  AppNotificationsRoute: AppNotificationsRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppKbNewRoute: AppKbNewRoute,
+  AppTicketsNumberRoute: AppTicketsNumberRoute,
+  AppTicketsNewRoute: AppTicketsNewRoute,
+  AppKbIndexRoute: AppKbIndexRoute,
+  AppKbSlugEditRoute: AppKbSlugEditRoute,
+}
+
+const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
+  AppRouteRouteChildren,
+)
+
+interface PortalSlugRouteRouteChildren {
+  PortalSlugAccountRoute: typeof PortalSlugAccountRoute
+  PortalSlugIndexRoute: typeof PortalSlugIndexRoute
+  PortalSlugKbArticleSlugRoute: typeof PortalSlugKbArticleSlugRoute
+  PortalSlugRequestsNumberRoute: typeof PortalSlugRequestsNumberRoute
+  PortalSlugRequestsNewRoute: typeof PortalSlugRequestsNewRoute
+  PortalSlugKbIndexRoute: typeof PortalSlugKbIndexRoute
+  PortalSlugRequestsIndexRoute: typeof PortalSlugRequestsIndexRoute
+}
+
+const PortalSlugRouteRouteChildren: PortalSlugRouteRouteChildren = {
+  PortalSlugAccountRoute: PortalSlugAccountRoute,
+  PortalSlugIndexRoute: PortalSlugIndexRoute,
+  PortalSlugKbArticleSlugRoute: PortalSlugKbArticleSlugRoute,
+  PortalSlugRequestsNumberRoute: PortalSlugRequestsNumberRoute,
+  PortalSlugRequestsNewRoute: PortalSlugRequestsNewRoute,
+  PortalSlugKbIndexRoute: PortalSlugKbIndexRoute,
+  PortalSlugRequestsIndexRoute: PortalSlugRequestsIndexRoute,
+}
+
+const PortalSlugRouteRouteWithChildren = PortalSlugRouteRoute._addFileChildren(
+  PortalSlugRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AuthCardRouteRoute: AuthCardRouteRouteWithChildren,
+  PublicRouteRoute: PublicRouteRouteWithChildren,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
+  AppRouteRoute: AppRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  PortalSlugRouteRoute: PortalSlugRouteRouteWithChildren,
   DevUiRoute: DevUiRoute,
+  RateTokenRoute: RateTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

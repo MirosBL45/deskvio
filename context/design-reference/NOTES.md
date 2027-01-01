@@ -572,11 +572,13 @@ Pravila iz dizajna:
 ```
 
 3. Na svetloj i tamnoj podlozi znak ostaje plav, a linija bela. Wordmark je `#2A2D34` na svetlom i `#FAFAF8` na tamnom (sidebar).
-4. Veličine:
-   1. landing header — znak 22 + wordmark 18;
-   2. sidebar — znak 22 + wordmark 18;
-   3. favicon — 16 (samo znak);
-   4. app ikonica — znak 30 na `#2A2D34` pločici 48 × 48, radius 11.
+4. Veličine (izmerene na ekranima; gde se tabla 02 razlikuje, važe ekrani):
+   1. landing header (03a) — znak 24 + wordmark 20;
+   2. sidebar (08a, 25a) i admin (33b) — znak 20 + wordmark 16;
+   3. auth stranice (04a) i landing footer — znak 22 + wordmark 18;
+   4. portal footer „Powered by" (07a, 16a) — znak 16 + wordmark 14;
+   5. favicon — 16 (samo znak);
+   6. app ikonica — znak 30 na `#2A2D34` pločici 48 × 48, radius 11.
 5. Pravila:
    1. slobodan prostor je pola visine znaka sa svake strane;
    2. minimalno 16px (lockup i sam znak);
@@ -592,6 +594,7 @@ Nije dizajnirano (rešava se u feature-u po postojećim obrascima, uz pitanje vl
 3. Poruka „Demo upload limit reached" (pogl. 27, stavka 8) i rate-limit (429) poruke van lockout-a.
 4. Potvrda brisanja tiketa. Postoji samo opšti confirm obrazac (01c) i brisanje članka (38e).
 5. Stranica registracije korisnika portala kao zaseban ekran. 05 pokriva oba puta registracije, a 07 je ulaz u portal.
+6. Otvoreno stanje org switcher-a, menija naloga i mobilnog „More". Odlučeno u 01-02 (overview pogl. 25.1).
 
 Interni linkovi su placeholder-i i u implementaciji postaju TanStack `Link` ka ruti iz indeksa:
 
@@ -616,7 +619,7 @@ Interni linkovi su placeholder-i i u implementaciji postaju TanStack `Link` ka r
    18. `PlatformOverview` / `PlatformOrgs` / `PlatformOrgDetail` / `PlatformAudit` → `/admin…`;
    19. `Impersonation` → pokretanje impersonacije.
 2. `#…` sidrišta su mrtvi linkovi:
-   1. `#mine`, `#kb`, `#inbox`, `#more`, `#settings`, `#analytics`, `#notifications`;
+   1. `#mine` (→ `/app/inbox?view=mine`), `#more` (→ bottom sheet), `#kb`, `#inbox`, `#settings`, `#analytics`, `#notifications`;
    2. `#customer`, `#TM-0988`…, `#PF-61`…;
    3. `#att1`, `#pdf`, `#*.png`;
    4. `#browse`, `#new-customer`, `#notification-settings`;

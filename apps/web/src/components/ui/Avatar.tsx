@@ -36,10 +36,12 @@ interface IAvatarProps {
   src?: string | null;
   size?: AvatarSizeType;
   presence?: PresenceType;
+  /** Background the avatar sits on: the ring around the presence dot blends into it */
+  on?: 'light' | 'dark';
   className?: string;
 }
 
-export function Avatar({ name, src, size = 32, presence, className }: IAvatarProps) {
+export function Avatar({ name, src, size = 32, presence, on = 'light', className }: IAvatarProps) {
   const { t } = useTranslation();
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const initials = getInitials(name);
@@ -73,7 +75,8 @@ export function Avatar({ name, src, size = 32, presence, className }: IAvatarPro
       {presence && (
         <span
           className={cn(
-            'absolute -right-px -bottom-px size-2.5 rounded-full border-2 border-surface bg-clip-padding',
+            'absolute -right-px -bottom-px size-2.5 rounded-full border-2 bg-clip-padding',
+            on === 'light' ? 'border-surface' : 'border-sidebar',
             PRESENCE_CLASSES[presence],
           )}
         />

@@ -50,6 +50,19 @@ export const common: TranslationOfType<typeof enCommon> = {
     AWAY: 'Na pauzi',
     OFFLINE: 'Van mreže',
   },
+  role: {
+    AGENT: 'Agent',
+    SUPERVISOR: 'Supervizor',
+    ADMIN: 'Admin',
+    SUPER_ADMIN: 'Super Admin',
+  },
+  shell: {
+    accountMenu: 'Meni naloga: {{name}}',
+    accountSettings: 'Podešavanja naloga',
+    logOut: 'Odjavi se',
+    mainNavigation: 'Glavna navigacija',
+    more: 'Više',
+  },
   toast: {
     region: 'Obaveštenja',
   },

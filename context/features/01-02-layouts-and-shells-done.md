@@ -6,13 +6,14 @@ Faza 1, fajl 2/3 — grana `phase/01-ui-and-layouts`. Tri layout-a sa navigacijo
 
 ## Zahtevi
 
-1. **AppShell** (`/app/*`, dizajn 08a–09d): sidebar na desktopu (logo, org switcher sa planom, navigacija sa brojačima, korisnik + presence na dnu), top bar (globalna pretraga — samo UI, EN/SR, zvonce sa bedžom, avatar); mobilni: top bar + navigacija kako je u dizajnu (drawer ili bottom bar — 1:1).
+1. **AppShell** (`/app/*`, dizajn 08a–09d): sidebar na desktopu (logo, org switcher sa planom, navigacija sa brojačima, korisnik + presence na dnu), top bar (globalna pretraga — samo UI, EN/SR, zvonce sa bedžom, avatar); mobilni: top bar + donja traka sa 4 stavke (1:1); „More" otvara bottom sheet (baza znanja, podešavanja, org switcher, EN/SR, nalog i odjava). „My tickets" vodi na `/app/inbox?view=mine`.
 2. Navigacija je opisana podacima (stavka: ruta, ikonica, i18n ključ, potrebna permisija) — filtriranje po permisiji se dodaje u 03-01; sada sve vidljivo.
-3. **PortalShell** (`/portal/$slug/*`, dizajn 07, 16): zaglavlje sa logom i nazivom organizacije (placeholder), linkovi (Help center, My requests), EN/SR, nalog; footer „Powered by Deskvio".
-4. **PublicLayout** (landing i auth stranice, dizajn 03, 04): header (logo, Features, Pricing, Log in, „Try the live demo") i footer; auth stranice imaju svoj centrirani layout prema 04–06.
+3. **PortalShell** (`/portal/$slug/*`, dizajn 07, 16): zaglavlje sa logom i nazivom organizacije (placeholder), linkovi (Home, My requests, Help articles, „Submit a request"), EN/SR, nalog; footer „Powered by Deskvio".
+4. **PublicLayout** (landing i auth stranice, dizajn 03, 04): header (logo, Features, Pricing, Demo roles, Log in, „Try the live demo") i footer; auth stranice imaju svoj centrirani layout prema 04–06.
 5. **AdminShell** (`/admin/*`, dizajn 33): isti AppShell obrazac sa vizuelno istaknutom trakom „Platform admin".
 6. Prazne stranice (naslov iz i18n) za sve rute iz overview pogl. 25.1, da navigacija radi.
 7. Aktivna ruta označena u navigaciji; `aria-current="page"`.
+8. Meni podešavanja (dizajn 25a/25b): leva kolona na desktopu, na mobilnom lista na `/app/settings` → detalj; samo stavke koje imaju rutu u 25.1.
 
 ## Testiranje
 
@@ -26,5 +27,5 @@ Faza 1, fajl 2/3 — grana `phase/01-ui-and-layouts`. Tri layout-a sa navigacijo
 
 ## Reference
 
-1. Dizajn: 07a/b, 08a/b, 09c, 16a/b, 33a/b, 39a
+1. Dizajn: 03a/b, 04a/b, 05, 06, 07a/b, 08a/b, 09c, 16a/b, 20a, 25a/b, 33a/b, 39a
 2. @context/project-overview.md (pogl. 24, 25.1)

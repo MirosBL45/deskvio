@@ -8,9 +8,9 @@ Faza 7, fajl 3/3 — grana `phase/07-analytics-and-settings`. Opšta podešavanj
 
 1. `GET/PATCH /orgs/current` (`settings:manage`): naziv, slug portala (provera jedinstvenosti, upozorenje da stari linkovi prestaju da rade), logo (upload kao avatar, ključ `logos/{orgId}/…`), podrazumevani jezik, vremenska zona (samo prikaz) + audit.
 2. Kategorije i tagovi: CRUD (`settings:manage`), jedinstven naziv po org, brisanje kategorije koja je u upotrebi → tiketi ostaju bez kategorije (potvrda u UI-ju) + audit.
-3. UI podešavanja (dizajn 25): navigacija podešavanja (leva kolona na desktopu, lista → detalj na mobilnom, 25b), `/app/settings/general` (25a/c), `/app/settings/categories` (29a/b), `/app/settings/roles` (27a/b — matrica iz `shared/permissions.ts`, samo čitanje).
+3. UI podešavanja (dizajn 25; meni podešavanja i `/app/settings` postoje od 01-02): podaci ispod naziva stavki u mobilnoj listi (25b), `/app/settings/general` (25a/c), `/app/settings/categories` (29a/b), `/app/settings/roles` (27a/b — matrica iz `shared/permissions.ts`, samo čitanje).
 4. Toast „Settings saved" (38c/d).
-5. Navigacija podešavanja prikazuje samo stavke za koje korisnik ima permisiju.
+5. Meni podešavanja prikazuje samo stavke za koje korisnik ima permisiju (filtriranje postoji od 03-01 — ovde samo proveriti).
 
 ## Testiranje
 

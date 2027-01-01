@@ -2,7 +2,7 @@
 
 ## Pregled
 
-Faza 10, fajl 2/3 — grana `phase/10-quality-and-launch`. Produkcija: API u Docker-u na Railway/Render, web na Vercel-u, Neon, Upstash, R2. **Korak po korak** za vlasnika. Pre početka proveriti `todo.md` (domen, Resend, hosting).
+Faza 10, fajl 2/3 — grana `phase/10-quality-and-launch`. Produkcija: API u Docker-u na Railway/Render, web na Vercel-u, Neon, Upstash, R2. **Korak po korak** za vlasnika. Pre početka proveriti `todo.md` (domen, Resend, hosting, globalna pretraga).
 
 ## Zahtevi
 
@@ -31,4 +31,4 @@ Faza 10, fajl 2/3 — grana `phase/10-quality-and-launch`. Produkcija: API u Doc
 ## Reference
 
 1. @context/project-overview.md (pogl. 28.1, 30)
-2. @context/todo.md (stavke 3, 4)
+2. @context/todo.md (stavke 3, 4, 5)

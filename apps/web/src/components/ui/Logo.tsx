@@ -20,20 +20,32 @@ export function LogoMark({ className, ...props }: ComponentProps<'svg'>) {
   );
 }
 
+export type LogoSizeType = 'xs' | 'sm' | 'md' | 'lg';
+
+/** Mark and wordmark in px: 16/14, 20/16, 22/18, 24/20 */
+const SIZE_CLASSES: Record<LogoSizeType, { mark: string; wordmark: string }> = {
+  xs: { mark: 'size-4', wordmark: 'text-control font-semibold' },
+  sm: { mark: 'size-5', wordmark: 'text-body-lg font-semibold' },
+  md: { mark: 'size-5.5', wordmark: 'text-section-title' },
+  lg: { mark: 'size-6', wordmark: 'text-heading-sm' },
+};
+
 interface ILogoProps {
   /** Background the logo sits on: only the wordmark changes color */
   on?: 'light' | 'dark';
+  size?: LogoSizeType;
   className?: string;
 }
 
-export function Logo({ on = 'light', className }: ILogoProps) {
+export function Logo({ on = 'light', size = 'md', className }: ILogoProps) {
   return (
     // `flex w-fit` and not `inline-flex`: an inline box gets extra space below it from the line height
     <span className={cn('flex w-fit items-center gap-1.75', className)}>
-      <LogoMark aria-hidden="true" />
+      <LogoMark aria-hidden="true" className={SIZE_CLASSES[size].mark} />
       <span
         className={cn(
-          'text-section-title leading-none tracking-wordmark',
+          SIZE_CLASSES[size].wordmark,
+          'leading-none tracking-wordmark',
           on === 'light' ? 'text-foreground' : 'text-surface',
         )}
       >

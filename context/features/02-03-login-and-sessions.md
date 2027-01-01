@@ -17,7 +17,9 @@ Faza 2, fajl 3/4 — grana `phase/02-auth`. Srce auth-a: JWT access token, refre
    1. `/login` (dizajn 04): email + lozinka, link na reset; dugme „Continue with Google" i „Demo access" blok su samo UI dok ne stignu 03-04 i 09-03;
    2. API klijent: pri `AUTH_TOKEN_EXPIRED` jedan refresh, pa ponovljen zahtev; paralelni zahtevi čekaju isti refresh; neuspeh → odjava i `/login`;
    3. `useMe()` hook (TanStack Query) kao izvor stanja prijave; zaštita `/app` i `/portal/$slug/requests` ruta u `beforeLoad`;
-   4. posle logina: staff → `/app/inbox`, korisnik → portal njegove organizacije.
+   4. posle logina: staff → `/app/inbox`, korisnik → portal njegove organizacije;
+   5. „Log out" u meniju naloga i u mobilnom „More" sheet-u (01-02, do sada samo link na `/login`) poziva `POST /auth/logout`;
+   6. placeholder korisnici iz 01-02 (app, portal, admin) se uklanjaju; ime, rola i aktivna organizacija dolaze iz `useMe()`.
 
 ## Testiranje
 

@@ -12,7 +12,7 @@ Faza 3, fajl 3/5 — grana `phase/03-tenancy-and-roles`. Admin poziva staff i ko
 4. `GET /members`, `PATCH /members/:id { role }`, `DELETE /members/:id` — admin ne može da ukloni ili degradira **poslednjeg** admina (`LAST_ADMIN`); uklanjanje opoziva sesije tog korisnika za tu org (članstvo se ionako proverava pri svakom zahtevu).
 5. `GET /customers` (pretraga, paginacija), `PATCH /customers/:id { status: BLOCKED|ACTIVE }` (`customers:manage`); blokiran korisnik ne može da se prijavi na portal te organizacije.
 6. Sve akcije u audit log (03-02).
-7. UI: `/app/settings/members` (dizajn 26a/b), modal/stranica pozivanja (26c/d), korisnici (26e/f), potvrda uklanjanja (26g/h), `/invite/$token` stranica (dizajn 06 — prihvatanje pozivnice).
+7. UI: `/app/settings/members` (dizajn 26a/b), modal/stranica pozivanja (26c/d), korisnici `/app/settings/customers` (26e/f — tab „Customers" pored „Team", bez svoje stavke u meniju podešavanja), potvrda uklanjanja (26g/h), `/invite/$token` stranica (dizajn 06 — prihvatanje pozivnice).
 
 ## Testiranje
 

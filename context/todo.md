@@ -45,3 +45,19 @@ Zadaci koji su svesno odloženi i čekaju svoj trenutak. Pravila za AI asistenta
 **Zašto:** bez verifikovanog domena Resend šalje mejlove samo na adresu vlasnika naloga — regruter ne bi dobio verifikacioni mejl. Demo nalozi to zaobilaze (verifikovani su), ali prava registracija ne.
 
 **Kako:** DNS zapisi (SPF, DKIM) kod registrara domena, korak po korak; `EMAIL_FROM=noreply@getdeskvio.com`.
+
+## 5. Globalna pretraga u top baru
+
+**Zapisano:** petak, 01.01.2027. (učitavanje feature-a 01-02)
+
+**Okidač:** pre početka feature-a 10-02 (deploy). Može i ranije, čim je faza 6 gotova, jer tada postoje i tiketi, i korisnici, i članci.
+
+**Zašto:** polje je u dizajnu (app: „Search tickets, customers, articles"; admin: „Search organizations, people, tickets"), pa ga 01-02 pravi kao UI bez funkcije. Nijedan kasniji feature ga ne povezuje. U demou bi regruter kucao u polje koje ne radi ništa.
+
+**Kako:** vlasnik bira jednu od tri opcije:
+
+1. **Pretraga samo tiketa (predlog):** Enter otvara inbox sa pretragom po naslovu, koju `GET /tickets` ima od 04-01. Tekst u polju se menja u „Search tickets", a na mobilnom se vraća ikonica iz 08b. Najmanje posla, ali ne nalazi korisnike ni članke.
+2. **Puna pretraga po dizajnu:** nov endpoint za tikete, korisnike i članke (ograničen na `orgId` i na permisije korisnika), padajući rezultati, indeksi i testovi. Obim zasebnog feature-a.
+3. **Uklanjanje:** brišu se polje i prečica `/`. Odstupa od dizajna, ali ništa ne obećava.
+
+Za admin polje se odlučuje posebno: `/admin/orgs` već ima svoju pretragu (09-01), a Super Admin ne sme da vidi sadržaj tiketa, pa tekst iz dizajna ne može da ostane.

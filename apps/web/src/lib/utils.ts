@@ -9,7 +9,9 @@ export const cn = createCn({
           text: [
             'display',
             'heading-xl',
+            'heading-lg',
             'page-title',
+            'heading-sm',
             'section-title',
             'subsection',
             'sheet-title',

@@ -75,3 +75,7 @@ Feature je pretežno frontend; na backend-u su bile dve male izmene, a prvi put 
 ### Četvrtak, 31.12.2026. | 16:08 — Faza 1, 1/3: UI primitivi i logo
 
 Bez backend promena.
+
+### Petak, 01.01.2027. | 20:27 — Faza 1, 2/3: Layouti — app, portal, javni deo i admin
+
+Bez backend promena.

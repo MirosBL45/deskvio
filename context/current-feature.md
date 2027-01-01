@@ -1,4 +1,4 @@
-# Current Feature: UI primitivi i logo
+# Current Feature: Layouti — app, portal, javni deo i admin
 
 ## Status
 
@@ -7,63 +7,69 @@ Completed
 ## Faza i grana
 
 <!-- npr. Faza 0, 1/5 — grana phase/00-setup -->
-Faza 1, 1/3 — grana phase/01-ui-and-layouts
+Faza 1, 2/3 — grana phase/01-ui-and-layouts
 
 ## Goals
 
-1. **Logo:** `Logo` komponenta (znak + wordmark „deskvio") iz SVG-a u `NOTES.md`; varijante za svetlu i tamnu podlogu i samo znak; favicon iz znaka.
-2. **Primitivi** prema ekranima 01a–01d:
-   1. Button — primary, secondary, ghost, destructive, link; sm/md/lg; icon; disabled i loading;
-   2. Input, Textarea, Select, Checkbox, Radio, Switch;
-   3. Field — labela + hint + greška;
-   4. Badge — status tiketa, prioritet, SLA (on track / at risk / breached), plan;
-   5. Avatar — inicijali, slika, presence tačka, grupa avatara;
-   6. Tabs, Segmented control (EN/SR), Chip, Kbd.
-3. **shadcn komponente** (samo potrebne): Dialog, Sheet, DropdownMenu, Popover, Tooltip, Select, Tabs, Toast/Sonner, AlertDialog — stilizovane našim tokenima, touch mete ≥ 44px na mobilnom.
-4. **Prikaz podataka:** Table (zaglavlje, red, hover, selektovan red), Pagination/„Load more", EmptyState, Skeleton, ErrorState sa „Retry".
-5. **Stilovi za tiket** iz 01d: AI blok (tiha ikonica + labela), interna beleška (amber tint + „Internal"), sistemski događaj u threadu.
-6. **Mapa statusa i prioriteta** → boja i i18n labela na jednom mestu (statusi i prioriteti iz `packages/shared`).
-7. **Privremena dev stranica `/dev/ui`** (samo u dev buildu, briše se u 10-03) sa svim varijantama i stanjima, za vizuelnu proveru.
+1. **AppShell** (`/app/*`, dizajn 08a–09d):
+   1. desktop, sidebar: logo, org switcher sa planom, navigacija sa brojačima, korisnik i presence na dnu;
+   2. desktop, top bar: globalna pretraga (samo UI), EN/SR, zvonce sa bedžom, avatar;
+   3. mobilni: top bar i donja traka sa 4 stavke (dizajn nema drawer); „More" otvara bottom sheet.
+2. **Navigacija opisana podacima:** ruta, ikonica, i18n ključ i potrebna permisija. Filtriranje po permisiji stiže u 03-01, a sada se sve vidi.
+3. **Meni podešavanja** (dizajn 25a/25b): leva kolona na desktopu, a na mobilnom lista na `/app/settings` koja vodi na detalj.
+4. **PortalShell** (`/portal/$slug/*`, dizajn 07 i 16): zaglavlje sa logom i nazivom organizacije (placeholder), linkovi (Home, My requests, Help articles, „Submit a request"), EN/SR, nalog; footer „Powered by Deskvio".
+5. **PublicLayout** (dizajn 03): header (logo, Features, Pricing, Demo roles, Log in, „Try the live demo") i footer. Auth stranice imaju svoj layout prema 04–06.
+6. **AdminShell** (`/admin/*`, dizajn 33): isti obrazac kao AppShell, sa istaknutom trakom „Platform admin".
+7. **Prazne stranice** (naslov iz i18n) za svih 38 ruta iz overview pogl. 25.1, da navigacija radi.
+8. **Aktivna ruta** je označena u navigaciji, uz `aria-current="page"`.
 
 ## Notes
 
-1. Bez poslovne logike i bez backend promena.
-2. Polazno stanje iz 00-05: svi tokeni su u `globals.css`, shadcn/ui je podešen (Radix varijanta), a nijedna komponenta još nije dodata. Podrazumevane Tailwind boje, radijusi, senke i `sm` breakpoint su uklonjeni, pa se klase preuzetih shadcn komponenti moraju prilagoditi našim tokenima.
-3. **Odluke vlasnika (31.12.2026.):**
-   1. **Radijus 8px** (ikonice-pločice, thumbnail priloga, radio kartica, callout): uvodi se token `radius-tile`.
-   2. **Izabrano i nepročitano se razlikuju:** izabrano ostaje `selected` (`#E8EDFC`), a nepročitano dobija nove tokene: blago ljubičastu pozadinu `unread` (`#F1E6FA`; `#F1F4FD` iz dizajna je bila previše slična izabranoj, promenjeno posle pregleda stranice) i traku uz levu ivicu `unread-border` (`#9FB0E0`), uz plavu tačku iz dizajna. Trake nema u dizajnu, dodaje se po odluci vlasnika. `#9FB0E0` se ne koristi kao pozadina, jer sivi tekst na njoj ima kontrast 2.80:1. U tabeli tiketa nepročitan red ostaje kao u 01d: bez pozadine, samo tačka i podebljan tekst.
-   3. **Statusi i prioriteti u `packages/shared`:** spec ih koristi odatle, ali ih uvodi tek 04-01. Sada se dodaju samo liste vrednosti i tipovi, a prelazi statusa ostaju za 04-01. SLA stanja i plan ostaju u web komponentama do 05-04 i 03-01.
-   4. **Ikonice:** shadcn podrazumeva `lucide-react` (još nije instaliran), a dizajn ima svoje SVG ikonice (16px, stroke 1.5). Koriste se ikonice iz dizajna kao mali sopstveni skup, bez lucide zavisnosti. Razlog je izgled 1:1, a ne brzina (50 ikonica: 1.7 kB naspram 5.7 kB gzip).
-   5. **Select:** dizajn crta native `select`, a spec ga navodi i kao primitiv i kao shadcn komponentu. Pravi se jedna komponenta, shadcn (Radix) Select, sa izgledom iz 01b. Razlog je isti izgled liste na svim uređajima; cena je oko 7.6 kB gzip. Stavke liste na mobilnom su ≥ 44px.
-   6. **Tekst na `/dev/ui`:** labele samih komponenti idu kroz i18n, a naslovi i primeri na dev stranici su samo na engleskom (odobren izuzetak), jer ne ulaze u produkciju i brišu se u 10-03.
-   7. **Tekst u poljima:** input, textarea i select imaju 16px na mobilnom, a 14px od `md` naviše. Dizajn svuda ima 14px, ali iOS Safari zumira stranicu kad fokus dobije polje sa tekstom manjim od 16px.
-4. Kroz Context7 proveriti: shadcn/ui komponente (Radix varijanta, Tailwind v4), Sonner i kako TanStack Router izostavlja rutu iz produkcije. Verzije se pinuju tačno.
-5. `/dev/ui` ne sme da uđe u produkcioni bundle. Generisano stablo ruta je u git-u, pa produkcioni build ne sme da ga menja.
-6. Visine kontrola su u `NOTES.md`, odeljak 8. Gde beleške za mobilni navode 40px (malo dugme, čipovi pogleda), važi strože pravilo iz spec-a: ≥ 44px. Checkbox (16px) i switch (34 × 20) zadržavaju izgled, a touch meta se širi kroz labelu ili red.
-7. Tabs, Select i Toast se prave po jednom: shadcn komponenta je naš primitiv, bez duplikata. Postojeći prekidač EN/SR prelazi na Segmented control.
-8. Pravila iz dizajna:
-   1. bez fiksnih širina na dugmadi, tabovima i zaglavljima (srpski je 20–30% duži);
-   2. ikonično dugme uvek ima `aria-label` i tooltip;
-   3. greška polja zamenjuje hint; loading zadržava širinu dugmeta;
-   4. toast je dole desno na desktopu, a gore na mobilnom;
-   5. modal ide na pun ekran na mobilnom, osim confirm dijaloga;
-   6. boja nikad nije jedini znak: status ima tačku, prioritet stubiće, SLA sat, uvek uz labelu.
-9. Kontrast (izračunat iz tokena): tekst bedževa, avatara, beleške i dugmadi prolazi AA. Ograničenja:
-   1. `placeholder` samo na `surface` (na `background` je 4.22:1);
-   2. ivica checkbox-a, radio-a i switch-a (`border-strong`) samo na `surface` (na `background` je 2.72:1);
-   3. amber ikonica (High, at risk) uvek uz tekst, jer sama ima 2.34:1.
-10. Postoji u 01a–01d, a spec ga ne traži, pa se **ne pravi** sada: kalendar, traka „Marko and Stefan are viewing", indikator kucanja, stavke sidebar-a (01-02), kompozer, streaming kursor, predlog trijaže, „Seen by" i prečice na tastaturi (`Kbd` je samo prikaz).
-11. Sav tekst u komponentama kroz i18n (i skriveni tekst u shadcn komponentama, npr. „Close"); bez hex vrednosti u klasama, bez `dark:` varijanti i bez inline `style`-a.
-12. Testiranje:
-    1. `/dev/ui` uporediti sa 01a–01d i 02 (logo): 1:1 boje, radijusi, visine i razmaci.
-    2. Tastatura: fokus vidljiv (2px ring + offset) na svim interaktivnim elementima.
-    3. Kontrast AA za sve varijante, proveren alatom u browseru.
-    4. Mobilni (390px): komponente ne pucaju, touch mete ≥ 44px.
-    5. Unit testovi samo za čistu logiku (npr. inicijali), ne za komponente.
+1. Samo placeholder podaci: bez API poziva, bez zaštite ruta i bez backend promena. Pravi korisnik stiže u 02-03, a permisije i rad org switcher-a u 03-01.
+2. **Odluke vlasnika (petak, 01.01.2027.):**
+   1. **„More" na mobilnom** je bottom sheet: baza znanja, podešavanja, org switcher, EN/SR, nalog i odjava. Mobilni app te stavke nema na drugom mestu. U dizajnu „More" na ekranima podešavanja vodi na listu 25b, a na ostalim ekranima je mrtav link; do liste se sada stiže iz sheet-a.
+   2. **„My tickets"** vodi na `/app/inbox?view=mine`, bez posebne rute, jer 04-03 drži poglede u URL-u.
+   3. **Meni podešavanja** se pravi sada, sa rutom `/app/settings`, a ne u 07-03, jer stranice podešavanja stižu već od faze 3.
+   4. **Org switcher** prikazuje tri demo organizacije sa kvačicom na aktivnoj; do 03-01 izbor samo zatvara meni. **Meni naloga** ima „Account settings" i „Log out" (do 02-03 vodi na `/login`).
+   5. **Linkovi iz dizajna** koje spec nije navodio se prave: portal „Home" i „Submit a request", landing „Demo roles".
+   6. **Globalna pretraga** je sada samo polje na desktopu, bez ikonice na mobilnom; dalje u `todo.md`, stavka 5.
+3. Mere iz dizajna:
+   1. sidebar 232px, org switcher 36px, stavka 34px; top bar 56px; donja traka 64px;
+   2. portal: zaglavlje 64px, sadržaj do 1040px (gost u 07 do 1120px); landing: header 64px, sadržaj do 1264px;
+   3. traka „Platform admin": najmanje 32px, `violet`; na mobilnom samo naziv, bez opisa i linka „Back to my workspace";
+   4. prelaz na mobilni je `md` (721px).
+4. Mobilni top bar zavisi od stranice (naslov, dugme nazad, akcije), a detalj tiketa (09c) nema ni njega ni donju traku. Zato svaka ruta sama opisuje svoj mobilni okvir.
+5. Portal ima dva zaglavlja: gost (07: baza znanja i EN/SR) i prijavljen korisnik (16: puna navigacija i donja traka). `/rate/$token` koristi zaglavlje portala bez navigacije (20a).
+6. Auth okviri se razlikuju: login je podeljen ekran (04), registracija ima header bez linije (05), a ostale stranice header sa linijom i centriranu karticu (06). Tamni „Demo access" panel na login-u stiže u 02-03.
+7. Plan za sitnice koje spec ne određuje:
+   1. placeholder korisnik je Jelena Ilić (Admin, Taskmint, Pro), jer se vidi cela navigacija; portal Laura Bennett, admin Nikola Stojanović; sve na jednom mestu, da se lako ukloni;
+   2. `/app` preusmerava na `/app/inbox`;
+   3. zvonce do 05-02 vodi na `/app/notifications`;
+   4. u `packages/shared` ide samo lista naziva permisija, a mapa rola → permisije ostaje za 03-01;
+   5. veličina logotipa po ekranima (znak/wordmark): sidebar 20/16, landing header 24/20, auth i landing footer 22/18, portal footer 16/14;
+   6. „Settings" u sidebar-u vodi na `/app/settings/general` (kao u 25a), a na mobilnom iz „More" na `/app/settings`;
+   7. meni podešavanja nema „Customers", jer je to u dizajnu tab pored „Team" na stranici članova (26a/26e);
+   8. „More" u AdminShell-u je isti sheet sa manje stavki: „Back to my workspace", EN/SR i odjava, jer ih mobilni admin nema na drugom mestu.
+8. Iz 01-01 i dalje važi:
+   1. toast se postavlja po zoni (app, admin, portal), da ga landing ne učitava;
+   2. ikonice su iz sopstvenog skupa, a nove se dodaju iz dizajna;
+   3. ikonično dugme ima `aria-label` i tooltip; touch mete na mobilnom ≥ 44px; tekst u poljima 16px na mobilnom;
+   4. bez fiksnih širina (srpski je 20–30% duži), bez hex vrednosti u klasama i bez inline `style`-a; sav tekst kroz i18n.
+9. Postoji u dizajnu, a **ne pravi se** sada:
+   1. bez rute u 25.1: „Platform settings", „Notifications" u podešavanjima, Privacy i Terms;
+   2. kasniji feature-i: demo oznaka i prekidač role (39a, 09-03), dropdown notifikacija (05-02), traka impersonacije (09-02);
+   3. sadržaj landing-a i dizajn stranica 404/403/500 (01-03). Do tada ostaju privremena 404 stranica i prikaz stanja API-ja na početnoj.
+10. Kroz Context7 proveriti za TanStack Router: layout rute (sa putanjom i bez nje), podatke po ruti, `aria-current` i aktivno stanje linka (i kad zavisi od search params), deljenje koda po layout-u.
+11. Testiranje:
+    1. Sve rute iz 25.1 se otvaraju u odgovarajućem layout-u, na EN i SR.
+    2. Desktop i mobilni prema dizajnu (1440 i 390); bez horizontalnog skrola na 360px, i na srpskom.
+    3. Tastatura: navigacija, org switcher i meni naloga rade bez miša; „More" sheet se zatvara posle izbora.
+    4. Build: landing i portal ne učitavaju kod AppShell-a; izmeriti veličinu po zoni.
+    5. Unit testovi samo za čistu logiku navigacije (npr. aktivna stavka).
     6. Build, lint, typecheck, testovi i format prolaze.
-13. Šta naučiti: kako shadcn „vendoruje" komponente u projekat (kod je naš) i zašto se mapiraju na tokene umesto da imaju svoje boje.
-14. Reference: dizajn 01a, 01b, 01c, 01d, 02; overview pogl. 11.1, 12 i 26; `NOTES.md`, odeljci 5–10.
-15. Iz `todo.md` nijedan odloženi zadatak nema okidač u ovom feature-u.
+12. Šta naučiti: layout rute u TanStack Router-u (zajednički okvir za grupu ruta) i zašto se zone (public/portal/app/admin) dele na posebne chunk-ove.
+13. Reference: dizajn 03a/b, 04a/b, 05, 06, 07a/b, 08a/b, 09c, 16a/b, 20a, 25a/b, 33a/b, 39a; overview pogl. 7.2, 24 i 25.1; `NOTES.md`, odeljci 7–11.
+14. Iz `todo.md` nijedan odloženi zadatak nema okidač u ovom feature-u; globalna pretraga (stavka 5) čeka 10-02.
 
 ## History
 
@@ -151,3 +157,22 @@ Bez naziva fajlova u tekstu. -->
 10. Dodato je 12 testova, ukupno 61.
 11. Provereno: vlasnik je pregledao stranicu u browseru; automatski su u Chrome-u provereni mere i boje prema dizajnu, tastatura i fokus, kontrast, touch mete, oba jezika i prikaz na 390px. Na pravom telefonu i u Safari-ju nije provereno. Build, lint, typecheck i testovi prolaze.
 12. Za 01-02 zapamćeno: toast se postavlja jednom po layout-u zone, da ga landing ne učitava.
+
+### Petak, 01.01.2027. | 20:27 — Layouti: app, portal, javni deo i admin (Faza 1, 2/3)
+
+1. Svaka zona ima svoj layout:
+   1. radni prostor i admin dele isti okvir: sidebar i top bar na desktopu, donja traka i „More" sheet na mobilnom; admin ima i ljubičastu traku „Platform admin";
+   2. portal ima zaglavlje za gosta i za prijavljenog korisnika, a stranica ocene samo naziv organizacije i jezik;
+   3. landing ima header sa menijem i footer, a auth stranice tri okvira (podeljen ekran, široki, kartica).
+2. Napravljene su prazne stranice za svih 38 ruta iz overview-a, na en i sr. Nepostojeća adresa unutar zone zadržava njen layout.
+3. Navigacija je opisana podacima, zajedno sa potrebnom permisijom; filtriranje stiže u 03-01. U deljenom paketu je za sada samo lista naziva permisija.
+4. Meni podešavanja je leva kolona na desktopu, a na mobilnom posebna lista.
+5. Ljudi, organizacije i brojači su placeholder podaci na jednom mestu, da se lako uklone u 02-03, 03-01 i 04-03. Rute još nisu zaštićene.
+6. Odluke vlasnika sa početka feature-a (sheet „More", „My tickets" kao pogled inbox-a, meni podešavanja odmah, globalna pretraga samo kao polje) upisane su u overview, naredne feature-e i odložene zadatke.
+7. Odstupanja od dizajna i pravila, prihvaćena na review-u:
+   1. „Submit a request" je između 721 i 860px samo ikonica bez tooltip-a, jer bi Radix tooltip portalu dodao oko 23 kB (gzip); tooltip nemaju ni ikonice koje postoje samo na mobilnom;
+   2. „Settings" na desktopu vodi na listu podešavanja, koja odmah preusmerava na „General".
+8. Landing i portal ne učitavaju kod radnog prostora. JS po zoni (gzip): landing 183 kB, login 170 kB, portal 188 kB, app 232 kB, admin 231 kB. Prevodi svih zona su u glavnom bundle-u (novi oko 2.6 kB).
+9. Dodato je 25 testova za aktivnu stavku navigacije, ukupno 86.
+10. Provereno: vlasnik je pregledao stranice u browseru. Automatski je u Chrome-u provereno 490 prikaza (sve rute, en i sr, od 360 do 1440px), tastatura, fokus, „More" sheet i vraćanje skrola. Na pravom telefonu i u Safari-ju nije provereno. Build, lint, typecheck, testovi i format prolaze.
+11. Za 09-01 zapamćeno: link „Back to my workspace" iz dizajna nema smisla za Super Admina, jer nije član nijedne organizacije; predlog je da se ukloni.

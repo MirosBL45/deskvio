@@ -54,6 +54,31 @@ export function BellIcon(props: IconPropsType) {
   );
 }
 
+export function BookIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M3 12.8V3.5A1.5 1.5 0 0 1 4.5 2H13v9.5H4.5A1.5 1.5 0 0 0 3 13a1.5 1.5 0 0 0 1.5 1.5H13" />
+    </Icon>
+  );
+}
+
+export function BuildingIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="2.5" width="10" height="11" rx="1" />
+      <path d="M6 5.5h1M9 5.5h1M6 8h1M9 8h1M7 13.5v-2.5h2v2.5" />
+    </Icon>
+  );
+}
+
+export function ChartIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 13.5h11M4.5 11V8.5M8 11V4.5M11.5 11V7" />
+    </Icon>
+  );
+}
+
 export function CheckIcon(props: IconPropsType) {
   return (
     <Icon {...props}>
@@ -95,6 +120,14 @@ export function ChevronRightIcon(props: IconPropsType) {
   );
 }
 
+export function ChevronUpIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="m4.5 9.75 3.5-3.5 3.5 3.5" />
+    </Icon>
+  );
+}
+
 export function ClockIcon(props: IconPropsType) {
   return (
     <Icon {...props}>
@@ -112,10 +145,53 @@ export function CloseIcon(props: IconPropsType) {
   );
 }
 
+export function EyeIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" />
+      <circle cx="8" cy="8" r="2" />
+    </Icon>
+  );
+}
+
+export function FileIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M4 2.5h5.5L12 5v8.5H4z" />
+      <path d="M9.5 2.5V5H12" />
+    </Icon>
+  );
+}
+
 export function FilterIcon(props: IconPropsType) {
   return (
     <Icon {...props}>
       <path d="M2.5 4h11M4.5 8h7M6.5 12h3" />
+    </Icon>
+  );
+}
+
+export function HashIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M6.25 2.5 5.25 13.5M10.75 2.5l-1 11M2.5 6h11M2 10h11" />
+    </Icon>
+  );
+}
+
+export function HomeIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 7.25 8 2.75l5.5 4.5V13a.5.5 0 0 1-.5.5H9.75V10h-3.5v3.5H3a.5.5 0 0 1-.5-.5z" />
+    </Icon>
+  );
+}
+
+export function InboxIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M2 9.5h3.2l1 1.8h3.6l1-1.8H14" />
+      <path d="M3.6 3.5h8.8L14 9.5v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3z" />
     </Icon>
   );
 }
@@ -133,6 +209,22 @@ export function LockIcon(props: IconPropsType) {
     <Icon {...props}>
       <rect x="3.25" y="7" width="9.5" height="6.75" rx="1.5" />
       <path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" />
+    </Icon>
+  );
+}
+
+export function LogOutIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M6 13.5H3.5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1H6M10.5 11l3-3-3-3M13.5 8H6" />
+    </Icon>
+  );
+}
+
+export function MenuIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />
     </Icon>
   );
 }
@@ -181,6 +273,24 @@ export function SearchIcon(props: IconPropsType) {
   );
 }
 
+export function SettingsIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 4.5h6.5M12.5 4.5h1M2.5 11.5h1.5M7 11.5h6.5" />
+      <circle cx="10.75" cy="4.5" r="1.5" />
+      <circle cx="5.5" cy="11.5" r="1.5" />
+    </Icon>
+  );
+}
+
+export function ShieldIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <path d="M8 1.75l5 1.9v3.9c0 3.1-2.1 5.5-5 6.7-2.9-1.2-5-3.6-5-6.7v-3.9z" />
+    </Icon>
+  );
+}
+
 export function SpinnerIcon({ className, ...props }: IconPropsType) {
   return (
     <Icon strokeWidth={2} className={cn('animate-spin', className)} {...props}>
@@ -211,6 +321,16 @@ export function UserIcon(props: IconPropsType) {
     <Icon {...props}>
       <circle cx="8" cy="5.5" r="2.5" />
       <path d="M3 13.5c.7-2.3 2.6-3.5 5-3.5s4.3 1.2 5 3.5" />
+    </Icon>
+  );
+}
+
+export function UsersIcon(props: IconPropsType) {
+  return (
+    <Icon {...props}>
+      <circle cx="6" cy="6" r="2.2" />
+      <path d="M2 13c.6-2 2-3 4-3s3.4 1 4 3" />
+      <path d="M10.5 4a2 2 0 0 1 0 4M12 10.2c1 .4 1.7 1.3 2 2.8" />
     </Icon>
   );
 }
